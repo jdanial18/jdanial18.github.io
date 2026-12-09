@@ -288,31 +288,8 @@ a:hover .go{transform:translate(3px,-3px)}
 .pc.hot{flex-basis:min(440px,86vw);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 14%,transparent),transparent 55%),color-mix(in srgb,var(--surface) 82%,transparent)}
 .pc.hot .kind,.pc.hot .src b{color:var(--accent)}
 .pc.hot h3{font-size:1.65rem;line-height:1.12}
-.more{display:inline-flex;margin-top:4px}
 
-/* resume fold */
-.intro #cv-print{margin-top:18px;cursor:pointer;background:transparent}
-.cv-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px 32px;padding-block:clamp(24px,3.5vw,36px);border-top:1px solid var(--edge)}
-.cv-row>h3{font:500 1rem var(--f-body);color:var(--muted);letter-spacing:-.01em}
-.job+.job{margin-top:36px}
-.job-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap}
-.job-h h4{font-size:1.25rem;line-height:1.15}
-.job-h h4 span{color:var(--muted);font-weight:500}
-.job-h time,.roles{font:400 .8125rem/1.7 var(--f-mono);color:var(--muted)}
-.roles{margin-top:8px}
-.job ul{margin-top:12px;display:grid;gap:8px;max-width:76ch}
-.job li{position:relative;padding-left:20px}
-.job li::before{content:"";position:absolute;left:0;top:.8em;width:9px;height:1px;background:var(--faint)}
-.edu{display:grid;gap:14px}
-.edu h4{font-size:1.1rem}.edu p{color:var(--muted);font-size:.925rem}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
-.cols h4{font:500 .8125rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-.cols li{padding:4px 0;font-size:.95rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags li{border:1px solid var(--edge);border-radius:999px;padding:3px 10px;font-size:.85rem}
-@media (max-width:760px){.cv-row{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
-
-footer{padding-bottom:48px;color:var(--muted);font-size:.875rem}
+footer{margin-top:clamp(40px,6vw,80px);padding-bottom:48px;color:var(--muted);font-size:.875rem}
 .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;padding-top:32px;border-top:1px solid var(--line)}
 .foot b{display:block;font:600 clamp(1.5rem,3vw,2.1rem)/1.05 var(--f-display);letter-spacing:-.03em;color:var(--fg);margin-bottom:8px}
 footer nav{display:flex;flex-wrap:wrap;gap:10px 24px}
@@ -324,13 +301,6 @@ footer a:hover{border-color:var(--accent)}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){animation:reveal .7s var(--ez)}
 @keyframes reveal{from{clip-path:circle(0 at var(--vx,100%) var(--vy,0))}to{clip-path:circle(150vmax at var(--vx,100%) var(--vy,0))}}
-@media print{
-  :root{--bg:#fff;--fg:#000;--muted:#333;--faint:#555;--accent:#000;color-scheme:light}
-  body{background:#fff}
-  .nav,.grain,canvas,.hero,#systems,#roadmap,footer,#cv-print,.eye{display:none!important}
-  #resume{padding:0}
-  .glass{background:#fff!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important}
-}
 </style>
 </head>
 <body>
@@ -340,7 +310,7 @@ footer a:hover{border-color:var(--accent)}
 <header class="nav"><div class="wrap"><div class="nav-bar glass">
   <a class="brand" href="#top" aria-label="Joshua Danial, back to top">JD</a>
   <nav aria-label="Sections" class="noscroll"><ul>
-    <li><a href="#systems"><span class="long">Recent work</span><span class="short">Work</span></a></li><li><a href="#roadmap"><span class="long">All projects</span><span class="short">Projects</span></a></li><li><a href="#resume">Resume</a></li>
+    <li><a href="#systems"><span class="long">Recent work</span><span class="short">Work</span></a></li><li><a href="#roadmap"><span class="long">All projects</span><span class="short">Projects</span></a></li>
   </ul></nav>
   <button id="theme" type="button" aria-label="Switch between light and dark theme">
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
@@ -360,13 +330,12 @@ footer a:hover{border-color:var(--accent)}
         <a class="btn solid opt" href="#systems">See recent work</a>
         <a class="btn glass" href="https://www.bloomberg.com/authors/ATUtBKq_3yk/joshua-danial" target="_blank" rel="noopener"><span class="long">Bloomberg author page</span><span class="short">Bloomberg</span> <span class="go" aria-hidden="true">&#8599;</span></a>
         <a class="btn glass" href="https://github.com/jdanial18" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-        <a class="btn glass" href="#resume">Resume</a>
       </div>
     </div>
     <div class="strip">
       <div class="strip-h"><h2>Where the work shows up</h2><div class="pager"><button type="button" id="p-prev" aria-label="Previous"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="mono" id="p-count"></span><button type="button" id="p-next" aria-label="Next"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
       <div class="rail noscroll fade" id="rail" role="region" aria-label="Press mentions" tabindex="0">
-        <a class="pc glass hot" data-glare data-g="cited" href="https://www.federalreserve.gov/newsevents/speech/miran20251215a.htm" target="_blank" rel="noopener"><div class="src"><b>Federal Reserve Board</b><time>Dec 15, 2025</time></div><h3>The Inflation Outlook: speech by Governor Stephen Miran</h3><p>Cites Wong, Danial and Tanzi (2025), &ldquo;17,500 Earning Calls Greenlight Big Fed Cuts in 2026,&rdquo; and uses the AI earnings-call read to argue that goods price pressures will ease within two quarters.</p><span class="kind">Cited in a Fed speech <span class="go" aria-hidden="true">&#8599;</span></span></a>
+        <a class="pc glass hot" data-glare data-g="cited" href="https://www.federalreserve.gov/newsevents/speech/miran20251215a.htm" target="_blank" rel="noopener"><div class="src"><b>Federal Reserve Board</b><time>Dec 15, 2025</time></div><h3>The Inflation Outlook: speech by Governor Stephen Miran</h3><p>Cites research by Wong, Danial and Tanzi (2025) and uses the AI earnings-call read to argue that goods price pressures will ease within two quarters.</p><span class="kind">Cited in a Fed speech <span class="go" aria-hidden="true">&#8599;</span></span></a>
         <a class="pc glass hot" data-glare data-g="byline" href="https://www.bloomberg.com/graphics/2026-inflation-price-index/" target="_blank" rel="noopener"><div class="src"><b>Bloomberg Big Take</b><time>Nov 3, 2026</time></div><h3>What Millions of Data Points Reveal About US Inflation</h3><p>The launch of the Bloomberg Price Project, a daily alternative measure of consumer prices built from millions of observed prices.</p><span class="kind">Co-author <span class="go" aria-hidden="true">&#8599;</span></span></a>
         <a class="pc glass" data-glare data-g="cited" href="https://thedailyeconomy.org/article/business-conditions-monthly-september-2026" target="_blank" rel="noopener"><div class="src"><b>AIER, The Daily Economy</b><time>Nov 30, 2026</time></div><h3>Business Conditions Monthly, September 2026</h3><p>Uses Bloomberg Price Project data to fill the missing October CPI: about 3.9% headline and 2.5% core.</p><span class="kind">Model cited <span class="go" aria-hidden="true">&#8599;</span></span></a>
         <a class="pc glass" data-glare data-g="byline" href="https://www.bloomberg.com/news/articles/2026-11-24/prices-of-bunker-essentials-spike-as-outages-spook-us-consumers" target="_blank" rel="noopener"><div class="src"><b>Bloomberg</b><time>Nov 24, 2026</time></div><h3>US Outages Drive Surge in Generator, Food, Toilet Paper Prices</h3><p>By Joshua Danial and Jeffrey Sparshott.</p><span class="kind">Byline <span class="go" aria-hidden="true">&#8599;</span></span></a>
@@ -374,8 +343,8 @@ footer a:hover{border-color:var(--accent)}
         <a class="pc glass" data-glare data-g="cited" href="https://www.marketplace.org/story/2026/11/12/bloombergs-version-of-the-consumer-price-index" target="_blank" rel="noopener"><div class="src"><b>Marketplace</b><time>Nov 12, 2026</time></div><h3>Bloomberg built its own high-frequency version of the consumer price index</h3><p>Anna Wong on the Bloomberg Price Project as a supplement to government data.</p><span class="kind">Model cited <span class="go" aria-hidden="true">&#8599;</span></span></a>
         <a class="pc glass" data-glare data-g="cited" href="https://www.edwardconard.com/macro-roundup/what-millions-of-data-points-reveal-about-us-inflation/" target="_blank" rel="noopener"><div class="src"><b>Edward Conard, Macro Roundup</b><time>Nov 3, 2026</time></div><h3>What Millions of Data Points Reveal About US Inflation</h3><p>Credits Wong, Durie, Ripperger-Suhler, Danial et al.</p><span class="kind">Cited <span class="go" aria-hidden="true">&#8599;</span></span></a>
         <a class="pc glass" data-glare data-g="cited" href="https://tilt.now/news/story/a9232deb-96c7-55cc-9c3b-87138d45fefb" target="_blank" rel="noopener"><div class="src"><b>tilt.now</b><time>Nov 3, 2026</time></div><h3>Bloomberg Launches Independent US Inflation Tracker</h3><p>Coverage of the Bloomberg Price Project launch.</p><span class="kind">Model cited <span class="go" aria-hidden="true">&#8599;</span></span></a>
-        <a class="pc glass" data-glare data-g="cited" href="https://www.bloomberg.com/news/newsletters/2026-09-24/supply-strains-across-the-us-economy" target="_blank" rel="noopener"><div class="src"><b>Bloomberg</b><time>Sep 24, 2026</time></div><h3>Supply Strains Persist Across US Economy, Bloomberg Orange Book Says</h3><p>Half of companies mentioned shortages across 482 earnings calls.</p><span class="kind">Model cited <span class="go" aria-hidden="true">&#8599;</span></span></a>
-        <a class="pc glass" data-glare data-g="cited" href="https://www.bloomberg.com/professional/insights/artificial-intelligence/the-orange-book-how-the-c-suite-sees-the-economic-outlook/" target="_blank" rel="noopener"><div class="src"><b>Bloomberg Professional</b><time>Mar 2026</time></div><h3>The Orange Book: How the C-Suite Sees the Economic Outlook</h3><p>A read of 365 S&amp;P 500 earnings calls.</p><span class="kind">Model cited <span class="go" aria-hidden="true">&#8599;</span></span></a>
+        <a class="pc glass" data-glare data-g="cited" href="https://www.bloomberg.com/news/newsletters/2026-09-24/supply-strains-across-the-us-economy" target="_blank" rel="noopener"><div class="src"><b>Bloomberg</b><time>Sep 24, 2026</time></div><h3>Supply Strains Persist Across US Economy, Bloomberg Orange Book Says</h3><p>Half of companies mentioned shortages on their earnings calls.</p><span class="kind">Model cited <span class="go" aria-hidden="true">&#8599;</span></span></a>
+        <a class="pc glass" data-glare data-g="cited" href="https://www.bloomberg.com/professional/insights/artificial-intelligence/the-orange-book-how-the-c-suite-sees-the-economic-outlook/" target="_blank" rel="noopener"><div class="src"><b>Bloomberg Professional</b><time>Mar 2026</time></div><h3>The Orange Book: How the C-Suite Sees the Economic Outlook</h3><p>A read of S&amp;P 500 earnings calls.</p><span class="kind">Model cited <span class="go" aria-hidden="true">&#8599;</span></span></a>
         <a class="pc glass" data-glare data-g="quoted" href="https://www.bloomberglinea.com/mundo/estados-unidos/inflacion-en-eeuu-puede-acelerarse-en-junio-debido-a-los-aranceles-advierten-expertos/" target="_blank" rel="noopener"><div class="src"><b>Bloomberg L&iacute;nea</b><time>Jul 14, 2025</time></div><h3 lang="es">Inflaci&oacute;n en EE.UU. puede acelerarse en junio debido a los aranceles</h3><p>Bloomberg Economics&rsquo; June CPI view, credited to Anna Wong, Estelle Ou and Joshua Danial.</p><span class="kind">Quoted <span class="go" aria-hidden="true">&#8599;</span></span></a>
         <a class="pc glass" data-glare data-g="cited" href="https://www.eenews.net/articles/a-warning-sign-n-y-lockdown-jolts-electricity-demand/" target="_blank" rel="noopener"><div class="src"><b>E&amp;E News</b><time>Apr 6, 2020</time></div><h3>A warning sign? N.Y. lockdown jolts electricity demand</h3><p>BNEF&rsquo;s COVID load model: demand in the New York grid fell 7% from March 19 to 25.</p><span class="kind">Model cited <span class="go" aria-hidden="true">&#8599;</span></span></a>
         <a class="pc glass" data-glare data-g="quoted" href="https://www.bloomberg.com/news/articles/2020-03-27/u-s-power-grids-will-be-profoundly-hit-as-lockdowns-spread" target="_blank" rel="noopener"><div class="src"><b>Bloomberg</b><time>Mar 27, 2020</time></div><h3>U.S. Power Grids Will Be &ldquo;Profoundly&rdquo; Hit as Lockdowns Spread</h3><p>&ldquo;We expect the load in Texas will drop off a cliff.&rdquo;</p><span class="kind">Quoted <span class="go" aria-hidden="true">&#8599;</span></span></a>
@@ -428,15 +397,13 @@ footer a:hover{border-color:var(--accent)}
         <p>Bloomberg Economics' quarterly read of corporate America. AI reads S&amp;P 500 earnings calls, pulls out what executives say about prices, labor, tariffs, consumers and AI, scores each quote, then ranks them head to head like a tournament.</p>
         <dl class="facts">
           <div><dt class="cite">Cited by Fed Governor Miran</dt><dd>speech on the inflation outlook, Dec 2025</dd></div>
-          <div><dt>5,034</dt><dd>scored quotes</dd></div>
-          <div><dt>403</dt><dd>companies</dd></div>
         </dl>
       </div>
     </article>
 
     <article class="sys glass" data-glare data-pointer id="sy-2" role="tabpanel" aria-labelledby="sy-h2">
       <figure class="sys-viz">
-        <canvas id="c-atlas" role="img" aria-label="Illustrative network: 41 shortages grouped into ten linked clusters. Clusters light up in turn, and the one nearest the pointer glows."></canvas>
+        <canvas id="c-atlas" role="img" aria-label="Illustrative network: shortages grouped into linked clusters. Clusters light up in turn, and the one nearest the pointer glows."></canvas>
         <span class="tag mono">Illustrative</span>
       </figure>
       <div class="sys-txt">
@@ -444,9 +411,8 @@ footer a:hover{border-color:var(--accent)}
         <h3 id="sy-h2">Shortages</h3>
         <p>A map of who in the US economy is short of what, who sells it, and what it does to investment and delivery times. A language model reads every S&amp;P 500 earnings call since late 2018, and the results are tested with portfolios specified in advance.</p>
         <dl class="facts">
-          <div><dt>15,421</dt><dd>earnings calls read</dd></div>
-          <div><dt>53,876</dt><dd>shortage mentions</dd></div>
-          <div><dt>41</dt><dd>shortages mapped</dd></div>
+          <div><dt class="cite">S&amp;P 500</dt><dd>every earnings call since late 2018</dd></div>
+          <div><dt class="cite">Orange Book</dt><dd>findings published, Sep 2026</dd></div>
         </dl>
       </div>
     </article>
@@ -469,68 +435,6 @@ footer a:hover{border-color:var(--accent)}
   </div>
 </div></div></div></section>
 
-<section id="resume" class="block" aria-labelledby="h-cv"><div class="wrap">
-  <div class="intro rv"><p class="eye"><b>03</b>Resume</p><h2 class="h2" id="h-cv">From power markets to macro models</h2><button type="button" class="btn glass" id="cv-print">Print or save as PDF</button></div>
-  <div class="cv rv">
-      <div class="cv-row">
-        <h3>Experience</h3>
-        <div>
-          <div class="job">
-            <div class="job-h"><h4>Senior Quantitative Analyst <span>Bloomberg Economics</span></h4><time>Jan 2022 - present</time></div>
-            <ul>
-              <li>Founding member of Bloomberg's macro modeling team. Lead BECO MODELS, the Bloomberg Terminal function for forecasts, alternative-data models and scenario tools, with about 5,000 monthly users.</li>
-              <li>Created the Bloomberg Price Project, a daily measure of US inflation built from online prices, card spending, auto transactions, fuel, utility tariffs and food markets.</li>
-              <li>Led the Orange Book, an AI read of S&amp;P 500 earnings calls published each quarter. Its research was cited in a speech by Federal Reserve Governor Stephen Miran.</li>
-              <li>Built a shortage map of the US economy from 15,421 earnings calls, tested with portfolios specified in advance.</li>
-              <li>Built inflation nowcasts from e-commerce prices, pricing for monthly inflation fixings, and breakdowns of what moves equities, yields, oil and bitcoin.</li>
-              <li>Developed sentiment indexes from central-bank speeches, rate-decision probabilities from interest-rate options, and tariff-impact trackers.</li>
-              <li>Rebuilt the Bloomberg Economics forecast app, and built a hub for global trade flows and a supply-chain network of 20,195 companies and 228,159 relationships.</li>
-            </ul>
-          </div>
-          <div class="job">
-            <div class="job-h"><h4>Quantitative Modeling Specialist <span>BloombergNEF</span></h4><time>Jul 2017 - Jan 2022</time></div>
-            <p class="roles">Quantitative Modeling Specialist, Aug 2020 - Jan 2022<br>Associate Commodity Analyst, Feb 2019 - Aug 2020<br>US Power and Natural Gas Analyst, Jul 2017 - Feb 2019</p>
-            <ul>
-              <li>Founded BNEF's Quantitative Analytics division to build tools for, and consult with, its analysts who code. Led R&amp;D on satellite data and machine learning.</li>
-              <li>Modeled global supply and demand balances with the power, gas and oil teams: global oil and refined products, and US and EU natural gas.</li>
-              <li>Forecast power prices and valued existing coal and gas plants and prospective wind and solar plants.</li>
-              <li>Helped move BNEF's power-system model from spreadsheets to Python.</li>
-              <li>Built the COVID-19 power demand model, refreshed several times a day, which fed BNEF dashboards and weekly research.</li>
-              <li>Built the data systems behind BNEF's US and European power research, plus shared tools and training material for its analysts.</li>
-            </ul>
-          </div>
-          <div class="job">
-            <div class="job-h"><h4>Adjunct Professor <span>NYU School of Professional Studies</span></h4><time>Sep 2018 - Dec 2022</time></div>
-            <ul><li>Created and taught a curriculum on energy markets and data analysis. Students gained a working proficiency in Excel and in US oil, natural gas and power markets.</li></ul>
-          </div>
-        </div>
-      </div>
-      <div class="cv-row">
-        <h3>Education</h3>
-        <div class="edu">
-          <div><h4>M.S. Energy Markets and Policy</h4><p>NYU School of Professional Studies, 2021</p></div>
-          <div><h4>B.A. Economics</h4><p>NYU Gallatin, 2016</p></div>
-        </div>
-      </div>
-      <div class="cv-row">
-        <h3>Notable models</h3>
-        <div class="cols">
-          <div><h4>Macro</h4><ul><li>US CPI nowcasts from e-commerce prices</li><li>Monthly CPI fixing pricing</li><li>Central-bank speech sentiment</li></ul></div>
-          <div><h4>Markets</h4><ul><li>Rate probabilities from SOFR options</li><li>Trade and tariff tracker</li><li>Tesla output from satellites</li></ul></div>
-          <div><h4>Commodities</h4><ul><li>Oil, gas and power supply-demand models</li><li>Hedge valuation for US oil and gas producers</li><li>Oil and bitcoin price decomposition</li></ul></div>
-        </div>
-      </div>
-      <div class="cv-row">
-        <h3>Skills</h3>
-        <div class="cols">
-          <div><h4>Modeling</h4><ul class="tags"><li>Time series and nowcasting</li><li>Seasonal adjustment (X-13)</li><li>Optimization</li><li>Backtesting</li><li>Machine learning</li><li>Power-market modeling (Plexos)</li></ul></div>
-          <div><h4>Data and AI</h4><ul class="tags"><li>Language-model pipelines</li><li>AI coding-agent teams</li><li>Web scraping</li><li>SQL</li><li>Spark</li><li>pandas</li><li>Tableau and Power BI</li></ul></div>
-          <div><h4>Engineering</h4><ul class="tags"><li>Python</li><li>React and FastAPI</li><li>Plotly and Dash</li><li>Docker</li><li>Linux</li><li>MATLAB</li><li>TensorFlow</li><li>Excel</li></ul></div>
-        </div>
-      </div>
-  </div>
-</div></section>
-
 </main>
 
 <footer><div class="wrap"><div class="foot">
@@ -538,7 +442,6 @@ footer a:hover{border-color:var(--accent)}
   <nav aria-label="Profiles">
     <a href="https://www.bloomberg.com/authors/ATUtBKq_3yk/joshua-danial" target="_blank" rel="noopener">Bloomberg author page</a>
     <a href="https://github.com/jdanial18" target="_blank" rel="noopener">GitHub</a>
-    <a href="#resume">Resume</a>
     <a href="#top">Back to top</a>
   </nav>
   <small>&copy; 2026 Joshua Danial. The animated charts on this page are illustrations, not live data.</small>
@@ -724,7 +627,7 @@ function sysHash(){const i=sysSlug.indexOf(location.hash.slice(1));if(i>=0)jdSys
 addEventListener('hashchange',sysHash);addEventListener('load',()=>setTimeout(sysHash,250));
 const navA=[...document.querySelectorAll('.nav ul a')];
 const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.setAttribute('aria-current',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['systems','roadmap','resume'].forEach(id=>{const el=document.getElementById(id);el&&navObs.observe(el)});
+['systems','roadmap'].forEach(id=>{const el=document.getElementById(id);el&&navObs.observe(el)});
 
 /* ---------- press rail ---------- */
 const fb=[...document.querySelectorAll('#filters button')],pcs=[...document.querySelectorAll('#rail .pc')],rail=document.getElementById('rail'),pc=document.getElementById('p-count');
@@ -739,8 +642,6 @@ document.getElementById('p-prev').addEventListener('click',()=>step(-1));
 document.getElementById('p-next').addEventListener('click',()=>step(1));
 let rq;rail.addEventListener('scroll',()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(count)});count();
 
-/* ---------- resume print ---------- */
-document.getElementById('cv-print').addEventListener('click',()=>print());
 
 /* ---------- theme ---------- */
 function repaint(){tokens();scenes.forEach(s=>paint(s));dispatchEvent(new Event('jdtheme'))}
@@ -775,7 +676,7 @@ const P=[
  ['Central-bank sentiment',0,m(2023,8),NOW,'Reads Fed, ECB and Bank of England communication to measure how hawkish or dovish each bank sounds.'],
  ['Economic data surprises',0,m(2023,5),NOW,'How each economic release compares with expectations, next to Bloomberg Economics\' real-time nowcasts.'],
  ['SOFR futures RND',0,m(2023,3),m(2025,1),'Market-implied odds of each Federal Reserve decision, read from the risk-neutral density of SOFR futures options.'],
- ['BECO MODELS',0,m(2022,12),NOW,'The Terminal home for Bloomberg Economics\' models, used by about 5,000 people a month.'],
+ ['BECO MODELS',0,m(2022,12),NOW,'The Terminal home for Bloomberg Economics\' models.'],
  ['Shocks',0,m(2022,10),m(2026,8),'Lets users shock the global economy (rates, oil, growth) and see how the effects spread across countries.'],
  ['Asset price decompositions',0,m(2022,2),NOW,'Breaks moves in stocks, bond yields, oil and bitcoin into the economic forces behind them.'],
  ['Nowcasts',0,m(2022,7),m(2025,2),'Real-time estimates of the economy, built and averaged across models.'],
@@ -785,7 +686,7 @@ const P=[
  ['Market inflation expectations',1,m(2022,7),NOW,'A daily curve of expected inflation, built from trades in inflation swaps.'],
  ['Tesla output from space',1,m(2020,9),m(2021,2),'Estimated Tesla\'s quarterly production from satellite images of its factory lots and car-carrier ships, combined with vehicle registrations.'],
  ['Orange Book',2,m(2025,10),NOW,'Bloomberg Economics\' quarterly AI read of S&P 500 earnings calls on prices, labor, tariffs, consumers and AI. Fed Governor Miran cited the research in a December 2025 speech.'],
- ['Shortages',2,m(2026,9),NOW,'Supply shortages across the US economy mapped from 15,421 earnings calls: who is short of what, who sells it, and how long buyers wait.'],
+ ['Shortages',2,m(2026,9),NOW,'Supply shortages across the US economy mapped from earnings calls: who is short of what, who sells it, and how long buyers wait.'],
  ['Refinery margins',3,m(2021,12),m(2022,11),'An interactive view of global refining margins and futures curves.'],
  ['European gas demand',3,m(2021,11),m(2021,12),'A monthly model of European household and business gas demand, built in about three weeks.'],
  ['Global power hub',3,m(2021,8),m(2022,1),'Hourly power mix, prices and demand for US, European and Asian grids, with machine-learning demand forecasts.'],
@@ -938,6 +839,5 @@ if(!reduce){let done=false;new IntersectionObserver((e,o)=>{if(e[0].isIntersecti
   sweep()}},{threshold:.3}).observe(box)}
 })();
 </script>
-
 </body>
 </html>
