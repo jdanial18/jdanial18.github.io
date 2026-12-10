@@ -286,6 +286,7 @@ footer a:hover{border-color:var(--accent)}
 @keyframes reveal{from{clip-path:circle(0 at var(--vx,100%) var(--vy,0))}to{clip-path:circle(150vmax at var(--vx,100%) var(--vy,0))}}
 .an-grid{display:grid;gap:16px;margin-top:28px;grid-template-columns:1fr}
 @media (min-width:760px){.an-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.an-grid{grid-template-columns:repeat(3,1fr)}}
 .an{display:flex;flex-direction:column;gap:10px;padding:clamp(20px,2.6vw,30px);border-radius:var(--r);border:1px solid var(--edge);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
 .an:hover{border-color:var(--edge-hi);transform:translateY(-2px)}
 .an .k{font:500 .6875rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -413,10 +414,11 @@ footer a:hover{border-color:var(--accent)}
 
 <section id="analytics" aria-labelledby="h-an"><div class="stage"><div class="wrap">
   <p class="eye"><b>02</b>Analytics</p><h2 class="h2" id="h-an">Side projects</h2>
-  <p class="sub">Independent analyses built from public SEC filings.</p>
+  <p class="sub">Independent analyses built from public SEC filings and CME options prices.</p>
   <div class="an-grid">
     <a class="an glass" href="13f/"><span class="k">SEC 13F filings</span><h3>13F Leaderboard</h3><p>A copycat track record for every large US fund manager: copy the disclosed holdings once they are public, hold until the next filing, and compare with an index fund, with a test for luck.</p><span class="go">Open the leaderboard &rarr;</span></a>
     <a class="an glass" href="insider/"><span class="k">SEC Form 4 filings</span><h3>Insider Buying</h3><p>Clusters of executives and directors buying or selling their own company's stock, and how those stocks did afterwards, with routine trades separated from real decisions.</p><span class="go">Open the analysis &rarr;</span></a>
+    <a class="an glass" href="priced-in/"><span class="k">CME options</span><h3>Priced In</h3><p>What options markets imply for 39 futures, from oil and gold to grains and stock indexes: the range of likely prices, the odds of big moves, and how those odds shifted this week.</p><span class="go">Open the page &rarr;</span></a>
   </div>
 </div></div></section>
 
