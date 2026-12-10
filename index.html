@@ -146,7 +146,8 @@ a:hover .go{transform:translate(3px,-3px)}
 }
 
 /* pinned scenes: .pin is set on <html> only when the page itself scrolls, the screen is large and motion is allowed */
-.stage{padding-block:clamp(64px,9vw,112px)}
+.stage{padding-block:clamp(48px,5vw,64px)}
+#analytics .stage{padding-top:clamp(24px,3vw,40px)}
 .pin #rm-scene>.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--nav-h));height:calc(100svh - var(--nav-h) - env(safe-area-inset-top,0px));padding-block:18px 22px;display:flex;flex-direction:column}
 .pin #rm-scene>.stage>.wrap{width:100%;flex:1;min-height:0;display:flex;flex-direction:column}
 .pin #rm-scene{height:200svh}
@@ -300,7 +301,7 @@ footer a:hover{border-color:var(--accent)}
 <header class="nav"><div class="wrap"><div class="nav-bar glass">
   <a class="brand" href="#top" aria-label="Joshua Danial, back to top">JD</a>
   <nav aria-label="Sections" class="noscroll"><ul>
-    <li><a href="#systems"><span class="long">Recent work</span><span class="short">Work</span></a></li><li><a href="#roadmap"><span class="long">All projects</span><span class="short">Projects</span></a></li><li><a href="#analytics"><span class="long">Analytics</span><span class="short">Analytics</span></a></li>
+    <li><a href="#systems"><span class="long">Recent work</span><span class="short">Work</span></a></li><li><a href="#analytics"><span class="long">Analytics</span><span class="short">Analytics</span></a></li><li><a href="#roadmap"><span class="long">All projects</span><span class="short">Projects</span></a></li>
   </ul></nav>
   <button id="theme" type="button" aria-label="Switch between light and dark theme">
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
@@ -410,9 +411,18 @@ footer a:hover{border-color:var(--accent)}
   </div>
 </div></div></div></section>
 
+<section id="analytics" aria-labelledby="h-an"><div class="stage"><div class="wrap">
+  <p class="eye"><b>02</b>Analytics</p><h2 class="h2" id="h-an">Side projects</h2>
+  <p class="sub">Independent analyses built from public SEC filings.</p>
+  <div class="an-grid">
+    <a class="an glass" href="13f/"><span class="k">SEC 13F filings</span><h3>13F Leaderboard</h3><p>A copycat track record for every large US fund manager: copy the disclosed holdings once they are public, hold until the next filing, and compare with an index fund, with a test for luck.</p><span class="go">Open the leaderboard &rarr;</span></a>
+    <a class="an glass" href="insider/"><span class="k">SEC Form 4 filings</span><h3>Insider Buying</h3><p>Clusters of executives and directors buying or selling their own company's stock, and how those stocks did afterwards, with routine trades separated from real decisions.</p><span class="go">Open the analysis &rarr;</span></a>
+  </div>
+</div></div></section>
+
 <section id="roadmap" aria-labelledby="h-rm"><div class="scene" id="rm-scene"><div class="stage"><div class="wrap">
   <div class="rm-head">
-    <div><p class="eye"><b>02</b>Roadmap</p><h2 class="h2" id="h-rm">All projects</h2><p class="sub" id="rm-hint"></p></div>
+    <div><p class="eye"><b>03</b>Roadmap</p><h2 class="h2" id="h-rm">All projects</h2><p class="sub" id="rm-hint"></p></div>
     <div class="lanes noscroll" id="rm-lanes" role="group" aria-label="Filter by area"></div>
     <span class="mono rm-range" id="rm-range"></span>
   </div>
@@ -425,14 +435,6 @@ footer a:hover{border-color:var(--accent)}
   </div>
 </div></div></div></section>
 
-<section id="analytics" aria-labelledby="h-an"><div class="stage"><div class="wrap">
-  <p class="eye"><b>03</b>Analytics</p><h2 class="h2" id="h-an">Side projects</h2>
-  <p class="sub">Independent analyses built from public SEC filings.</p>
-  <div class="an-grid">
-    <a class="an glass" href="13f/"><span class="k">SEC 13F filings</span><h3>13F Leaderboard</h3><p>A copycat track record for every large US fund manager: copy the disclosed holdings once they are public, hold until the next filing, and compare with an index fund, with a test for luck.</p><span class="go">Open the leaderboard &rarr;</span></a>
-    <a class="an glass" href="insider/"><span class="k">SEC Form 4 filings</span><h3>Insider Buying</h3><p>Clusters of executives and directors buying or selling their own company's stock, and how those stocks did afterwards, with routine trades separated from real decisions.</p><span class="go">Open the analysis &rarr;</span></a>
-  </div>
-</div></div></section>
 
 </main>
 
@@ -622,7 +624,7 @@ function sysHash(){const i=sysSlug.indexOf(location.hash.slice(1));if(i>=0)jdSys
 addEventListener('hashchange',sysHash);addEventListener('load',()=>setTimeout(sysHash,250));
 const navA=[...document.querySelectorAll('.nav ul a')];
 const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.setAttribute('aria-current',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['systems','roadmap','analytics'].forEach(id=>{const el=document.getElementById(id);el&&navObs.observe(el)});
+['systems','analytics','roadmap'].forEach(id=>{const el=document.getElementById(id);el&&navObs.observe(el)});
 
 /* ---------- press rail ---------- */
 const fb=[...document.querySelectorAll('#filters button')],pcs=[...document.querySelectorAll('#rail .pc')],rail=document.getElementById('rail'),pc=document.getElementById('p-count');
