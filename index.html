@@ -295,10 +295,27 @@ footer a:hover{border-color:var(--accent)}
 .an h3{font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.1}
 .an p{color:var(--muted);font-size:.975rem;max-width:52ch}
 .an .go{margin-top:auto;padding-top:8px;font-size:.875rem;color:var(--fg)}
-.mini{margin-top:6px}.mini svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-x pan-y}
-.mini text{font:500 8.5px var(--f-mono);fill:var(--muted)}.mini text.v{fill:var(--fg)}
-.mini .b{fill:var(--fg);opacity:.5;transition:opacity .15s}.mini .b.on{opacity:1}.mini .h.on{stroke:var(--fg);stroke-width:1.2}
-.mini-r{font-size:.8125rem;line-height:1.35;color:var(--muted);min-height:2.7em;margin-top:8px}
+.mini{position:relative;margin-top:6px;border:1px solid var(--edge);border-radius:12px;overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--fg) 7%,transparent),transparent 70%),
+  repeating-linear-gradient(90deg,color-mix(in srgb,var(--fg) 4%,transparent) 0 1px,transparent 1px 25px),
+  repeating-linear-gradient(0deg,color-mix(in srgb,var(--fg) 4%,transparent) 0 1px,transparent 1px 24px)}
+.mini svg{display:block;width:100%;height:auto;color:var(--fg);touch-action:pan-x pan-y;cursor:crosshair}
+.mini svg>g{opacity:0;transition:opacity .7s}.mini.in svg>g{opacity:1}
+.mini .tg{font:500 10px var(--f-mono);fill:currentColor;stroke:color-mix(in srgb,var(--bg) 88%,transparent);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round;transition:opacity .2s}
+.mini .ln{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1)}
+.mini.in .ln{stroke-dashoffset:0}.mini .ln.lead{stroke-width:2;transition-delay:.35s}
+.mini .area{opacity:0;transition:opacity 1s .9s}.mini.in .area{opacity:1}
+.mini .idx{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1;stroke-dasharray:3 3}
+.mini .cx{stroke:currentColor;stroke-opacity:.35;stroke-dasharray:2 3}.mini .dot{fill:currentColor}.mini .halo{fill:currentColor;opacity:.14}
+.mini .dot0{fill:none;stroke:currentColor;stroke-opacity:.6}.mini .base{stroke:currentColor;stroke-opacity:.18}
+.mini .dt{fill:currentColor;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1.3)}
+.mini.in .dt{opacity:.9;transform:none}.mini svg>g>g{transition:opacity .25s}
+.mini .ring{fill:none;stroke:currentColor;transform-box:fill-box;transform-origin:center;animation:mring 2.4s ease-out infinite}
+@keyframes mring{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.6);opacity:0}}
+.mini .cv{fill:none;stroke:currentColor;stroke-opacity:.28;stroke-width:1}.mini .cv.lead{stroke-opacity:1;stroke-width:2}
+.mini .tail{fill:currentColor;opacity:.32}
+.mini .hc{opacity:0;transition:opacity .5s}.mini.in .hc{opacity:1}
+@media (prefers-reduced-motion:reduce){.mini .ring{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -437,10 +454,10 @@ footer a:hover{border-color:var(--accent)}
   <p class="sub">Independent analyses built from public SEC filings, CME options prices and GDELT news data.</p>
   <div class="pager an-pager"><button type="button" id="a-prev" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" id="a-next" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
   <div class="an-grid noscroll fade" role="region" aria-label="Side projects" tabindex="0">
-    <a class="an glass" href="13f/"><span class="k">SEC 13F filings</span><h3>13F Leaderboard</h3><p>A copycat track record for every large US fund manager: copy the disclosed holdings once they are public, hold until the next filing, and compare with an index fund, with a test for luck.</p><div class="mini" data-card="13f/"><div class="mini-c"></div><p class="mini-r"></p></div><span class="go">Open the leaderboard &rarr;</span></a>
-    <a class="an glass" href="insider/"><span class="k">SEC Form 4 filings</span><h3>Insider Buying</h3><p>Clusters of executives and directors buying or selling their own company's stock, and how those stocks did afterwards, with routine trades separated from real decisions.</p><div class="mini" data-card="insider/"><div class="mini-c"></div><p class="mini-r"></p></div><span class="go">Open the analysis &rarr;</span></a>
-    <a class="an glass" href="commodity-probabilities/"><span class="k">CME options</span><h3>Commodity Probabilities</h3><p>What options markets imply for 39 futures, from oil and gold to grains and stock indexes: the range of likely prices, the odds of big moves, and how those odds shifted this week.</p><div class="mini" data-card="commodity-probabilities/"><div class="mini-c"></div><p class="mini-r"></p></div><span class="go">Open the page &rarr;</span></a>
-    <a class="an glass" href="news-heat/"><span class="k">GDELT news data</span><h3>News Heat</h3><p>Where news coverage of US companies is running above its own normal level, by sector and by company: a weekly heat map, the hottest names today, and the biggest coverage spikes since mid-2025.</p><div class="mini" data-card="news-heat/"><div class="mini-c"></div><p class="mini-r"></p></div><span class="go">Open the page &rarr;</span></a>
+    <a class="an glass" href="13f/"><span class="k">SEC 13F filings</span><h3>13F Leaderboard</h3><p>A copycat track record for every large US fund manager: copy the disclosed holdings once they are public, hold until the next filing, and compare with an index fund.</p><div class="mini" data-viz="fund"></div><span class="go">Open the leaderboard &rarr;</span></a>
+    <a class="an glass" href="insider/"><span class="k">SEC Form 4 filings</span><h3>Insider Buying</h3><p>Clusters of executives and directors buying or selling their own company's stock, and how those stocks did afterwards, with routine trades separated from real decisions.</p><div class="mini" data-viz="insider"></div><span class="go">Open the analysis &rarr;</span></a>
+    <a class="an glass" href="commodity-probabilities/"><span class="k">CME options</span><h3>Commodity Probabilities</h3><p>What options markets imply for 39 futures, from oil and gold to grains and stock indexes: the range of likely prices, the odds of big moves, and how those odds shifted this week.</p><div class="mini" data-viz="odds"></div><span class="go">Open the page &rarr;</span></a>
+    <a class="an glass" href="news-heat/"><span class="k">GDELT news data</span><h3>News Heat</h3><p>Where news coverage of US companies is running above its own normal level, by sector and by company: a weekly heat map, the hottest names today, and the biggest coverage spikes since mid-2025.</p><div class="mini" data-viz="heat"></div><span class="go">Open the page &rarr;</span></a>
   </div>
 </div></div></section>
 
@@ -837,39 +854,62 @@ addEventListener('jdmode',mode);
 if(!pinned()&&!reduce)grow=0;
 if(!matchMedia('(min-width:1100px)').matches)det.classList.add('shut');
 mode();detail(sel);sheet();
-/* ---------- side-project cards: a small chart from each page's card.json, refreshed daily with the page ---------- */
-(()=>{const dd=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
-const sg=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d),es=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let touch=false;addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse'},{passive:true,capture:true});
-document.querySelectorAll('.mini[data-card]').forEach(async el=>{
-  let c;try{const r=await fetch(el.dataset.card+'card.json',{cache:'no-cache'});if(!r.ok)throw 0;c=await r.json()}catch(e){el.remove();return}
-  const W=250,it=[];let H,g='',def;
-  if(c.kind==='heat'){const R=c.rows.length,C=c.cols.length,lw=74,cw=(W-lw)/C,rh=9;H=R*rh;
-    c.rows.forEach(([s,v],r)=>{g+=`<text x="${lw-6}" y="${r*rh+7}" text-anchor="end">${es(s.replace('Communication Services','Comm. Services').replace('Consumer ','Cons. ').replace('Financial Services','Financials').replace('Basic Materials','Materials'))}</text>`;
-      v.forEach((x,i)=>{const a=x==null?0:Math.min(1,Math.abs(x)/1.5),col=x>0?'217,84,59':'59,111,216';
-        it.push(`<rect class="h" x="${(lw+i*cw).toFixed(1)}" y="${r*rh}" width="${(cw-1.5).toFixed(1)}" height="${rh-1.5}" rx="1.5" fill="${x==null?'var(--edge)':`rgba(${col},${(.12+.88*a).toFixed(2)})`}"/>`);
-        it[it.length-1]=[it[it.length-1],`<b>${es(s)}</b>, week of ${dd(c.cols[i])}: ${x==null?'no score':sg(x)+' sd vs normal'}`]})});
-    def=`News coverage by sector against its own normal, last ${C} weeks. Red is above normal.`}
-  else if(c.kind==='weeks'){const n=c.rows.length,mx=Math.max(...c.rows.map(r=>r[1]),1),bw=W/n;H=64;
-    c.rows.forEach(([w,k,t],i)=>{const h=Math.max(1.5,k/mx*(H-12));
-      it.push([`<rect class="b" x="${(i*bw+1).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(bw-3).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"/>`,
-        `Week of ${dd(w)}: <b>${k}</b> cluster${k===1?'':'s'} of officer and director buying${t.length?` (${t.map(es).join(', ')})`:''}`])});
-    g+=`<text x="0" y="${H+10}">${dd(c.rows[0][0])}</text><text x="${W}" y="${H+10}" text-anchor="end">${dd(c.rows[n-1][0])}</text>`;H+=12;
-    def=`Insider buying clusters per week, last ${n} weeks. ${c.rows.reduce((a,r)=>a+r[1],0)} in all.`}
-  else{if(c.kind==='hbars')c.rows.sort((a,b)=>b[1]-a[1]);const n=c.rows.length,lw=96,rh=11,mx=Math.max(...c.rows.map(r=>Math.abs(r[1])));H=n*rh;const pct=c.kind==='hbars';
-    c.rows.forEach(([nm,v],i)=>{const w=Math.max(1.5,Math.abs(v)/mx*(W-lw-44)),lab=nm.length>19?nm.slice(0,18)+'…':nm;
-      g+=`<text x="${lw-6}" y="${i*rh+7.5}" text-anchor="end">${es(lab)}</text><text class="v" x="${lw+w+4}" y="${i*rh+7.5}">${pct?'±'+v.toFixed(1)+'%':sg(v)}</text>`;
-      it.push([`<rect class="b" x="${lw}" y="${i*rh+1}" width="${w.toFixed(1)}" height="${rh-3}" rx="1.5"/>`,
-        pct?`<b>${es(nm)}</b>: options price a <b>±${v.toFixed(1)}%</b> move over the next 3 months`:`<b>${es(nm)}</b>: copying it beat the S&amp;P 500 by <b>${sg(v)} points</b> a year`])});
-    def=pct?'Expected 3-month move priced by CME options, latest settlement.':'Top of the leaderboard: yearly gap of the copied portfolio over the S&P 500.'}
-  def+=` Data through ${dd(c.asof)}.`;
-  el.querySelector('.mini-c').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${es(def.replace(/<[^>]+>/g,''))}">${g}${it.map((x,i)=>x[0].replace('<rect ',`<rect data-i="${i}" `)).join('')}</svg>`;
-  const out=el.querySelector('.mini-r'),svg=el.querySelector('svg');let on=null;out.innerHTML=def;
-  const show=t=>{const i=t&&t.dataset?t.dataset.i:undefined;if(on)on.classList.remove('on');on=null;
-    if(i===undefined){out.innerHTML=def;return}on=t;t.classList.add('on');out.innerHTML=it[+i][1]};
-  svg.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')show(e.target)});
-  svg.addEventListener('pointerleave',()=>show(null));
-  el.addEventListener('click',e=>{if(!touch)return;e.preventDefault();show(e.target)})})})();
+/* ---------- side-project cards: small animated, interactive motifs (illustrative, not live data) ---------- */
+(()=>{const NS='http://www.w3.org/2000/svg',W=300,H=120,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const mk=(p,tag,a={})=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const line=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+const grad=(s,id,a)=>{const g=mk(mk(s,'defs'),'linearGradient',{id,x1:0,y1:0,x2:0,y2:1});mk(g,'stop',{offset:0,'stop-color':'currentColor','stop-opacity':a});mk(g,'stop',{offset:1,'stop-color':'currentColor','stop-opacity':0})};
+const tag=g=>{const t=mk(g,'text',{class:'tg'});return(x,y,s)=>{if(s==null){t.setAttribute('opacity',0);return}
+  const r=x>W*.62;t.setAttribute('opacity',1);t.setAttribute('x',x+(r?-9:9));t.setAttribute('y',Math.max(11,y));t.setAttribute('text-anchor',r?'end':'start');t.textContent=s}};
+const sg=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);
+const V={
+fund(s,r,id){const n=64,K=5,raw=[];// raw[0] leader, raw[K] index
+  for(let j=0;j<=K;j++){let v=0;const a=[],d=j?j===K?.22:.04+r()*.3:.62;for(let i=0;i<n;i++){v+=d+(r()-.5)*(j===K?.9:2.1);a.push(v)}raw.push(a)}
+  const all=raw.flat(),lo=Math.min(...all),hi=Math.max(...all),X=i=>4+i*(W-8)/(n-1),Y=v=>H-10-(v-lo)/(hi-lo)*(H-26),P=raw.map(a=>a.map((v,i)=>[X(i),Y(v)]));
+  grad(s,id,.3);const g=mk(s,'g');
+  mk(g,'path',{class:'area',d:line(P[0])+`L${X(n-1)} ${H}L${X(0)} ${H}Z`,fill:`url(#${id})`});
+  for(let j=1;j<K;j++)mk(g,'path',{class:'ln',pathLength:1,d:line(P[j]),style:`opacity:.22;transition-delay:${j*90}ms`});
+  mk(g,'path',{class:'idx',d:line(P[K])});mk(g,'path',{class:'ln lead',pathLength:1,d:line(P[0])});
+  const cx=mk(g,'line',{class:'cx',y1:0,y2:H}),ix=mk(g,'circle',{class:'dot0',r:3}),halo=mk(g,'circle',{class:'halo',r:9}),ld=mk(g,'circle',{class:'dot',r:3.5}),tg=tag(g);
+  return(t,px)=>{const x=px??W*(.56+.4*Math.sin(t/2600)),i=Math.max(0,Math.min(n-1,Math.round((x-4)/(W-8)*(n-1)))),[lx,ly]=P[0][i];
+    cx.setAttribute('x1',lx);cx.setAttribute('x2',lx);ix.setAttribute('cx',lx);ix.setAttribute('cy',P[K][i][1]);
+    for(const c of[ld,halo]){c.setAttribute('cx',lx);c.setAttribute('cy',ly)}halo.setAttribute('r',8+2*Math.sin(t/300));
+    tg(lx,ly-10,sg(raw[0][i]-raw[K][i])+' pts vs index')}},
+insider(s,r){const m=20,bw=(W-8)/m,cols=[];for(let i=0;i<m;i++)cols.push(r()<.2?5+(r()*5|0):1+(r()*3|0));
+  const g=mk(s,'g');mk(g,'line',{class:'base',x1:4,x2:W-4,y1:H-3.5,y2:H-3.5});
+  const G=cols.map((c,i)=>{const x=4+bw*(i+.5),cg=mk(g,'g');
+    for(let k=0;k<c;k++)mk(cg,'circle',{class:'dt',cx:x,cy:H-10-k*9.5,r:3.4,style:`transition-delay:${i*35+k*70}ms`});
+    if(c>=5)mk(cg,'circle',{class:'ring',cx:x,cy:H-10-(c-1)*9.5,r:3.4,style:`animation-delay:${-r()*2.4}s`});return cg});
+  const tg=tag(g);
+  return(t,px)=>{const f=px==null?-1:Math.max(0,Math.min(m-1,Math.floor((px-4)/bw)));
+    G.forEach((cg,i)=>{const dy=f<0?Math.sin(t/800+i*.6)*1.6:i===f?-4:0;cg.setAttribute('transform',`translate(0 ${dy.toFixed(2)})`);cg.setAttribute('opacity',f<0||i===f?1:.28)});
+    if(f<0)tg();else tg(4+bw*(f+.5),H-22-(cols[f]-1)*9.5,cols[f]+' insider'+(cols[f]>1?'s':'')+' buying')}},
+odds(s,r,id){const n=96,base=[.075,.125,.2],X=u=>4+u*(W-8),pk=1/(base[0]*.88*2.5066),Y=p=>H-8-p/pk*(H-24);
+  const pdf=(u,mu,sd)=>Math.exp(-(((u-mu)/sd)**2)/2)/(sd*2.5066),erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y};
+  grad(s,id,.32);const g=mk(s,'g');mk(g,'line',{class:'base',x1:4,x2:W-4,y1:H-8,y2:H-8});
+  const ci=[0,2].map(()=>mk(g,'path',{class:'cv'})),area=mk(g,'path',{fill:`url(#${id})`}),main=mk(g,'path',{class:'cv lead'}),tail=mk(g,'path',{class:'tail'}),
+    cut=mk(g,'line',{class:'cx',y1:6,y2:H-8}),dot=mk(g,'circle',{class:'dot',r:3.5}),tg=tag(g);
+  return(t,px)=>{const mu=.5+.035*Math.sin(t/2100),sd=base.map((b,k)=>b*(1+.12*Math.sin(t/1600+k*2.1))),curve=k=>Array.from({length:n+1},(_,i)=>[X(i/n),Y(pdf(i/n,mu,sd[k]))]);
+    [0,2].forEach((k,j)=>ci[j].setAttribute('d',line(curve(k))));const c1=curve(1),d1=line(c1);main.setAttribute('d',d1);area.setAttribute('d',d1+`L${X(1)} ${H-8}L${X(0)} ${H-8}Z`);
+    const u=Math.max(.02,Math.min(.98,px==null?.5+.3*Math.sin(t/2300):(px-4)/(W-8))),i0=Math.ceil(u*n),cy=Y(pdf(u,mu,sd[1]));
+    tail.setAttribute('d',line([[X(u),H-8],[X(u),cy],...c1.slice(i0),[X(1),H-8]])+'Z');
+    cut.setAttribute('x1',X(u));cut.setAttribute('x2',X(u));dot.setAttribute('cx',X(u));dot.setAttribute('cy',cy);
+    tg(X(u),14,(50*(1-erf((u-mu)/sd[1]/1.4142))).toFixed(0)+'% odds above')}},
+heat(s,r){const C=24,R=7,cw=W/C,ch=H/R,ph=Array.from({length:R},()=>r()*6.3),g=mk(s,'g'),cells=[];
+  for(let j=0;j<R;j++)for(let i=0;i<C;i++)cells.push([i,j,mk(g,'rect',{class:'hc',x:(i*cw+1).toFixed(1),y:(j*ch+1).toFixed(1),width:(cw-2).toFixed(1),height:(ch-2).toFixed(1),rx:2,style:`transition-delay:${(i+j)*22}ms`})]);
+  const tg=tag(g);
+  return(t,px,py)=>{const hx=px??W*(.5+.42*Math.sin(t/3100)),hy=py??H*(.5+.38*Math.sin(t/1900)),k=px==null?1.1:1.7;let hv=null;
+    for(const[i,j,e]of cells){const cx=(i+.5)*cw,cy=(j+.5)*ch,v=.85*Math.sin(i*.42+t/1500+ph[j])*Math.cos(j*.8-t/2100)+.45*Math.sin((i-j)*.33-t/1200)+k*Math.exp(-((cx-hx)**2+(cy-hy)**2)/1600);
+      const a=.07+.9*Math.min(1,Math.abs(v)/1.4);e.setAttribute('fill',`rgba(${v>0?'217,84,59':'59,111,216'},${a.toFixed(3)})`);
+      if(px!=null&&Math.abs(cx-px)<=cw/2&&Math.abs(cy-py)<=ch/2)hv=[cx,cy,v]}
+    hv?tg(hv[0],hv[1]-ch*.7,sg(hv[2])+' sd vs normal'):tg()}}};
+document.querySelectorAll('.mini[data-viz]').forEach((box,k)=>{
+  const s=mk(box,'svg',{viewBox:`0 0 ${W} ${H}`,'aria-hidden':'true'}),f=V[box.dataset.viz](s,rnd(k*977+13),'mg'+k),p={x:null,y:null};
+  let vis=false,raf=0;const loop=t=>{f(t,p.x,p.y);raf=vis&&!still?requestAnimationFrame(loop):0};f(0,null,null);
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){box.classList.add('in');if(!raf)raf=requestAnimationFrame(loop)}}).observe(box);
+  s.addEventListener('pointermove',e=>{const b=s.getBoundingClientRect();p.x=(e.clientX-b.left)/b.width*W;p.y=(e.clientY-b.top)/b.height*H;if(still)f(0,p.x,p.y)});
+  s.addEventListener('pointerleave',()=>{p.x=p.y=null;if(still)f(0,null,null)})})})();
 const rmSec=document.getElementById('roadmap'),rmBtn=document.getElementById('rm-open');
 function rmShow(open,go){rmSec.hidden=!open;rmBtn.setAttribute('aria-expanded',open);rmBtn.querySelector('span').textContent=open?'Hide projects':'All projects';
   if(open){mode();if(go)rmSec.scrollIntoView({behavior:reduce?'auto':'smooth'})}}
