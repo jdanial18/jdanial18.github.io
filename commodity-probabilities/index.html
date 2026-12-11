@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Commodity Probabilities | Joshua Danial</title>
+<link rel="canonical" href="https://jdanial18.github.io/commodity-probabilities/">
+<meta name="description" content="What CME options imply for 39 futures markets: the range of prices, the odds, and how they moved this week.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F12'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EJD%3C/text%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem('jd-theme');if(t==='light'||t==='dark')document.documentElement.dataset.jd=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Geist:wght@300..700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F2F3F5;--surface:#FFFFFF;--line:#E1E4E8;--line2:#C5CAD1;--fg:#0D0F12;--muted:#565C66;--faint:#6E7580;
+  --glass:rgba(255,255,255,.62);--edge:rgba(13,15,18,.08);--edge-hi:rgba(255,255,255,.95);--sh:0 30px 70px -34px rgba(20,24,40,.28);
+  --k0:#2F68B4;--k1:#12897B;--k2:#6F4FC4;--k3:#A87708;--k4:#CF4F2A;--k5:#4F8A2A;--k6:#B8497A;
+  --f-display:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;--f-body:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --nav-h:72px;--pad:clamp(16px,3.2vw,40px);
+}
+:root[data-jd="dark"]{
+  color-scheme:dark;
+  --bg:#07080A;--surface:#101216;--line:#1F2329;--line2:#343941;--fg:#ECEDEF;--muted:#9499A3;--faint:#767D88;
+  --glass:rgba(20,22,27,.6);--edge:rgba(255,255,255,.08);--edge-hi:rgba(255,255,255,.14);--sh:0 30px 80px -30px rgba(0,0,0,.75);
+  --k0:#78A6EA;--k1:#45C4B0;--k2:#A68CF2;--k3:#DDAE45;--k4:#FF8358;--k5:#8FC561;--k6:#EE8AAE;
+}
+@media (max-width:640px){:root{--nav-h:64px}}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+p,h1,h2,h3,figure{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.num{font-variant-numeric:tabular-nums}
+
+/* nav, as on the homepage */
+.nav{position:sticky;top:0;z-index:10;padding-top:10px;height:var(--nav-h)}
+.nav-bar{display:flex;align-items:center;gap:6px;height:52px;padding:0 8px 0 18px;border-radius:14px;background:var(--glass);
+  -webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge-hi),var(--sh)}
+.brand{font:600 1rem var(--f-display);letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.nav-bar a.lk,.nav-bar button.lk{font-size:.875rem;color:var(--muted);padding:6px 12px;border-radius:999px;border:0;background:none;text-decoration:none}
+.nav-bar .lk:hover{color:var(--fg)}
+#theme{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--edge);background:transparent}
+
+/* top */
+.top{padding-top:clamp(14px,2vw,24px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 40px}
+h1{font:700 clamp(2.9rem,6.4vw,4.6rem)/.92 var(--f-display);letter-spacing:-.055em;white-space:nowrap}
+.dek{flex:1 1 300px;max-width:52ch;color:var(--muted);font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.45;padding-bottom:4px}
+h2{font:650 clamp(1.7rem,3.4vw,2.6rem)/1.04 var(--f-display);letter-spacing:-.035em;text-wrap:balance}
+.sdek{margin-top:10px;max-width:64ch;color:var(--muted)}
+section{margin-top:clamp(56px,8vw,104px)}
+
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:clamp(18px,2.2vw,26px)}
+.ctl>div{display:flex;align-items:center;gap:8px;font-size:.8125rem;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:2px}
+.seg button{border:0;background:none;padding:5px 12px;border-radius:999px;font-size:.8125rem;color:var(--muted);white-space:nowrap}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.replay{flex:1 1 260px;min-width:0}
+.replay input{flex:1;min-width:60px;accent-color:var(--fg)}
+.replay output{min-width:6.6em;color:var(--fg);font-variant-numeric:tabular-nums}
+#play{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:none;flex:none}
+#play svg{fill:var(--fg)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:.78rem;color:var(--muted)}
+.key i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+
+/* ridgeline */
+.say{position:sticky;top:var(--nav-h);z-index:5;margin-top:6px;padding:8px 0;min-height:54px;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;font-size:.95rem;line-height:1.4}
+.say p{flex:1;min-width:0;color:var(--muted)}
+.say b{font-weight:600;color:var(--fg)}
+.say button,.go{flex:none;border:1px solid var(--line2);background:none;border-radius:999px;padding:6px 13px;font-size:.8125rem;white-space:nowrap}
+.say button:hover,.go:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+svg{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+svg text{font-family:var(--f-body);font-variant-numeric:tabular-nums}
+.t{font-size:11px;fill:var(--faint)}
+.tm{font-size:11px;fill:var(--muted)}
+.ty{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--muted)}
+.gl{stroke:var(--line);stroke-width:1}
+.gz{stroke:var(--line2);stroke-width:1}
+#ridge{cursor:crosshair}
+.row{transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .2s}
+.rf{fill:color-mix(in srgb,var(--c) 20%,var(--bg));stroke:none}
+.rs{fill:none;stroke:var(--c);stroke-width:1.4;stroke-linejoin:round}
+.rg{fill:none;stroke:var(--fg);stroke-opacity:.5;stroke-width:1;stroke-dasharray:2 3}
+.rn{font-size:12.5px;fill:var(--fg)}
+.rv{font-size:12.5px;fill:var(--fg)}
+.rd{font-size:11px;fill:var(--faint)}
+#ridge.dim .row:not(.on) .rs{stroke-opacity:.55}
+#ridge.dim .row:not(.on) .rn,#ridge.dim .row:not(.on) .rv{fill:var(--faint)}
+.row.on .rf{fill:color-mix(in srgb,var(--c) 46%,var(--bg))}
+.row.on .rs{stroke-width:2}
+.row.on .rn{font-weight:600}
+.zb{fill:var(--fg);fill-opacity:.08;stroke:var(--fg);stroke-opacity:.4;stroke-width:1;pointer-events:none}
+.cap{margin-top:8px;font-size:.78rem;color:var(--faint);max-width:80ch}
+@media (max-width:620px){.rn,.rv{font-size:11.5px}.say{font-size:.875rem;min-height:84px}.ctl{gap:8px 8px}.ctl>div>span:first-child:not(.seg){display:none}.seg button{padding:5px 10px}}
+@media (prefers-reduced-motion:reduce){.row{transition:none}}
+
+/* shifts */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 28px;margin-top:28px}
+.tile{display:block;text-align:left;border:0;border-top:1px solid var(--line2);background:none;padding:12px 0 0;--c:var(--k0)}
+.tile h3{font:600 1rem/1.2 var(--f-display);letter-spacing:-.01em}
+.tile h3 span{font:400 .8125rem var(--f-body);color:var(--muted);letter-spacing:0;margin-left:6px}
+.tile svg{height:84px;margin-top:8px;overflow:visible}
+.tile .ov{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.tile .ov b{font:650 1.7rem/1 var(--f-display);letter-spacing:-.03em}
+.tile .ov span{font-size:.8125rem;color:var(--muted)}
+.tile p{margin-top:4px;font-size:.8125rem;color:var(--muted);line-height:1.4}
+.tile:hover h3{text-decoration:underline;text-underline-offset:3px}
+.tnow{fill:color-mix(in srgb,var(--c) 26%,var(--bg));stroke:var(--c);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.tprev{fill:none;stroke:var(--fg);stroke-opacity:.55;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.tbase{stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr);gap:22px 18px}}
+
+/* one market */
+.pick{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.pick select{field-sizing:content;font:650 clamp(1.7rem,3.4vw,2.6rem)/1.1 var(--f-display);letter-spacing:-.035em;border:0;border-bottom:2px solid var(--c,var(--fg));background:none;padding:0 2px 2px 0;max-width:100%;cursor:pointer;border-radius:0}
+.pick select option{font:400 1rem var(--f-body)}
+#dd{--c:var(--k4)}
+.chips{display:flex;gap:6px;margin-top:18px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line2);background:none;border-radius:10px;padding:5px 11px;font-size:.8125rem;line-height:1.25;text-align:left;color:var(--muted)}
+.chips button small{display:block;font-size:.6875rem;color:var(--faint)}
+.chips button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.chips button[aria-pressed="true"] small{color:var(--bg);opacity:.7}
+.facts{margin-top:16px;color:var(--muted);max-width:86ch}
+.facts b{color:var(--fg);font-weight:600}
+.ddg{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:36px;margin-top:22px;align-items:start}
+.cmp{display:flex;align-items:center;gap:8px;font-size:.8125rem;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+#cA{cursor:crosshair}
+.am{fill:color-mix(in srgb,var(--c) 22%,var(--bg))}
+.at{fill:color-mix(in srgb,var(--c) 62%,var(--bg))}
+.al{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linejoin:round}
+.ag{fill:none;stroke:var(--fg);stroke-opacity:.55;stroke-width:1.1;stroke-dasharray:3 3}
+.fw{stroke:var(--fg);stroke-width:1;stroke-dasharray:1 3}
+.hl{stroke:var(--fg);stroke-width:1.5}
+.hg{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}
+.hh{fill:transparent;cursor:ew-resize}
+.hv{font-size:12px;font-weight:600;fill:var(--fg)}
+.q9{stroke:var(--c);stroke-width:2}
+.q5{stroke:var(--c);stroke-width:7}
+.qm{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}
+.odds .orow{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.odds .orow:first-child{border-top:1px solid var(--line2)}
+.odds label,.odds .lab{font-size:.875rem;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.odds .sw{width:10px;height:10px;border-radius:2px;flex:none}
+.odds input{width:7.2em;border:1px solid var(--line2);border-radius:8px;background:var(--surface);padding:4px 8px;font-variant-numeric:tabular-nums;font-size:.9375rem;color:var(--fg)}
+.odds b{font:650 2rem/1 var(--f-display);letter-spacing:-.03em;text-align:right}
+.odds i{grid-column:1/-1;font-style:normal;font-size:.78rem;color:var(--faint);text-align:right}
+.presets{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+.presets button{border:1px solid var(--line2);background:none;border-radius:999px;padding:4px 11px;font-size:.78rem;color:var(--muted)}
+.presets button:hover{color:var(--fg);border-color:var(--fg)}
+.rn-note{margin-top:14px;font-size:.8125rem;color:var(--muted);line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:44px}
+.two h3{font:600 1.15rem/1.2 var(--f-display);letter-spacing:-.015em}
+.two .rd2{margin:4px 0 8px;font-size:.8125rem;color:var(--muted);min-height:2.6em;line-height:1.3}
+.b9{fill:color-mix(in srgb,var(--c) 15%,var(--bg))}
+.b5{fill:color-mix(in srgb,var(--c) 34%,var(--bg))}
+.bm{fill:none;stroke:var(--c);stroke-width:1.6}
+.bf{fill:none;stroke:var(--fg);stroke-width:1.3}
+.bd{fill:var(--bg);stroke:var(--fg);stroke-width:1.2}
+.bs{fill:var(--fg)}
+.bh{stroke:var(--fg);stroke-width:1;stroke-opacity:.5}
+#cB,#cC{cursor:crosshair}
+@media (max-width:900px){.ddg{grid-template-columns:1fr;gap:20px}.two{grid-template-columns:1fr;gap:36px}}
+
+footer{margin-top:clamp(40px,5vw,64px);padding:22px 0 48px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer button{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;color:var(--fg)}
+
+dialog{border:1px solid var(--line2);border-radius:16px;background:var(--surface);color:var(--fg);padding:0;width:min(720px,calc(100vw - 24px));max-height:min(86vh,900px)}
+dialog::backdrop{background:rgba(7,8,10,.5);backdrop-filter:blur(3px)}
+.dlg{padding:26px clamp(18px,4vw,34px) 30px;overflow:auto;max-height:inherit}
+.dlg header{display:flex;justify-content:space-between;align-items:start;gap:16px;position:sticky;top:-26px;background:var(--surface);padding:10px 0;margin-top:-10px}
+.dlg h2{font-size:1.6rem}
+.dlg h3{font:600 1rem var(--f-display);margin-top:22px}
+.dlg p,.dlg li{font-size:.9375rem;color:var(--muted);line-height:1.6;max-width:68ch}
+.dlg p{margin-top:8px}
+.dlg ul{margin:8px 0 0;padding-left:18px}
+.dlg b{color:var(--fg);font-weight:600}
+.dlg .x{border:1px solid var(--line2);background:none;border-radius:999px;padding:5px 13px;font-size:.8125rem;flex:none}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><div class="nav-bar">
+  <a class="brand" href="/" aria-label="Joshua Danial, home">JD</a>
+  <a class="lk" href="/#analytics">Analytics</a>
+  <button class="lk" type="button" data-method>Method</button>
+  <button id="theme" type="button" aria-label="Switch between light and dark theme">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="width:16px"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+  </button>
+</div></div></header>
+
+<main class="wrap">
+  <div class="top">
+    <h1>Commodity probabilities</h1>
+    <p class="dek">How far CME options say 39 futures markets could move, and which way the odds lean. Settlements through <span id="asof"></span>.</p>
+  </div>
+
+  <div class="ctl" role="group" aria-label="Chart settings">
+    <div><span>Horizon</span><span class="seg" id="segH"><button data-v="30">1 month</button><button data-v="91">3 months</button><button data-v="182">6 months</button></span></div>
+    <div><span>Scale</span><span class="seg" id="segM"><button data-v="pct">Shared</button><button data-v="sd">Own</button></span></div>
+    <div><span>Sort</span><span class="seg" id="segS"><button data-v="move">Width</button><button data-v="cls">Class</button><button data-v="lean">Lean</button></span></div>
+    <div class="replay"><button id="play" type="button" aria-label="Replay since April"><svg width="10" height="12" viewBox="0 0 10 12" style="width:10px"><path id="playI" d="M0 0l10 6-10 6z"/></svg></button>
+      <input id="wk" type="range" min="0" max="33" value="33" aria-label="Week"><output id="when"></output></div>
+  </div>
+  <div class="key" id="key"></div>
+
+  <div id="ridgeBox"><div class="say" aria-live="polite"><p id="say"></p><button id="sayGo" type="button" hidden></button></div>
+  <svg id="ridge" role="img" aria-label="Implied distribution of price changes for each of 39 futures markets"></svg>
+  <p class="cap" id="ridgeCap"></p></div>
+
+  <section id="shifts">
+    <h2>The week’s biggest shifts</h2>
+    <p class="sdek">The same contract, a week apart. Overlap is the share of probability the two curves have in common: the lower it is, the more the market changed its mind.</p>
+    <div class="tiles" id="tiles"></div>
+    <p class="cap" id="tilesCap"></p>
+  </section>
+
+  <section id="dd">
+    <h2 class="pick"><label for="mk">Look closer at</label> <select id="mk"></select></h2>
+    <div class="chips" id="exps" role="group" aria-label="Option expiry"></div>
+    <p class="facts" id="facts"></p>
+    <div class="ddg">
+      <figure>
+        <div class="cmp"><span>Compare with</span><span class="seg" id="segC"><button data-v="7">1 week ago</button><button data-v="30">1 month ago</button><button data-v="91">3 months ago</button><button data-v="0">Off</button></span></div>
+        <svg id="cA" role="img" aria-label="Implied price distribution at expiry"></svg>
+        <p class="cap" id="capA"></p>
+      </figure>
+      <div class="odds" id="odds">
+        <div class="orow"><label><span class="sw" style="background:color-mix(in srgb,var(--c) 62%,var(--bg))"></span>Below <input id="ia" type="number" step="any" inputmode="decimal"></label><b id="pa"></b><i id="na"></i></div>
+        <div class="orow"><span class="lab"><span class="sw" style="background:color-mix(in srgb,var(--c) 22%,var(--bg));border:1px solid var(--c)"></span>In between</span><b id="pm"></b><i id="nm"></i></div>
+        <div class="orow"><label><span class="sw" style="background:color-mix(in srgb,var(--c) 62%,var(--bg))"></span>Above <input id="ib" type="number" step="any" inputmode="decimal"></label><b id="pb"></b><i id="nb"></i></div>
+        <div class="presets" id="presets"><button data-p="move">±1 expected move</button><button data-p="5">±5%</button><button data-p="10">±10%</button><button data-p="90">90% range</button></div>
+        <p class="rn-note">These odds are risk-neutral: the probabilities that make today’s option prices fair to an investor indifferent to risk, so they mix what traders expect with what they will pay for protection.</p>
+      </div>
+    </div>
+    <div class="two">
+      <figure><h3>Every expiry</h3><p class="rd2" id="rdB"></p><svg id="cB" role="img" aria-label="Implied price range at each option expiry"></svg></figure>
+      <figure><h3 id="hC">This contract, day by day</h3><p class="rd2" id="rdC"></p><svg id="cC" role="img" aria-label="How the implied range for this contract changed over time"></svg></figure>
+    </div>
+    <p class="cap">On any chart: drag to zoom, pinch or ctrl-scroll to zoom at the pointer, double-click to reset. Bands show the middle 50% and 90% of implied outcomes.</p>
+  </section>
+
+  <footer>
+    <span>Source: CME Group end-of-day option settlements, <span id="span"></span>. Fitted, risk-neutral distributions; not forecasts and not advice.</span>
+    <button type="button" data-method>How this is built</button>
+  </footer>
+</main>
+
+<dialog id="method" aria-labelledby="mh"><div class="dlg">
+  <header><h2 id="mh">How this is built</h2><button class="x" type="button" id="mx">Close</button></header>
+  <h3>Source</h3>
+  <p>CME Group end-of-day settlement prices for options on futures, collected daily from <span id="m-span"></span>, for 39 markets. Twenty-two have history from April 20; most of the rest start June 16. The page carries <b id="m-rows"></b> fitted distributions, one per market, trading day and option expiry. It ships fitted parameters and the forward price each chain implies, not CME prices.</p>
+  <h3>From option prices to a distribution</h3>
+  <ul>
+    <li><b>Forward.</b> Put-call parity across strikes near the money gives the forward price the option chain itself implies.</li>
+    <li><b>Implied volatility.</b> Black-76 on out-of-the-money puts and calls, for strikes within three at-the-money standard deviations. A settle more than 10% off its neighbours’ volatility is dropped as stale.</li>
+    <li><b>Smile.</b> An arbitrage-free eSSVI curve (three parameters) is fitted to total variance. Equity indexes try a mixture of two lognormals first, which handles their steep downside skew better.</li>
+    <li><b>Distribution.</b> The probability of finishing below any price is the slope of option value against strike (Breeden–Litzenberger), which both models give in closed form. Your browser draws every curve from those formulas.</li>
+  </ul>
+  <h3>Checks a fit must pass</h3>
+  <p>At least eight usable strikes and seven days to expiry; total probability within 1% of one; mean within 2% of the forward; no negative density; median within 4% of the lognormal benchmark; width between 0.40 and 2.25 times at-the-money volatility. Of <b id="m-chains"></b> chain-days read, <b id="m-stale"></b> were dropped because the chain repeated the previous day’s settles, <b id="m-par"></b> failed the parity check on price units, and <b id="m-gates"></b> failed a fit check.</p>
+  <h3>Reading the page</h3>
+  <ul>
+    <li><b>Expected move</b> is half the distance between the 16th and 84th percentiles: roughly two-in-three odds of finishing within it.</li>
+    <li><b>Lean</b> compares the tails in log terms: distance from the median down to the 5th percentile, over the distance up to the 95th. Above 1 means the downside tail is longer.</li>
+    <li><b>Horizons.</b> Markets list different expiries, so the 1, 3 and 6-month views blend the two expiries either side of the horizon, each rescaled by the square root of time. Where a market lists nothing on one side, the nearest expiry is rescaled alone.</li>
+    <li><b>Overlap</b> is the area shared by two distributions of the same contract’s price, one week apart.</li>
+  </ul>
+  <h3>Risk-neutral is not real-world</h3>
+  <p>Option prices reflect probability and the price of insurance together. Investors usually pay up for protection against bad outcomes, so these distributions tend to put more weight on them than a forecaster would. Read the numbers as what is priced, not what will happen.</p>
+  <h3>Left out</h3>
+  <p>RBOB gasoline (settles too stale to fit), heating oil (its main chain is average-price options), other average-price and spread options, and short-term interest rate options, which are out of scope here.</p>
+  <h3>Limits</h3>
+  <ul>
+    <li>Options are treated as European and discounted at a flat 4.37%. Most of these options are American; the effect is small for near-the-money strikes.</li>
+    <li>Some chains are stamped one session late, so a date can lag the trading day by one.</li>
+    <li>Before mid-June, history outside currencies and equity indexes lacks short-dated expiries.</li>
+    <li>Expiry dates marked ≈ are estimated from the product’s usual day of the month.</li>
+    <li>Dairy, rough rice and palladium trade thinly; their curves rest on few strikes and move in jumps.</li>
+    <li>There is no scorecard of outcomes. Only about 61 expiries have settled, most in one October–November sell-off, which is too few and too clustered to judge calibration.</li>
+  </ul>
+</div></dialog>
+
+<script>
+/* Risk-neutral density math. Mirrors rndmath.py cdf_k(); checked against Python by check.js. */
+const RND=(()=>{
+  // standard normal CDF, double precision (Graeme West's algorithm)
+  function ncdf(x){
+    const a=Math.abs(x);let c;
+    if(a>37)c=0;
+    else{const e=Math.exp(-a*a/2);
+      if(a<7.07106781186547){
+        let b=3.52624965998911e-2*a+0.700383064443688;b=b*a+6.37396220353165;b=b*a+33.912866078383;b=b*a+112.079291497871;
+        b=b*a+221.213596169931;b=b*a+220.206867912376;c=e*b;
+        b=8.83883476483184e-2*a+1.75566716318264;b=b*a+16.064177579207;b=b*a+86.7807322029461;b=b*a+296.564248779674;
+        b=b*a+637.333633378831;b=b*a+793.826512519948;b=b*a+440.413735824752;c/=b}
+      else{let b=a+.65;b=a+4/b;b=a+3/b;b=a+2/b;b=a+1/b;c=e/b/2.506628274631}}
+    return x>0?1-c:c}
+  // P(S_T <= F e^k). 3 params: eSSVI slice (theta, rho, phi). 5 params: two-lognormal mixture (mu1, mu2, s1, s2, w1).
+  function cdfK(k,p){
+    if(p.length===3){
+      const th=p[0],rho=p[1],phi=p[2],u=phi*k+rho,s=Math.sqrt(u*u+1-rho*rho),
+        w=.5*th*(1+rho*phi*k+s),wp=.5*th*phi*(rho+u/s),sw=Math.sqrt(w),d2=-k/sw-sw/2;
+      return ncdf(-d2)+Math.exp(-.5*d2*d2)/2.5066282746310002*wp/(2*sw)}
+    return p[4]*ncdf((k-p[0])/p[2])+(1-p[4])*ncdf((k-p[1])/p[3])}
+  const years=t=>Math.max(t,.5)/365;
+  // one listed expiry. r = [tenorDays, F, atm, ...prm]
+  function listed(t,F,atm,prm){return{F,T:t,s:atm*Math.sqrt(years(t)),cdf:k=>cdfK(k,prm)}}
+  // constant horizon H days: the two listed expiries either side, each rescaled by sqrt(time), weighted linearly in time
+  function blend(a,b,H){
+    if(!b||a.T===b.T)b=null;
+    const ca=Math.sqrt(years(a.T)/years(H));
+    if(!b)return{F:a.F,T:H,s:a.s/ca,cdf:k=>a.cdf(k*ca),far:Math.abs(Math.log(a.T/H))>.22};
+    const w=Math.min(1,Math.max(0,(H-a.T)/(b.T-a.T))),cb=Math.sqrt(years(b.T)/years(H));
+    return{F:w<.5?a.F:b.F,T:H,s:Math.sqrt((1-w)*a.s*a.s/ca/ca+w*b.s*b.s/cb/cb),cdf:k=>(1-w)*a.cdf(k*ca)+w*b.cdf(k*cb),
+      far:(w===0&&Math.abs(Math.log(a.T/H))>.22)||(w===1&&Math.abs(Math.log(b.T/H))>.22)}}
+  function quant(d,p){let lo=-8*d.s,hi=8*d.s;for(let i=0;i<52;i++){const m=(lo+hi)/2;d.cdf(m)<p?lo=m:hi=m}return(lo+hi)/2}
+  // density of the log return on an even grid
+  function curve(d,lo,hi,n){
+    const k=new Float64Array(n),f=new Float64Array(n),h=(hi-lo)/(n-1);let prev=d.cdf(lo-h/2);
+    for(let i=0;i<n;i++){k[i]=lo+i*h;const c=d.cdf(k[i]+h/2);f[i]=Math.max(0,(c-prev)/h);prev=c}
+    return{k,f,h}}
+  const QS=[.05,.16,.25,.5,.75,.84,.95];
+  function stats(d){
+    const q=QS.map(p=>quant(d,p)),e=q.map(Math.exp);
+    return{q,move:(e[5]-e[1])/2,lo:e[0]-1,hi:e[6]-1,med:e[3]-1,lean:(e[3]-e[0])/(e[6]-e[3])}}
+  return{ncdf,cdfK,listed,blend,quant,curve,stats,QS}})();
+
+const D={"asof":"2026-12-09","horizons":[30,91,182],"weeks":["2026-04-22","2026-04-29","2026-05-06","2026-05-13","2026-05-20","2026-05-27","2026-06-03","2026-06-10","2026-06-17","2026-06-24","2026-07-01","2026-07-08","2026-07-15","2026-07-22","2026-07-29","2026-08-05","2026-08-12","2026-08-19","2026-08-26","2026-09-02","2026-09-09","2026-09-16","2026-09-23","2026-09-30","2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-11","2026-11-18","2026-11-25","2026-12-02","2026-12-09"],"markets":[{"c":"ZT","n":"2-year note","k":"Treasuries","u":"points","first":"2026-04-20","nd":141,"e":[["May 2026","2026-05-22",1],["Jun 2026","2026-06-22",1],["Jul 2026","2026-07-22",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-22",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Mar 2027","2027-03-25",0],["May 2027","2027-05-21",0]]},{"c":"ZF","n":"5-year note","k":"Treasuries","u":"points","first":"2026-04-20","nd":145,"e":[["May 2026","2026-05-22",1],["Jun 2026","2026-06-22",1],["Jul 2026","2026-07-22",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-22",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Mar 2027","2027-03-25",0],["May 2027","2027-05-21",0]]},{"c":"ZN","n":"10-year note","k":"Treasuries","u":"points","first":"2026-04-20","nd":147,"e":[["May 2026","2026-05-22",1],["Jun 2026","2026-06-22",1],["Jul 2026","2026-07-22",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-22",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Mar 2027","2027-03-25",0],["May 2027","2027-05-21",0]]},{"c":"TN","n":"Ultra 10-year","k":"Treasuries","u":"points","first":"2026-06-16","nd":109,"e":[["Jul 2026","2026-07-22",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-22",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Mar 2027","2027-03-25",0],["May 2027","2027-05-21",0]]},{"c":"ZB","n":"Treasury bond","k":"Treasuries","u":"points","first":"2026-04-20","nd":143,"e":[["May 2026","2026-05-22",1],["Jun 2026","2026-06-22",1],["Jul 2026","2026-07-22",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-22",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Mar 2027","2027-03-25",0],["May 2027","2027-05-21",0]]},{"c":"UB","n":"Ultra bond","k":"Treasuries","u":"points","first":"2026-06-16","nd":109,"e":[["Jul 2026","2026-07-22",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-22",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Mar 2027","2027-03-25",0],["May 2027","2027-05-21",0]]},{"c":"6E","n":"Euro","k":"FX","u":"$ per €","first":"2026-04-20","nd":138,"e":[["May 2026","2026-05-08",0],["Jun 2026","2026-06-05",0],["Jul 2026","2026-07-03",0],["Aug 2026","2026-08-07",0],["Sep 2026","2026-09-04",0],["Oct 2026","2026-10-09",0],["Nov 2026","2026-11-06",0],["Dec 2026","2026-12-04",0],["Jan 2027","2027-01-08",0],["Feb 2027","2027-02-05",0],["Mar 2027","2027-03-05",0],["Apr 2027","2027-04-09",0],["May 2027","2027-05-07",0],["Jun 2027","2027-06-04",0],["Jul 2027","2027-07-09",0],["Aug 2027","2027-08-06",0],["Sep 2027","2027-09-03",0],["Oct 2027","2027-10-08",0],["Nov 2027","2027-11-05",0],["Dec 2027","2027-12-03",0]]},{"c":"6B","n":"British pound","k":"FX","u":"$ per £","first":"2026-04-20","nd":139,"e":[["May 2026","2026-05-08",0],["Jun 2026","2026-06-05",0],["Jul 2026","2026-07-03",0],["Aug 2026","2026-08-07",0],["Sep 2026","2026-09-04",0],["Oct 2026","2026-10-09",0],["Nov 2026","2026-11-06",0],["Dec 2026","2026-12-04",0],["Jan 2027","2027-01-08",0],["Feb 2027","2027-02-05",0],["Mar 2027","2027-03-05",0],["Apr 2027","2027-04-09",0],["May 2027","2027-05-07",0],["Jun 2027","2027-06-04",0],["Jul 2027","2027-07-09",0],["Aug 2027","2027-08-06",0],["Sep 2027","2027-09-03",0],["Oct 2027","2027-10-08",0],["Nov 2027","2027-11-05",0],["Dec 2027","2027-12-03",0]]},{"c":"6J","n":"Japanese yen","k":"FX","u":"$ per ¥","first":"2026-04-20","nd":139,"e":[["May 2026","2026-05-08",0],["Jun 2026","2026-06-05",0],["Jul 2026","2026-07-03",0],["Aug 2026","2026-08-07",0],["Sep 2026","2026-09-04",0],["Oct 2026","2026-10-09",0],["Nov 2026","2026-11-06",0],["Dec 2026","2026-12-04",0],["Jan 2027","2027-01-08",0],["Feb 2027","2027-02-05",0],["Mar 2027","2027-03-05",0],["Apr 2027","2027-04-09",0],["May 2027","2027-05-07",0],["Jun 2027","2027-06-04",0],["Jul 2027","2027-07-09",0],["Aug 2027","2027-08-06",0],["Sep 2027","2027-09-03",0],["Oct 2027","2027-10-08",0],["Nov 2027","2027-11-05",0],["Dec 2027","2027-12-03",0]]},{"c":"6C","n":"Canadian dollar","k":"FX","u":"$ per C$","first":"2026-04-20","nd":139,"e":[["May 2026","2026-05-08",0],["Jun 2026","2026-06-05",0],["Jul 2026","2026-07-03",0],["Aug 2026","2026-08-07",0],["Sep 2026","2026-09-04",0],["Oct 2026","2026-10-09",0],["Nov 2026","2026-11-06",0],["Dec 2026","2026-12-04",0],["Jan 2027","2027-01-08",0],["Feb 2027","2027-02-05",0],["Mar 2027","2027-03-05",0],["Apr 2027","2027-04-09",0],["May 2027","2027-05-07",0],["Jun 2027","2027-06-04",0],["Jul 2027","2027-07-09",0],["Aug 2027","2027-08-06",0],["Sep 2027","2027-09-03",0],["Oct 2027","2027-10-08",0],["Nov 2027","2027-11-05",0],["Dec 2027","2027-12-03",0]]},{"c":"6A","n":"Australian dollar","k":"FX","u":"$ per A$","first":"2026-04-20","nd":139,"e":[["May 2026","2026-05-08",0],["Jun 2026","2026-06-05",0],["Jul 2026","2026-07-03",0],["Aug 2026","2026-08-07",0],["Sep 2026","2026-09-04",0],["Oct 2026","2026-10-09",0],["Nov 2026","2026-11-06",0],["Dec 2026","2026-12-04",0],["Jan 2027","2027-01-08",0],["Feb 2027","2027-02-05",0],["Mar 2027","2027-03-05",0],["Apr 2027","2027-04-09",0],["May 2027","2027-05-07",0],["Jun 2027","2027-06-04",0],["Jul 2027","2027-07-09",0],["Aug 2027","2027-08-06",0],["Sep 2027","2027-09-03",0],["Oct 2027","2027-10-08",0],["Nov 2027","2027-11-05",0],["Dec 2027","2027-12-03",0]]},{"c":"6N","n":"New Zealand dollar","k":"FX","u":"$ per NZ$","first":"2026-04-20","nd":139,"e":[["May 2026","2026-05-08",0],["Jun 2026","2026-06-05",0],["Jul 2026","2026-07-03",0],["Aug 2026","2026-08-07",0],["Sep 2026","2026-09-04",0],["Oct 2026","2026-10-09",0],["Nov 2026","2026-11-06",0],["Dec 2026","2026-12-04",0],["Jan 2027","2027-01-08",0],["Feb 2027","2027-02-05",0],["Mar 2027","2027-03-05",0],["Apr 2027","2027-04-09",0],["Jun 2027","2027-06-04",0],["Sep 2027","2027-09-03",0]]},{"c":"ES","n":"S&P 500","k":"Equity indexes","u":"index points","first":"2026-04-20","nd":142,"e":[["Jun 2026","2026-06-19",0],["Sep 2026","2026-09-18",0],["Dec 2026","2026-12-18",0],["Mar 2027","2027-03-19",0],["Jun 2027","2027-06-17",0],["Sep 2027","2027-09-17",0],["Dec 2027","2027-12-17",0]]},{"c":"SME","n":"S&P 500 month-end","k":"Equity indexes","u":"index points","first":"2026-06-16","nd":104,"e":[["Jun 2026","2026-06-30",1],["Jul 2026","2026-07-30",1],["Aug 2026","2026-08-28",1],["Sep 2026","2026-09-30",1],["Oct 2026","2026-10-30",0],["Nov 2026","2026-11-30",0],["Dec 2026","2026-12-31",0],["Jan 2027","2027-01-29",0],["Feb 2027","2027-02-26",0],["Mar 2027","2027-03-31",0],["Apr 2027","2027-04-30",0],["May 2027","2027-05-28",0]]},{"c":"NQ","n":"Nasdaq-100","k":"Equity indexes","u":"index points","first":"2026-04-20","nd":139,"e":[["Jun 2026","2026-06-19",0],["Sep 2026","2026-09-18",0],["Dec 2026","2026-12-18",0],["Mar 2027","2027-03-19",0],["Jun 2027","2027-06-17",0],["Sep 2027","2027-09-17",0],["Dec 2027","2027-12-17",0],["Dec 2028","2028-12-15",0],["Jun 2029","2029-06-15",0]]},{"c":"YM","n":"Dow","k":"Equity indexes","u":"index points","first":"2026-04-20","nd":135,"e":[["Jun 2026","2026-06-19",0],["Sep 2026","2026-09-18",0],["Dec 2026","2026-12-18",0],["Mar 2027","2027-03-19",0],["Jun 2027","2027-06-17",0],["Sep 2027","2027-09-17",0]]},{"c":"RTY","n":"Russell 2000","k":"Equity indexes","u":"index points","first":"2026-04-20","nd":139,"e":[["Jun 2026","2026-06-19",0],["Sep 2026","2026-09-18",0],["Dec 2026","2026-12-18",0],["Mar 2027","2027-03-19",0],["Jun 2027","2027-06-17",0],["Sep 2027","2027-09-17",0],["Dec 2027","2027-12-17",0]]},{"c":"GC","n":"Gold","k":"Metals","u":"$/oz","first":"2026-04-20","nd":150,"e":[["May 2026","2026-05-26",1],["Jun 2026","2026-06-26",1],["Jul 2026","2026-07-24",1],["Aug 2026","2026-08-26",1],["Sep 2026","2026-09-25",1],["Oct 2026","2026-10-27",0],["Nov 2026","2026-11-24",0],["Dec 2026","2026-12-28",0],["Jan 2027","2027-01-26",0],["Feb 2027","2027-02-23",0],["Mar 2027","2027-03-24",0],["Apr 2027","2027-04-27",0],["May 2027","2027-05-25",0],["Jun 2027","2027-06-24",0],["Jul 2027","2027-07-27",0],["Aug 2027","2027-08-26",0],["Sep 2027","2027-09-27",0],["Oct 2027","2027-10-26",0],["Nov 2027","2027-11-23",0]]},{"c":"SI","n":"Silver","k":"Metals","u":"$/oz","first":"2026-04-20","nd":150,"e":[["May 2026","2026-05-26",1],["Jun 2026","2026-06-26",1],["Jul 2026","2026-07-24",1],["Aug 2026","2026-08-26",1],["Sep 2026","2026-09-25",1],["Oct 2026","2026-10-27",0],["Nov 2026","2026-11-24",0],["Dec 2026","2026-12-28",0],["Jan 2027","2027-01-26",0],["Feb 2027","2027-02-23",0],["Mar 2027","2027-03-24",0],["Apr 2027","2027-04-27",0],["May 2027","2027-05-25",0],["Jun 2027","2027-06-24",0],["Jul 2027","2027-07-27",0],["Aug 2027","2027-08-26",0],["Sep 2027","2027-09-27",0],["Oct 2027","2027-10-26",0],["Nov 2027","2027-11-23",0]]},{"c":"HG","n":"Copper","k":"Metals","u":"$/lb","first":"2026-04-20","nd":150,"e":[["May 2026","2026-05-26",1],["Jun 2026","2026-06-26",1],["Jul 2026","2026-07-24",1],["Aug 2026","2026-08-26",1],["Sep 2026","2026-09-25",1],["Oct 2026","2026-10-27",0],["Nov 2026","2026-11-24",0],["Dec 2026","2026-12-28",0],["Jan 2027","2027-01-26",0],["Feb 2027","2027-02-23",0],["Mar 2027","2027-03-24",0],["Apr 2027","2027-04-27",0],["May 2027","2027-05-25",0],["Jun 2027","2027-06-24",0],["Jul 2027","2027-07-27",0],["Aug 2027","2027-08-26",0],["Sep 2027","2027-09-27",0],["Oct 2027","2027-10-26",0],["Nov 2027","2027-11-23",0]]},{"c":"PL","n":"Platinum","k":"Metals","u":"$/oz","first":"2026-06-16","nd":103,"e":[["Jul 2026","2026-07-16",1],["Aug 2026","2026-08-14",1],["Sep 2026","2026-09-16",1],["Oct 2026","2026-10-16",1],["Nov 2026","2026-11-18",0],["Dec 2026","2026-12-16",0],["Jan 2027","2027-01-20",0],["Feb 2027","2027-02-17",0],["Mar 2027","2027-03-17",0],["Jun 2027","2027-06-16",0],["Sep 2027","2027-09-15",0],["Dec 2027","2027-12-15",0]]},{"c":"PA","n":"Palladium","k":"Metals","u":"$/oz","first":"2026-06-16","nd":62,"e":[["Jul 2026","2026-07-17",1],["Aug 2026","2026-08-18",1],["Sep 2026","2026-09-18",1],["Oct 2026","2026-10-16",1],["Nov 2026","2026-11-18",0],["Dec 2026","2026-12-16",0],["Jan 2027","2027-01-20",0],["Feb 2027","2027-02-17",0],["May 2027","2027-05-19",0],["Aug 2027","2027-08-18",0],["Nov 2027","2027-11-17",0],["Feb 2028","2028-02-18",1]]},{"c":"CL","n":"WTI crude oil","k":"Energy","u":"$/bbl","first":"2026-04-20","nd":134,"e":[["Jun 2026","2026-06-16",1],["Jul 2026","2026-07-16",1],["Aug 2026","2026-08-14",1],["Sep 2026","2026-09-16",1],["Oct 2026","2026-10-16",1],["Nov 2026","2026-11-17",0],["Dec 2026","2026-12-16",0],["Jan 2027","2027-01-14",0],["Feb 2027","2027-02-17",0],["Mar 2027","2027-03-17",0],["Apr 2027","2027-04-15",0],["May 2027","2027-05-17",0],["Jun 2027","2027-06-16",0],["Jul 2027","2027-07-15",0],["Aug 2027","2027-08-17",0],["Sep 2027","2027-09-16",0],["Oct 2027","2027-10-15",0],["Nov 2027","2027-11-16",0]]},{"c":"NG","n":"Natural gas","k":"Energy","u":"$/MMBtu","first":"2026-04-20","nd":135,"e":[["May 2026","2026-05-26",1],["Jun 2026","2026-06-26",1],["Jul 2026","2026-07-24",1],["Aug 2026","2026-08-26",1],["Sep 2026","2026-09-25",1],["Oct 2026","2026-10-27",0],["Nov 2026","2026-11-24",0],["Dec 2026","2026-12-28",0],["Jan 2027","2027-01-26",0],["Feb 2027","2027-02-23",0],["Mar 2027","2027-03-25",0],["Apr 2027","2027-04-26",1],["May 2027","2027-05-25",0],["Jun 2027","2027-06-25",1],["Jul 2027","2027-07-27",0],["Aug 2027","2027-08-26",0],["Sep 2027","2027-09-27",0],["Oct 2027","2027-10-26",0]]},{"c":"ZC","n":"Corn","k":"Grains","u":"$/bu","first":"2026-04-20","nd":135,"e":[["May 2026","2026-05-22",1],["Jun 2026","2026-06-23",1],["Jul 2026","2026-07-23",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-23",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Mar 2027","2027-03-25",0],["Apr 2027","2027-04-23",0],["May 2027","2027-05-21",0],["Jun 2027","2027-06-25",0],["Aug 2027","2027-08-27",0],["Nov 2027","2027-11-26",0],["Feb 2028","2028-02-23",1]]},{"c":"ZS","n":"Soybeans","k":"Grains","u":"$/bu","first":"2026-04-20","nd":136,"e":[["May 2026","2026-05-22",1],["Jun 2026","2026-06-23",1],["Jul 2026","2026-07-23",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-23",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Mar 2027","2027-03-25",0],["Apr 2027","2027-04-23",0],["May 2027","2027-05-21",0],["Jun 2027","2027-06-25",0],["Jul 2027","2027-07-23",0],["Aug 2027","2027-08-27",0],["Oct 2027","2027-10-22",0],["Dec 2027","2027-12-23",0],["Feb 2028","2028-02-23",1]]},{"c":"ZW","n":"Wheat","k":"Grains","u":"$/bu","first":"2026-04-20","nd":136,"e":[["May 2026","2026-05-22",1],["Jun 2026","2026-06-23",1],["Jul 2026","2026-07-23",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-23",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Mar 2027","2027-03-25",0],["Apr 2027","2027-04-23",0],["Jun 2027","2027-06-25",0],["Aug 2027","2027-08-27",0],["Nov 2027","2027-11-26",0],["Feb 2028","2028-02-23",1]]},{"c":"KE","n":"KC wheat","k":"Grains","u":"$/bu","first":"2026-06-16","nd":104,"e":[["Jul 2026","2026-07-23",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-23",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Apr 2027","2027-04-23",0],["Jun 2027","2027-06-25",0],["Aug 2027","2027-08-27",0],["Nov 2027","2027-11-26",0]]},{"c":"ZL","n":"Soybean oil","k":"Grains","u":"¢/lb","first":"2026-06-16","nd":100,"e":[["Jul 2026","2026-07-23",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-23",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Mar 2027","2027-03-25",0],["Apr 2027","2027-04-23",0],["Jun 2027","2027-06-25",0],["Jul 2027","2027-07-23",0],["Aug 2027","2027-08-27",0],["Sep 2027","2027-09-24",0],["Nov 2027","2027-11-26",0]]},{"c":"ZM","n":"Soybean meal","k":"Grains","u":"$/ton","first":"2026-06-16","nd":100,"e":[["Jul 2026","2026-07-23",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-23",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Mar 2027","2027-03-25",0],["Apr 2027","2027-04-23",0],["Jun 2027","2027-06-25",0],["Jul 2027","2027-07-23",0],["Aug 2027","2027-08-27",0],["Sep 2027","2027-09-24",0],["Nov 2027","2027-11-26",0]]},{"c":"ZR","n":"Rough rice","k":"Grains","u":"$/cwt","first":"2026-06-16","nd":74,"e":[["Jul 2026","2026-07-23",1],["Aug 2026","2026-08-21",1],["Sep 2026","2026-09-23",1],["Oct 2026","2026-10-23",0],["Nov 2026","2026-11-20",0],["Dec 2026","2026-12-24",0],["Jan 2027","2027-01-22",0],["Feb 2027","2027-02-19",0],["Apr 2027","2027-04-23",0],["Jun 2027","2027-06-25",0],["Aug 2027","2027-08-27",0],["Oct 2027","2027-10-22",0]]},{"c":"LE","n":"Live cattle","k":"Livestock and dairy","u":"¢/lb","first":"2026-06-16","nd":120,"e":[["Jul 2026","2026-07-03",1],["Aug 2026","2026-08-04",1],["Sep 2026","2026-09-04",1],["Oct 2026","2026-10-02",0],["Nov 2026","2026-11-06",0],["Dec 2026","2026-12-04",1],["Feb 2027","2027-02-05",0],["Mar 2027","2027-03-05",0],["Apr 2027","2027-04-02",0],["Jun 2027","2027-06-04",0],["Aug 2027","2027-08-06",0],["Oct 2027","2027-10-01",0],["Dec 2027","2027-12-03",0],["Feb 2028","2028-02-04",1],["Apr 2028","2028-04-04",1]]},{"c":"GF","n":"Feeder cattle","k":"Livestock and dairy","u":"¢/lb","first":"2026-06-16","nd":120,"e":[["Aug 2026","2026-08-27",1],["Sep 2026","2026-09-25",1],["Oct 2026","2026-10-29",0],["Nov 2026","2026-11-19",0],["Jan 2027","2027-01-28",0],["Mar 2027","2027-03-25",0],["Apr 2027","2027-04-29",0],["May 2027","2027-05-27",0],["Aug 2027","2027-08-26",0],["Sep 2027","2027-09-30",0],["Oct 2027","2027-10-28",0],["Nov 2027","2027-11-18",0],["Jan 2028","2028-01-27",0]]},{"c":"HE","n":"Lean hogs","k":"Livestock and dairy","u":"¢/lb","first":"2026-06-16","nd":120,"e":[["Jul 2026","2026-07-14",1],["Aug 2026","2026-08-14",1],["Sep 2026","2026-09-14",1],["Oct 2026","2026-10-14",0],["Nov 2026","2026-11-13",0],["Dec 2026","2026-12-14",0],["Jan 2027","2027-01-15",0],["Feb 2027","2027-02-12",0],["Mar 2027","2027-03-12",0],["Apr 2027","2027-04-14",0],["May 2027","2027-05-14",0],["Jun 2027","2027-06-14",0],["Jul 2027","2027-07-15",0],["Aug 2027","2027-08-13",0],["Oct 2027","2027-10-14",0],["Dec 2027","2027-12-14",0],["Feb 2028","2028-02-14",1]]},{"c":"DC","n":"Class III milk","k":"Livestock and dairy","u":"$/cwt","first":"2026-06-16","nd":104,"e":[["Aug 2026","2026-08-04",1],["Sep 2026","2026-09-04",1],["Nov 2026","2026-11-03",0],["Dec 2026","2026-12-04",1],["Feb 2027","2027-02-02",0],["Mar 2027","2027-03-04",1],["May 2027","2027-05-04",0],["Jun 2027","2027-06-04",1],["Aug 2027","2027-08-04",1],["Sep 2027","2027-09-28",0],["Nov 2027","2027-11-04",1],["Jan 2028","2028-01-04",0],["Feb 2028","2028-02-04",1],["Apr 2028","2028-04-04",1]]},{"c":"GDK","n":"Class IV milk","k":"Livestock and dairy","u":"$/cwt","first":"2026-06-16","nd":104,"e":[["Aug 2026","2026-08-04",1],["Sep 2026","2026-09-04",1],["Nov 2026","2026-11-03",0],["Dec 2026","2026-12-04",1],["Feb 2027","2027-02-02",0],["Mar 2027","2027-03-04",1],["May 2027","2027-05-04",0],["Jun 2027","2027-06-04",1],["Aug 2027","2027-08-04",1],["Sep 2027","2027-09-28",0],["Nov 2027","2027-11-04",1],["Jan 2028","2028-01-04",0],["Feb 2028","2028-02-04",1],["Apr 2028","2028-04-04",1]]},{"c":"CSC","n":"Cheese","k":"Livestock and dairy","u":"$/lb","first":"2026-06-16","nd":104,"e":[["Aug 2026","2026-08-04",1],["Sep 2026","2026-09-04",1],["Nov 2026","2026-11-03",0],["Dec 2026","2026-12-04",1],["Feb 2027","2027-02-02",0],["Mar 2027","2027-03-04",1],["May 2027","2027-05-04",0],["Jun 2027","2027-06-04",1],["Aug 2027","2027-08-04",1],["Sep 2027","2027-09-28",0],["Nov 2027","2027-11-04",1],["Jan 2028","2028-01-04",0],["Feb 2028","2028-02-04",1]]},{"c":"CB","n":"Butter","k":"Livestock and dairy","u":"¢/lb","first":"2026-06-16","nd":104,"e":[["Aug 2026","2026-08-04",1],["Sep 2026","2026-09-04",1],["Nov 2026","2026-11-03",0],["Dec 2026","2026-12-04",1],["Feb 2027","2027-02-02",0],["Mar 2027","2027-03-04",1],["May 2027","2027-05-04",0],["Jun 2027","2027-06-04",1],["Aug 2027","2027-08-04",1],["Sep 2027","2027-09-28",0],["Nov 2027","2027-11-04",1],["Jan 2028","2028-01-04",0],["Feb 2028","2028-02-04",1],["May 2028","2028-05-04",1]]},{"c":"GNF","n":"Nonfat dry milk","k":"Livestock and dairy","u":"¢/lb","first":"2026-06-16","nd":104,"e":[["Aug 2026","2026-08-04",1],["Sep 2026","2026-09-04",1],["Nov 2026","2026-11-03",0],["Dec 2026","2026-12-04",1],["Feb 2027","2027-02-02",0],["Mar 2027","2027-03-04",1],["May 2027","2027-05-04",0],["Jun 2027","2027-06-04",1],["Aug 2027","2027-08-04",1],["Sep 2027","2027-09-28",0],["Nov 2027","2027-11-04",1],["Jan 2028","2028-01-04",0],["Feb 2028","2028-02-04",1],["May 2028","2028-05-04",1]]}],"snap":[{"ZT":[[22,7,101.749,0.02056,2.43471e-05,-0.0364354,157.662],[51,8,101.762,0.0223,3.981e-05,0.036113,216.851],[79,9,101.749,0.0201,7.39324e-05,0.0561226,136.575],[113,10,101.739,0.02017,9.50581e-05,0.00495712,96.5009],[170,11,101.739,0.02024,0.000177421,0.0951977,74.0709]],"ZF":[[23,7,104.64,0.0427,0.000109738,0.131984,84.1585],[51,8,104.117,0.04085,0.000218507,0.0385801,71.4576],[79,9,104.164,0.04946,0.000329509,0.104205,71.1179],[113,10,104.001,0.04185,0.000496201,0.125758,45.1953],[170,11,103.931,0.04304,0.000794339,0.075356,43.2687]],"ZN":[[22,7,105.687,0.05954,0.00020063,-0.0589197,64.5968],[52,8,106.5,0.05855,0.000449149,0.0259798,49.6252],[79,9,105.687,0.0592,0.000719869,-0.035808,39.9295],[113,10,105.576,0.06387,0.00120585,0.115998,22.9101],[171,11,106.378,0.0638,0.00201549,0.0496733,18.981]],"TN":[[23,5,108.063,0.07144,0.000288403,0.107427,59.5189],[51,6,107.007,0.08765,0.000596597,0.0740573,54.3105],[79,7,107.079,0.07185,0.000878763,0.0170355,46.3553],[113,8,106.796,0.06293,0.00112072,0.0220585,41.2319],[171,9,107.878,0.06345,0.00171036,0.119761,40.9163]],"ZB":[[22,7,105.803,0.1069,0.000707001,0.10806,38.4033],[51,8,105.725,0.1333,0.00124887,-0.0160665,36.7812],[79,9,105.656,0.1092,0.0024283,-0.064115,22.6364],[114,10,106.875,0.126,0.00476309,-0.0146226,13.5937],[170,11,105.278,0.1146,0.00588002,-0.0436012,14.26]],"UB":[[22,5,107.661,0.1623,0.000444831,-0.0727071,81.2183],[51,6,107.418,0.115,0.00157629,0.0401895,33.0287],[79,7,107.583,0.1421,0.00289364,-0.0297358,23.1851],[114,8,108.659,0.138,0.00565236,0.305791,11.1176],[170,9,106.872,0.1349,0.00780292,0.31551,11.7847]],"6E":[[8,7,1.0989,0.07401,0.000114627,-0.0540977,92.0322],[37,8,1.0911,0.06024,0.000354371,-0.0958473,50.8322],[65,9,1.0911,0.06132,0.000646036,-0.125298,36.509],[93,10,1.0911,0.06066,0.00090837,-0.122613,32.753],[128,11,1.09579,0.06109,0.00125476,-0.143197,28.9304],[156,12,1.09581,0.0639,0.00170839,-0.154915,24.2707],[184,13,1.09579,0.0643,0.00199364,-0.1546,23.9561],[219,14,1.10055,0.06389,0.00238343,-0.15173,21.5063],[247,15,1.10056,0.06435,0.00274642,-0.15491,20.0606],[275,16,1.10056,0.06457,0.00307397,-0.154362,19.7287],[310,17,1.10528,0.065,0.00354701,-0.157285,17.199],[338,18,1.1053,0.06515,0.00389957,-0.155852,16.821]],"6B":[[8,7,1.3123,0.07153,0.000109507,-0.189521,80.9929],[37,8,1.30171,0.06159,0.000363137,-0.17115,48.8119],[65,9,1.30171,0.06391,0.000713586,-0.229516,31.8088],[93,10,1.3017,0.06423,0.000998406,-0.207301,29.6235],[128,11,1.30179,0.06538,0.00148814,-0.265081,21.8818],[156,12,1.30179,0.06662,0.00186687,-0.246546,20.7865],[184,13,1.30181,0.06736,0.0022534,-0.2445,19.3389],[219,14,1.3017,0.06825,0.00279557,-0.267054,16.624],[247,15,1.30171,0.0693,0.00320834,-0.245437,16.5023],[275,16,1.30171,0.07002,0.00364377,-0.251006,15.848],[310,17,1.3014,0.07077,0.0042291,-0.24604,14.3993],[338,18,1.30146,0.07154,0.00472311,-0.239884,12.9819]],"6J":[[8,7,0.00629116,0.07615,0.000131871,0.343095,98.8795],[37,8,0.00627244,0.07961,0.000638808,0.249546,40.5554],[65,9,0.00627243,0.07998,0.00114311,0.283628,28.4982],[93,10,0.00627242,0.07954,0.00164043,0.267231,21.4414],[128,11,0.00632243,0.08116,0.00232935,0.271663,16.2916],[156,12,0.00632251,0.0818,0.00280608,0.173673,18.367],[184,13,0.00632244,0.08213,0.00333308,0.173228,16.3879],[219,14,0.00637258,0.07786,0.00359845,0.143039,16.4318],[247,15,0.00637247,0.07897,0.00416831,0.128142,15.4084],[275,16,0.00637249,0.07977,0.00470555,0.0982641,14.6096],[310,17,0.00642265,0.0799,0.00544301,0.107585,12.7328],[338,18,0.00642289,0.08078,0.00604314,0.0985558,11.7835]],"6C":[[8,7,0.7046,0.05752,7.48592e-05,-0.0925059,81.8308],[37,8,0.703848,0.04775,0.000228044,-0.0969276,50.7514],[66,9,0.703799,0.04801,0.000412976,-0.066745,40.8606],[93,10,0.703848,0.04816,0.00056882,-0.0645242,40.1213],[129,11,0.706804,0.04824,0.000790121,-0.0237684,31.6026],[157,12,0.706788,0.04801,0.000983138,-0.0334355,26.813],[185,13,0.706801,0.04846,0.0011894,-0.0263435,25.0969],[219,14,0.709689,0.04823,0.00138372,-0.0200925,25.1227],[247,15,0.709697,0.04845,0.00158432,-0.0370897,23.9286],[275,16,0.709712,0.04838,0.0017592,-0.030291,23.944],[310,17,0.712659,0.04899,0.00202783,-0.0279655,21.574],[338,18,0.712614,0.04936,0.00223017,-0.0112357,20.74]],"6A":[[8,7,0.662507,0.09993,0.000219864,-0.363819,52.5277],[37,8,0.661915,0.08263,0.000685637,-0.355018,30.6747],[65,9,0.661909,0.08348,0.00122575,-0.338845,23.6076],[93,10,0.661904,0.08372,0.00173862,-0.31545,20.8715],[128,11,0.661552,0.08369,0.00247078,-0.353067,15.6817],[156,12,0.661551,0.08462,0.00306129,-0.367523,13.9714],[184,13,0.661566,0.08499,0.00356606,-0.305101,14.3887],[219,14,0.661709,0.08625,0.00441956,-0.302998,12.4704],[247,15,0.661695,0.08694,0.00514713,-0.314289,11.3305],[275,16,0.661701,0.08739,0.00564298,-0.287882,12.1514],[310,17,0.662105,0.08753,0.00646939,-0.287052,11.1965],[338,18,0.662084,0.08779,0.00718736,-0.297183,10.333]],"6N":[[37,8,0.544163,0.08849,0.000776881,-0.345795,22.203],[65,9,0.544155,0.08874,0.00136091,-0.341896,18.6751],[93,10,0.544142,0.08794,0.00191183,-0.296628,14.8765],[128,11,0.545902,0.08704,0.00273305,-0.32577,11.9653],[184,12,0.545887,0.08796,0.00389951,-0.254849,11.2624],[275,13,0.547672,0.08876,0.00607533,-0.29066,8.79597]],"ES":[[16,2,7415.26,0.1632,-0.0485303,0.00794514,0.0619415,0.0238204,0.153569],[107,3,7485.51,0.163,0.0238682,-0.176186,0.0546432,0.165912,0.85373],[197,4,7562.71,0.1695,0.0360522,-0.258332,0.074019,0.22017,0.84068],[289,5,7646.12,0.1766,-0.33572,0.0449149,0.266135,0.0916954,0.162533]],"SME":[[29,6,7426.21,0.1574,-0.0708215,0.0116019,0.0791731,0.0292472,0.156058],[58,7,7450.24,0.1583,-0.116797,0.0168601,0.117184,0.0407778,0.146359],[86,8,7470.16,0.1608,0.0213622,-0.154437,0.0500143,0.142612,0.854527],[120,9,7432.21,0.1791,-0.212815,0.0296506,0.179972,0.0604918,0.151944],[149,10,7512.53,0.1665,-0.218825,0.0303711,0.192241,0.0645587,0.153759]],"NQ":[[16,2,27563.4,0.2534,-0.0637447,0.0119027,0.0894518,0.0377258,0.17958],[107,3,27862.5,0.2371,-0.208333,0.025834,0.233324,0.0900655,0.154802],[198,4,27709.1,0.2473,-0.303376,0.0393988,0.31816,0.124624,0.177786],[289,5,28523.0,0.2345,-0.353419,0.0390654,0.394888,0.147479,0.175384]],"YM":[[16,2,50980.2,0.1498,-0.0365752,0.00512102,0.054718,0.0255477,0.136787],[107,3,51418.0,0.1494,0.0179294,-0.161562,0.0598368,0.137385,0.876329],[197,4,51883.3,0.1585,0.0231469,-0.244354,0.0853523,0.202143,0.880797],[289,5,52383.0,0.1586,-0.33482,0.0319176,0.212586,0.0990987,0.122718]],"RTY":[[17,2,2753.36,0.2014,0.00752728,-0.0613874,0.0334646,0.0873874,0.87325],[107,3,2793.67,0.2035,-0.125165,0.0271975,0.176667,0.0702712,0.224907],[197,4,2818.39,0.2034,-0.268328,0.0293446,0.270169,0.110041,0.148313],[290,5,2826.32,0.2142,-0.417027,0.0301578,0.369775,0.144053,0.123212],[380,6,2870.54,0.2164,-0.409245,0.0262214,0.44151,0.173702,0.136028]],"GC":[[26,7,3627.7,0.2657,0.00481384,-0.247277,12.9505],[55,8,3627.7,0.2557,0.00937889,-0.223031,9.59184],[83,9,3657.4,0.251,0.0136536,-0.194419,8.42346],[112,10,3657.37,0.2491,0.018145,-0.169691,7.52884],[146,11,3689.68,0.2453,0.0229546,-0.147901,6.75752],[174,12,3689.69,0.2442,0.0271838,-0.121087,5.94953],[204,13,3722.84,0.2428,0.032154,-0.136276,5.47716],[237,14,3721.66,0.2417,0.0370721,-0.120717,5.03722],[267,15,3753.27,0.2413,0.0416835,-0.104593,4.66861],[299,16,3754.91,0.2403,0.0461087,-0.0969836,4.41499],[328,17,3788.28,0.2401,0.050459,-0.0958037,4.24141],[356,18,3788.33,0.2404,0.0545546,-0.0706015,4.03628]],"SI":[[26,7,43.273,0.4828,0.0156324,-0.13727,8.27853],[55,8,43.2729,0.4657,0.0305617,-0.120089,6.18917],[83,9,43.2732,0.4597,0.0453698,-0.103472,4.98395],[112,10,43.6628,0.4585,0.0606869,-0.0846549,4.28421],[146,11,43.6625,0.4504,0.0771061,-0.0702412,3.8111],[174,12,44.0511,0.448,0.0911541,-0.050236,3.44622],[204,13,44.0502,0.4457,0.105181,-0.0407543,3.23989],[237,14,44.4403,0.4438,0.12383,-0.0602369,3.06096],[267,15,44.4381,0.4441,0.141008,-0.0445832,2.77107],[299,16,44.9905,0.4428,0.15953,0.0238347,2.17579],[328,17,44.9978,0.443,0.173141,0.0382462,2.17023],[356,18,44.9993,0.442,0.187088,0.0926922,1.9148]],"HG":[[26,7,5.58704,0.2872,0.00535306,-0.10042,17.1082],[55,8,5.58699,0.2834,0.01118,-0.0854278,10.4263],[83,9,5.58688,0.2758,0.0161592,-0.0934008,8.30522],[112,10,5.64105,0.2774,0.0223317,-0.0947201,6.61606],[146,11,5.64098,0.2763,0.0289592,-0.0871777,5.53494],[174,12,5.69694,0.2759,0.0334892,-0.0420103,5.50755],[204,13,5.69693,0.2757,0.0405542,-0.0623873,4.33033],[237,14,5.75514,0.2723,0.0463481,-0.0398055,4.01586],[267,15,5.75516,0.2704,0.0530787,-0.0379685,3.41573],[299,16,5.84119,0.2708,0.0582542,-0.187527,5.17108],[328,17,5.8416,0.2708,0.0641464,-0.197365,5.25341],[356,18,5.84165,0.2713,0.0671925,-0.177277,5.94954]],"PL":[[14,5,1293.3,0.4467,0.00769619,0.0563151,9.23693],[49,6,1307.3,0.4174,0.0229714,0.0659876,4.98889],[77,7,1307.25,0.4059,0.0350069,0.0572316,3.13741],[105,8,1307.3,0.3914,0.0421887,0.080208,4.35054],[196,9,1319.8,0.3765,0.0742912,0.0826235,3.17978]],"PA":[[14,5,893.593,0.5513,0.0117249,0.211872,4.37879],[49,6,893.594,0.4427,0.0270156,0.233088,3.07294],[77,7,893.583,0.4175,0.0388457,0.440923,1.59367],[168,8,902.092,0.3845,0.0674414,-0.0349836,1.75302],[259,9,912.087,0.3841,0.10223,-0.185667,2.0019],[350,10,924.583,0.3864,0.140886,-0.152935,1.36973],[443,11,939.684,0.3869,0.178353,-0.1503,1.3484]],"CL":[[14,6,86.4098,0.4133,0.00625583,0.0447287,13.9207],[43,7,85.23,0.401,0.0182126,0.0079492,6.95504],[77,8,83.979,0.3971,0.0318405,0.0143124,5.16872],[105,9,82.7089,0.3904,0.0417126,0.000671933,4.56606],[134,10,81.4674,0.3815,0.051037,-0.0234521,4.05886],[166,11,80.2296,0.372,0.0599854,-0.0633578,3.78316],[258,14,75.347,0.3554,0.0890988,-0.112565,3.13831],[349,17,73.7664,0.3385,0.100486,-0.165813,3.3807]],"NG":[[26,7,3.485,0.7821,0.0410867,0.390658,4.3111],[55,8,3.09199,0.7826,0.242887,-0.109239,0.48665,0.195765,0.165228],[83,9,2.37797,0.5771,0.070244,0.260569,3.81617],[113,10,2.35001,0.5154,0.0654377,0.138518,5.21227],[273,15,2.97312,0.3829,0.0987434,0.12706,3.97853]],"ZC":[[22,7,4.60508,0.1528,0.00139808,0.0389507,15.5962],[51,8,4.605,0.1762,0.00404038,0.0828442,12.7564],[79,9,4.6052,0.1753,0.00627427,0.103121,11.3892],[113,10,4.70253,0.1747,0.00864867,0.134452,9.45101],[142,11,4.70251,0.1822,0.0120808,0.169127,7.89647],[170,12,4.78214,0.1846,0.0147657,0.16974,7.33628],[205,13,4.7821,0.198,0.0208946,0.25489,5.17345],[268,14,4.73774,0.2087,0.0302959,0.28928,4.09345],[359,15,4.88499,0.1949,0.0359835,0.329631,3.50952],[448,16,5.01967,0.181,0.0376593,0.287223,3.8859]],"ZS":[[22,7,12.7102,0.1495,0.00130794,0.176979,17.1898],[51,8,12.705,0.162,0.00344311,0.147964,12.4103],[79,9,12.7047,0.1609,0.00523449,0.213104,10.0215],[113,10,12.7443,0.154,0.00707187,0.2573,9.02913],[142,11,12.746,0.1561,0.00892519,0.262675,8.67865],[170,12,12.7694,0.1557,0.0107471,0.249434,7.8644],[205,13,12.7705,0.1624,0.0140785,0.22799,6.83508],[233,14,12.5627,0.1654,0.0166393,0.23683,6.14375],[268,15,12.1665,0.1666,0.0193373,0.22835,5.70797],[324,16,12.0851,0.1629,0.0222699,0.246773,5.0771],[386,17,12.1895,0.1547,0.0240756,0.239828,5.0734],[448,18,12.1758,0.1524,0.0276591,0.432881,3.24589]],"ZW":[[22,7,5.91763,0.2606,0.00388692,0.238258,11.1856],[51,8,5.91764,0.2618,0.00911411,0.3072,8.19758],[79,9,5.91704,0.2594,0.0139896,0.359105,6.41697],[113,10,6.00502,0.2615,0.0198669,0.321713,5.53568],[142,11,6.00486,0.2647,0.02593,0.314755,4.61833],[205,12,6.08469,0.257,0.03614,0.370853,3.78538],[268,13,6.21997,0.2606,0.0480712,0.359967,3.2448],[359,14,6.40783,0.2516,0.0610704,0.393245,2.67511],[448,15,6.57494,0.2547,0.0796609,0.575011,2.06281]],"KE":[[22,5,6.31247,0.2515,0.00351503,0.22458,11.9475],[51,6,6.31227,0.2527,0.0085335,0.335234,7.97761],[79,7,6.31231,0.2495,0.0129839,0.376439,6.5027],[142,8,6.3873,0.2502,0.0240335,0.442429,4.08925],[205,9,6.43721,0.2463,0.0333665,0.422856,3.62723],[268,10,6.54518,0.2481,0.0450973,0.483785,2.72309],[359,11,6.7,0.2114,0.0440989,0.999,1.07135]],"ZL":[[22,5,59.6397,0.2307,0.00307612,-0.152826,11.4043],[51,6,60.1494,0.228,0.00689638,-0.0803376,8.40711],[79,7,60.1507,0.2327,0.0112353,0.00108193,5.92006],[113,8,60.6208,0.2364,0.016724,0.0542615,4.55849],[142,9,60.6195,0.2411,0.0216717,0.0470997,4.35764],[205,10,60.8832,0.2429,0.0317253,0.0703027,3.72775],[233,11,60.7089,0.2382,0.034883,0.0691401,3.66977],[268,12,60.5103,0.2542,0.0453256,0.0380589,3.91248],[296,13,60.2319,0.2136,0.0356272,0.0716142,4.30524],[359,14,60.2213,0.2287,0.0484984,0.0923854,4.13411]],"ZM":[[22,5,363.409,0.2316,0.00315191,0.268985,10.7239],[51,6,362.707,0.2136,0.00599143,0.170158,9.71876],[79,7,362.677,0.209,0.00889551,0.147972,8.34412],[113,8,363.293,0.1926,0.0108436,0.121239,8.19438],[142,9,363.288,0.191,0.0134076,0.126864,7.68002],[205,10,364.898,0.1872,0.0184469,0.136476,6.56745],[233,11,362.114,0.1862,0.0207027,0.151049,5.99731],[268,12,358.791,0.1848,0.022007,0.447109,6.29887],[296,13,355.0,0.1731,0.0222981,0.396596,4.56603],[359,14,357.5,0.1709,0.0277747,0.237809,5.16901]],"ZR":[[22,5,18.6947,0.1965,0.00221814,0.00716427,8.13187],[51,6,19.1346,0.1983,0.00528306,-0.100896,12.8286],[79,7,19.1344,0.2012,0.00863261,0.275742,3.13879],[142,8,19.3653,0.2038,0.0160887,0.0673249,1.3815],[205,9,19.2642,0.1833,0.0186162,0.201914,2.51212],[268,10,16.5297,0.1427,0.0136576,0.239163,2.21854],[324,11,16.4896,0.1398,0.0160828,0.16453,1.29623]],"LE":[[7,5,223.329,0.1511,0.000416729,-0.217817,49.9918],[65,6,228.552,0.1459,0.00355172,-0.214717,14.191],[93,7,231.028,0.1478,0.00518867,-0.203583,11.9539],[121,8,231.017,0.1522,0.00703422,-0.218954,10.001],[184,9,226.134,0.1588,0.0117322,-0.194571,7.49744],[247,10,221.631,0.1604,0.0158066,-0.167717,6.70396],[303,11,218.585,0.16,0.019382,-0.178554,5.89102],[366,12,218.517,0.159,0.0236619,-0.185023,5.09756],[429,13,218.829,0.1524,0.0246529,-0.199801,5.2396]],"GF":[[57,4,333.902,0.1664,0.00414509,-0.198324,12.2778],[113,5,330.444,0.1892,0.0103942,-0.22212,7.77533],[148,6,329.154,0.1935,0.0142608,-0.217835,6.58197],[176,7,327.055,0.1991,0.0177416,-0.192235,5.93816],[267,8,327.42,0.2002,0.0270685,-0.209463,4.86808],[302,9,325.391,0.1929,0.0295256,-0.22173,4.80821],[330,10,322.727,0.2046,0.0354204,-0.300512,3.39449],[351,11,320.361,0.2067,0.038952,-0.245549,3.31277],[421,12,315.039,0.2074,0.0465081,-0.248132,3.33075]],"HE":[[12,5,54.975,0.2267,0.00160258,-0.358751,10.2378],[44,6,60.1012,0.2993,0.0104156,-0.242355,7.37105],[72,7,60.1005,0.2644,0.0124797,-0.181518,8.23555],[100,8,67.859,0.2833,0.0209958,-0.239981,5.42272],[133,9,67.8502,0.2716,0.024998,-0.211567,5.44203],[163,10,75.0823,0.255,0.0270916,-0.211331,5.58084],[194,11,84.4287,0.24,0.0283612,-0.280876,5.35132],[225,12,87.3459,0.2288,0.0300957,-0.252047,4.96425],[254,13,88.5258,0.2261,0.033466,-0.254334,4.62192],[316,14,76.299,0.2371,0.0469489,-0.265439,3.79302],[377,15,69.2485,0.2273,0.050462,-0.206941,3.64622],[439,16,72.4473,0.165,0.0306552,-0.380106,3.90954]],"DC":[[62,4,17.1099,0.2058,0.00698759,-0.0695732,9.5043],[92,5,17.4067,0.2411,0.0140434,-0.00597501,4.7941],[153,6,17.5097,0.2064,0.0171104,-0.103498,4.14488],[184,7,17.6111,0.2102,0.0208082,-0.0483481,3.66346],[245,8,17.9125,0.1929,0.0230953,-0.123491,3.32653],[300,9,17.9896,0.1838,0.0249467,-0.124824,3.76338],[338,10,17.7865,0.1711,0.024945,-0.0923163,3.45894],[399,11,17.6093,0.167,0.0271898,-0.0289394,3.59745],[430,12,17.4908,0.1918,0.0370839,-0.00583368,2.64482],[490,13,17.5023,0.1848,0.0384666,-0.0472168,2.7751]],"GDK":[[62,4,19.5,0.2583,0.0106382,-0.2295,5.60884],[93,5,19.579,0.3233,0.0228424,-0.263651,4.24645],[154,6,19.6087,0.271,0.0281127,-0.388973,2.14544],[185,7,19.6515,0.2819,0.0338909,-0.147663,2.4382],[245,8,19.4674,0.2363,0.0264395,0.248111,3.08752],[300,9,19.5,0.2184,0.0367975,-0.0811433,2.23216],[337,10,19.2188,0.1842,0.0302395,-0.311355,1.05027],[398,11,19.146,0.179,0.0288029,-0.176833,2.07162],[430,12,18.8553,0.2058,0.0486838,-0.0104835,1.12309]],"CSC":[[62,4,1.59515,0.192,0.0059513,0.0562359,5.57135],[92,5,1.6251,0.2271,0.0122274,0.0927872,4.18899],[153,6,1.63315,0.1942,0.0153029,0.0514972,3.4702],[184,7,1.65902,0.2022,0.0202814,0.0831426,2.57918],[245,8,1.68604,0.1812,0.0207305,0.135652,3.5078],[300,9,1.69085,0.1782,0.0248972,0.10395,2.6744],[337,10,1.675,0.1654,0.0245299,0.0190011,2.21842],[399,11,1.65315,0.153,0.0248781,0.00150238,2.39095],[430,12,1.675,0.1734,0.0345672,-0.0402732,1.19168]],"CB":[[62,4,137.252,0.2563,0.0110109,-0.0013822,1.84171],[92,5,149.223,0.2501,0.0156602,-0.00776071,1.17203],[153,6,151.85,0.2268,0.0213479,-0.0396367,0.938443],[184,7,155.77,0.241,0.0290271,-0.0147156,0.845493],[245,8,162.0,0.2016,0.0270001,-0.0039552,0.765473],[300,9,160.793,0.192,0.0298229,-0.0115207,0.758925],[337,10,163.26,0.1886,0.0324586,-0.0169605,0.660861],[398,11,164.0,0.1826,0.0357517,-0.00901845,0.544341]],"GNF":[[62,4,189.5,0.217,0.00791157,-0.0211269,1.87015],[92,5,185.221,0.2729,0.0186819,-0.00543767,0.98236],[153,6,184.988,0.2418,0.0242914,-0.0204759,0.817347],[184,7,183.281,0.2572,0.033147,-0.0363004,0.620862],[245,8,181.451,0.2373,0.0374869,-0.0564145,0.342005],[300,9,180.663,0.192,0.029977,-0.0236552,0.515465],[337,10,178.479,0.1938,0.03438,-0.0501398,0.454792],[398,11,177.511,0.1877,0.0377812,-0.0271084,0.478803]]},{"ZT":[[15,7,101.781,0.02063,1.62187e-05,0.208681,248.561],[44,8,101.777,0.0205,3.1497e-05,0.130243,252.352],[72,9,101.795,0.02007,6.98667e-05,0.137492,133.389],[106,10,101.75,0.02007,8.45342e-05,0.000322072,107.179],[163,11,101.752,0.02034,0.00017136,0.104838,72.8572]],"ZF":[[15,7,104.273,0.04339,7.39879e-05,0.2261,71.5113],[44,8,104.294,0.04135,0.000200605,0.116927,67.9051],[72,9,104.289,0.04247,0.000335375,0.158715,57.8771],[106,10,104.228,0.04173,0.000467426,0.098779,46.0333],[163,11,104.228,0.04292,0.00076924,0.110402,42.5108]],"ZN":[[15,7,105.996,0.06158,0.000161775,0.155227,48.4999],[44,8,105.984,0.05812,0.000384862,0.0383861,49.9687],[72,9,105.984,0.05957,0.000668733,0.0266889,39.2998],[107,10,105.924,0.06375,0.00115389,0.155597,22.6873],[163,11,105.924,0.06386,0.0019209,0.158161,15.6384]],"TN":[[15,5,107.437,0.07178,0.000190418,0.0797567,70.5387],[44,6,107.437,0.07129,0.000529703,0.0593365,52.0444],[72,7,107.434,0.07174,0.000955694,0.0491024,36.4801],[106,8,107.252,0.06327,0.00106534,0.0628281,40.4198],[163,9,107.25,0.06307,0.00162722,0.0560041,40.0939]],"ZB":[[15,7,106.403,0.1065,0.000443949,-0.00105613,40.7546],[44,8,106.398,0.1045,0.00125429,-0.0462412,27.2176],[72,9,106.405,0.1076,0.00216891,-0.00906855,22.2959],[106,10,106.035,0.1261,0.00448022,-0.0591477,13.163],[163,11,106.032,0.1139,0.00546669,0.0116726,14.7598]],"UB":[[15,5,107.938,0.114,0.000490662,-0.0717943,39.4263],[44,6,107.942,0.1127,0.00138123,-0.00214925,31.139],[72,7,107.946,0.1196,0.00256517,-0.0189206,23.349],[106,8,107.659,0.1368,0.00515981,0.277649,10.9258],[163,9,107.655,0.1361,0.00762287,0.332812,11.7426]],"6E":[[30,8,1.09089,0.06157,0.000300972,-0.107416,45.8263],[58,9,1.0909,0.06164,0.000585688,-0.118308,34.6046],[86,10,1.0909,0.06134,0.000857567,-0.13194,30.0529],[121,11,1.09564,0.06076,0.0011891,-0.142568,26.5699],[149,12,1.09565,0.06369,0.0015928,-0.169951,24.7334],[177,13,1.09564,0.06332,0.00187957,-0.156348,22.719],[212,14,1.10066,0.06335,0.0022541,-0.144808,20.6141],[240,15,1.10068,0.06349,0.00257691,-0.153506,19.8789],[268,16,1.10066,0.06357,0.00288559,-0.142722,19.3385],[303,17,1.10568,0.06363,0.00332842,-0.139765,17.1634],[331,18,1.10566,0.0638,0.003663,-0.146599,16.4142],[359,19,1.10569,0.06384,0.00393766,-0.140211,16.6423]],"6B":[[30,8,1.30121,0.06143,0.000301367,-0.172334,48.1359],[58,9,1.30122,0.06296,0.000630888,-0.21831,30.3382],[86,10,1.3012,0.06352,0.000924078,-0.189457,28.519],[121,11,1.30141,0.06447,0.00139255,-0.246294,21.0305],[149,12,1.30141,0.06581,0.00175618,-0.229864,20.074],[177,13,1.30142,0.06665,0.00213517,-0.237338,19.0063],[212,14,1.30151,0.06789,0.00262352,-0.218759,17.7827],[240,15,1.30152,0.0689,0.00309182,-0.24441,16.0762],[268,16,1.30153,0.06959,0.00351061,-0.22449,15.4771],[303,17,1.30142,0.07043,0.00409758,-0.248633,14.1163],[331,18,1.30144,0.07118,0.00459662,-0.237266,12.781],[359,19,1.30145,0.07162,0.00500896,-0.23262,13.2246]],"6J":[[30,8,0.00627036,0.06844,0.000405075,0.277618,45.032],[58,9,0.00627043,0.07392,0.00088394,0.269642,28.786],[86,10,0.00627064,0.07429,0.00129787,0.239692,25.6124],[121,11,0.00632051,0.07571,0.00193044,0.255715,19.9037],[149,12,0.00632054,0.07731,0.00244811,0.244578,17.8895],[177,13,0.0063205,0.07815,0.00296029,0.198121,16.0943],[212,14,0.00637099,0.07855,0.00356995,0.180726,15.2647],[240,15,0.00637084,0.07906,0.00409607,0.161881,14.9032],[268,16,0.00637103,0.0798,0.00465016,0.153441,13.7452],[303,17,0.00642116,0.08032,0.00531153,0.127674,12.8202],[331,18,0.00642105,0.08093,0.00598275,0.124601,11.4036],[359,19,0.00642124,0.08125,0.00641632,0.148274,11.6052]],"6C":[[30,8,0.704946,0.04843,0.00019468,-0.0548355,47.3291],[58,9,0.704957,0.04827,0.00035827,-0.0522635,44.6683],[86,10,0.704953,0.04775,0.000523995,-0.0601071,39.212],[121,11,0.707955,0.04785,0.000738998,-0.0548793,31.7883],[149,12,0.707941,0.0478,0.000918994,-0.0330043,29.1428],[177,13,0.707947,0.04842,0.00111123,-0.0315633,27.1623],[212,14,0.710833,0.04813,0.00131416,-0.0215239,26.3645],[240,15,0.710845,0.04852,0.00152925,-0.0205183,23.5376],[268,16,0.710864,0.04861,0.00168987,-0.0128378,24.0981],[303,17,0.713681,0.04885,0.00195487,-0.0278927,21.9957],[331,18,0.713692,0.04919,0.00214797,-0.015581,20.8499],[359,19,0.713675,0.04961,0.00241045,-0.00664227,18.982]],"6A":[[30,8,0.657002,0.0828,0.000548598,-0.337617,31.6852],[58,9,0.657004,0.08365,0.00108433,-0.320931,24.6091],[86,10,0.657012,0.08407,0.00160809,-0.283374,22.1735],[121,11,0.656807,0.08464,0.00235995,-0.332317,15.6443],[149,12,0.656782,0.08504,0.00285084,-0.282145,16.598],[177,13,0.656787,0.085,0.00345536,-0.295574,14.2316],[212,14,0.657106,0.08593,0.00424357,-0.309978,13.1841],[240,15,0.657092,0.08684,0.00497914,-0.313114,11.3627],[268,16,0.657111,0.08704,0.00551625,-0.299154,11.8515],[303,17,0.657656,0.0878,0.00630414,-0.293677,11.263],[331,18,0.65764,0.08824,0.00705972,-0.304683,10.4047],[359,19,0.657631,0.08881,0.00766766,-0.28123,10.2467]],"6N":[[30,8,0.542813,0.08902,0.000656026,-0.323665,20.7546],[58,9,0.542814,0.08781,0.00121652,-0.307195,19.7042],[86,10,0.542786,0.08782,0.00179451,-0.281066,17.6304],[121,11,0.544541,0.08907,0.00263635,-0.314565,12.3567],[177,12,0.544557,0.08906,0.0038223,-0.260055,11.4179],[268,13,0.546253,0.08936,0.00596036,-0.28116,9.81623]],"ES":[[9,2,7261.45,0.1672,-0.0380127,0.0109151,0.0476272,0.0191943,0.235626],[100,3,7327.48,0.1762,-0.189012,0.027192,0.163215,0.0546279,0.152975],[190,4,7394.76,0.1816,-0.279631,0.0396081,0.224109,0.0742349,0.161479],[287,5,7646.9,0.172,0.0428038,-0.336283,0.0899709,0.265838,0.84419]],"SME":[[22,6,7276.52,0.1843,-0.0744115,0.0133506,0.0742619,0.0275323,0.166615],[51,7,7299.53,0.177,-0.128548,0.0195299,0.112202,0.0403423,0.151532],[79,8,7286.75,0.1846,0.0250384,-0.178046,0.0518736,0.145563,0.852226],[112,9,7340.37,0.1787,0.0290294,-0.204983,0.0578259,0.171361,0.847518],[142,10,7361.03,0.1774,-0.237961,0.0328396,0.193444,0.0651781,0.153067],[171,11,7346.41,0.1841,0.0378258,-0.276802,0.0722352,0.220254,0.843961]],"NQ":[[9,2,26713.0,0.3296,0.0133144,-0.0556355,0.0335863,0.0732145,0.786811],[100,3,26997.4,0.2618,-0.224078,0.0317264,0.226333,0.0905847,0.168501],[190,4,27307.2,0.2522,-0.305329,0.0422001,0.305736,0.120908,0.182169],[287,5,28637.4,0.2338,-0.353558,0.0402681,0.387873,0.14449,0.176337],[378,6,29051.0,0.2303,-0.429452,0.0383205,0.462937,0.168345,0.163604]],"YM":[[9,2,50778.9,0.1785,-0.0235895,0.00821418,0.0382759,0.0181858,0.271334],[100,3,51202.5,0.154,-0.143098,0.0228216,0.127347,0.055196,0.163292],[190,4,51683.1,0.162,-0.141792,0.0250406,0.222525,0.072695,0.202648],[282,5,52167.6,0.1586,-0.32938,0.0335195,0.20703,0.0975502,0.128326]],"RTY":[[9,2,2719.27,0.2449,-0.0428024,0.00665806,0.0695581,0.0278052,0.151549],[100,3,2740.64,0.2073,-0.32515,0.0195171,0.0915516,0.0835561,0.0781497],[190,4,2775.96,0.2172,-0.304148,0.0316872,0.26906,0.109672,0.140491],[283,5,2802.33,0.2114,-0.363435,0.0355395,0.337684,0.136888,0.148238],[373,6,2817.98,0.2125,-0.445214,0.0346858,0.380759,0.162396,0.136143]],"GC":[[19,7,3797.1,0.2714,0.00366263,-0.0770893,14.3315],[48,8,3797.11,0.2608,0.00856336,-0.0758603,9.91806],[76,9,3828.4,0.2586,0.013342,-0.0589404,8.14106],[105,10,3828.43,0.2574,0.0182425,-0.0537171,7.19771],[139,11,3862.4,0.2532,0.0236192,-0.0459551,6.1791],[167,12,3862.35,0.2528,0.0281224,-0.0453017,5.65103],[197,13,3897.65,0.2517,0.0334504,-0.0439708,5.00754],[230,14,3896.82,0.2497,0.0387039,-0.0374892,4.62669],[260,15,3929.76,0.2494,0.0436213,-0.0307875,4.26739],[292,16,3929.1,0.2486,0.0487153,-0.0266079,4.04343],[321,17,3965.54,0.2486,0.0533728,-0.0273762,3.86113],[349,18,3965.52,0.2486,0.0573578,-0.012383,3.87385]],"SI":[[19,7,45.3519,0.5117,0.0130147,-0.0864269,8.55211],[48,8,45.3516,0.4859,0.0291084,-0.0690304,6.3253],[76,9,45.3518,0.4772,0.0448054,-0.067719,5.098],[105,10,45.752,0.4737,0.0612154,-0.0506626,4.29258],[139,11,45.752,0.4667,0.0784933,-0.0383456,3.79061],[167,12,46.1439,0.4621,0.0933595,-0.0298871,3.43626],[197,13,46.1425,0.4591,0.10754,-0.0251804,3.28186],[230,14,46.5463,0.4545,0.126335,-0.0362966,3.06849],[260,15,46.5454,0.4555,0.142787,-0.0331331,2.88592],[292,16,47.122,0.4513,0.161282,0.0150494,2.37249],[321,17,47.1278,0.4478,0.173784,0.0324798,2.20623],[349,18,47.1266,0.4481,0.188267,0.0570417,2.11498]],"HG":[[19,7,5.58054,0.2846,0.00384038,-0.0120869,25.9668],[48,8,5.58057,0.2814,0.00981407,-0.0114344,12.713],[76,9,5.58066,0.2724,0.0145691,-0.023778,9.47663],[105,10,5.63278,0.2743,0.0206211,-0.0701149,7.45766],[139,11,5.63246,0.2749,0.026855,-0.0577632,6.46303],[167,12,5.68674,0.2767,0.0324515,-0.0359052,5.72933],[197,13,5.68669,0.2774,0.0397068,-0.0542593,4.53759],[230,14,5.74163,0.2734,0.0452663,-0.035406,4.23386],[260,15,5.74123,0.274,0.0520415,-0.00326651,3.63203],[292,16,5.82629,0.2708,0.0569279,-0.192257,5.17762],[321,17,5.82604,0.2706,0.0628634,-0.200995,5.24281],[349,18,5.82604,0.2711,0.0663703,-0.191717,5.80691]],"PL":[[7,5,1328.89,0.4547,0.00388985,0.138934,13.7015],[42,6,1345.4,0.4008,0.017693,0.149337,6.59786],[70,7,1345.36,0.3984,0.0307028,0.102291,3.25007],[98,8,1345.41,0.3859,0.0373388,0.134021,4.98884],[189,9,1359.09,0.3677,0.0673998,0.106605,3.48549]],"PA":[[7,5,933.782,0.586,0.00689742,0.0518717,8.36796],[42,6,933.794,0.4428,0.0235181,0.181721,3.80645],[70,7,933.798,0.4174,0.0340063,0.234792,3.89516],[161,8,941.988,0.3747,0.0614462,0.0895721,0.839991],[252,9,950.799,0.3837,0.0981928,-0.148879,1.99629],[343,10,962.448,0.3859,0.136963,-0.125147,1.3572],[436,11,976.791,0.3865,0.174192,-0.122636,1.33299]],"CL":[[7,6,82.2915,0.3836,0.00267437,-0.0413617,20.75],[36,7,81.4203,0.3552,0.0118167,-0.0706968,8.88809],[70,8,80.4416,0.3597,0.0234524,-0.0492618,6.28545],[98,9,79.4781,0.3602,0.0325975,-0.0511538,5.3694],[127,10,78.5331,0.3579,0.0417136,-0.070068,4.71494],[159,11,77.5504,0.3528,0.0510743,-0.102686,4.22896],[189,12,76.5426,0.3487,0.0672726,-0.144918,3.68774],[251,14,74.3067,0.34,0.0843743,-0.134791,3.16893],[342,17,72.0321,0.3225,0.0967526,-0.109828,3.66776]],"NG":[[19,7,3.607,0.7968,0.031535,0.423511,4.20337],[48,8,3.151,0.8142,0.197102,-0.105219,0.464261,0.187974,0.190398],[77,9,2.36199,0.5765,0.0655397,0.245735,3.70621],[106,10,2.39201,0.5035,0.0681867,0.0863777,4.1044],[168,12,2.56604,0.4266,0.0597099,0.16685,6.91453],[260,15,2.95133,0.3723,0.0865434,0.152144,4.78076]],"ZC":[[15,7,4.53496,0.1535,0.000960429,0.141514,19.5187],[44,8,4.53502,0.1693,0.00319053,0.0879476,14.5798],[72,9,4.53489,0.1667,0.00524318,0.139778,11.5111],[106,10,4.63038,0.1671,0.00764496,0.178988,9.54133],[135,11,4.6299,0.175,0.0107213,0.202325,8.01733],[163,12,4.70695,0.181,0.0135179,0.239778,6.7529],[198,13,4.70776,0.1919,0.0190283,0.325776,4.83095],[261,14,4.6871,0.203,0.0283395,0.329072,3.97583],[352,15,4.83435,0.1904,0.0333134,0.336581,3.66827],[441,16,4.96977,0.1757,0.0353394,0.297649,3.88322]],"ZS":[[15,7,12.6451,0.1321,0.000701291,0.0875902,20.8984],[44,8,12.6025,0.1475,0.00250828,0.0762705,13.8222],[72,9,12.6026,0.1476,0.00406215,0.124239,11.8882],[106,10,12.6329,0.1428,0.00556837,0.173454,10.3724],[135,11,12.6336,0.1431,0.0071477,0.195659,9.51831],[163,12,12.6472,0.1448,0.008842,0.203309,8.19755],[198,13,12.6474,0.1507,0.0115915,0.212558,7.00895],[226,14,12.4283,0.1552,0.0139625,0.198719,6.49341],[261,15,12.0342,0.1579,0.0165906,0.197674,6.01205],[317,16,11.9708,0.155,0.0197169,0.21173,5.30804],[379,17,12.0751,0.1484,0.0214851,0.220055,5.16594],[441,18,12.0644,0.1524,0.0268953,0.433818,3.24177]],"ZW":[[15,7,5.79732,0.251,0.00247337,0.133852,13.724],[44,8,5.79742,0.2416,0.00687546,0.252619,8.1739],[72,9,5.79752,0.2432,0.0114569,0.305715,6.37209],[106,10,5.87026,0.2455,0.0169859,0.287899,5.64915],[135,11,5.87068,0.255,0.0234878,0.319906,4.54515],[198,12,5.94236,0.2537,0.0339256,0.365508,3.9481],[261,13,6.07515,0.2581,0.046417,0.355079,3.29513],[352,14,6.25978,0.2501,0.0594082,0.369304,2.83753],[441,15,6.42108,0.2521,0.0760219,0.559245,2.13561]],"KE":[[15,5,6.25483,0.2458,0.00223653,0.143148,15.0587],[44,6,6.25489,0.2436,0.00677525,0.277757,7.58943],[72,7,6.25508,0.2451,0.0112661,0.324371,6.41895],[135,8,6.31297,0.2511,0.0227787,0.405767,4.12147],[198,9,6.35008,0.2496,0.032878,0.414254,3.63913],[261,10,6.45258,0.2519,0.0449624,0.445021,2.75398],[352,11,6.60958,0.2103,0.0425923,0.999,1.0858]],"ZL":[[15,5,58.0,0.2427,0.00233579,-0.00726038,15.3457],[44,6,58.4201,0.2371,0.00647913,0.0232807,10.2487],[72,7,58.4186,0.2393,0.0108289,0.0375119,7.35739],[106,8,58.9089,0.2421,0.0164942,0.0760601,5.43125],[135,9,58.9085,0.244,0.0210772,0.0576945,5.05398],[198,10,59.2295,0.2447,0.0310923,0.0762127,4.01525],[226,11,59.0822,0.2404,0.0342727,0.0807932,3.86777],[261,12,58.8712,0.2544,0.0440614,0.0039443,3.90182],[289,13,58.5983,0.214,0.0346386,0.0315152,4.2935],[352,14,58.5782,0.2277,0.0472233,0.0563747,4.14323]],"ZM":[[15,5,352.099,0.2187,0.00193154,0.172267,14.703],[44,6,351.406,0.2085,0.00487885,0.112507,11.9341],[72,7,351.372,0.205,0.00766509,0.133732,9.88629],[106,8,352.108,0.1896,0.00969798,0.123889,8.81036],[135,9,352.068,0.1877,0.0121931,0.125846,8.24941],[198,10,353.985,0.1828,0.0170325,0.154779,6.76271],[226,11,350.685,0.1829,0.0192394,0.175871,6.25004],[261,12,346.675,0.1816,0.0217194,0.400499,5.47735],[289,13,342.396,0.1684,0.0207957,0.372623,4.45371],[352,14,344.404,0.1829,0.0308351,0.271379,3.92335]],"ZR":[[15,5,18.685,0.1978,0.00158434,0.0342747,6.62057],[44,6,19.1443,0.1809,0.00374741,-0.123538,17.8754],[72,7,19.1453,0.1889,0.0067218,0.260291,3.73401],[135,8,19.4152,0.2044,0.0152288,0.0503564,1.55792],[198,9,19.3392,0.1831,0.0180099,0.215507,2.52817],[261,10,16.469,0.1541,0.0164638,0.313893,2.3617],[317,11,16.6519,0.1399,0.0158074,0.184405,1.19192]],"LE":[[58,6,219.848,0.1724,0.00441811,-0.179523,11.0285],[86,7,223.005,0.1705,0.0063062,-0.172895,10.2737],[114,8,223.002,0.1735,0.008774,-0.204873,7.64231],[177,9,218.196,0.1784,0.0142452,-0.186945,6.41844],[240,10,214.0,0.1797,0.0192154,-0.155396,5.79884],[296,11,211.425,0.1775,0.0231637,-0.158582,5.30524],[359,12,211.791,0.1744,0.0269806,-0.172995,4.8797],[422,13,212.263,0.1585,0.025225,-0.251087,4.9974],[483,14,214.53,0.1553,0.0286058,-0.234439,5.11674]],"GF":[[50,4,324.823,0.1765,0.00400864,-0.173506,10.7175],[106,5,320.101,0.2008,0.0109825,-0.243056,6.4011],[141,6,318.72,0.206,0.0153062,-0.240382,5.51659],[169,7,316.814,0.2111,0.0190845,-0.218241,5.14243],[260,8,317.529,0.2111,0.0293032,-0.212453,4.3408],[295,9,315.586,0.2135,0.0342854,-0.235753,3.79962],[323,10,313.376,0.2146,0.0382583,-0.25498,3.43721],[344,11,309.531,0.2144,0.0405357,-0.288255,3.26462],[414,12,304.342,0.2156,0.0505589,-0.290004,2.94689]],"HE":[[37,6,58.1994,0.2999,0.00834515,-0.155937,9.57514],[65,7,58.2007,0.2708,0.0119389,-0.184199,8.88118],[93,8,68.0506,0.2751,0.0181804,-0.200234,6.69395],[126,9,68.0558,0.2604,0.0219156,-0.205846,5.76306],[156,10,76.0255,0.2326,0.0218521,-0.194748,6.01414],[187,11,85.2045,0.2311,0.0254196,-0.253103,5.44065],[218,12,88.1019,0.2204,0.0270791,-0.219929,5.38414],[247,13,88.9485,0.2232,0.0309084,-0.224874,4.82733],[309,14,77.1816,0.2321,0.0423301,-0.257932,3.96513],[370,15,70.4051,0.2313,0.0501232,-0.168252,3.56069],[432,16,73.7894,0.164,0.0293796,-0.355416,4.04177]],"DC":[[55,4,16.8725,0.1964,0.00563455,0.142979,8.20772],[85,5,17.168,0.242,0.0129682,0.00849205,5.16058],[146,6,17.3599,0.208,0.0160959,-0.0790968,3.99225],[177,7,17.6486,0.2118,0.0198846,-0.0916928,4.4543],[238,8,17.9517,0.198,0.022304,-0.0673389,3.76644],[293,9,17.9896,0.1777,0.0230336,-0.111109,4.53204],[330,10,17.7396,0.1767,0.0242284,-0.148597,3.54545],[392,11,17.5008,0.1673,0.0258261,-0.029534,3.76499],[423,12,17.4907,0.1918,0.0364528,-0.0176548,2.6609]],"GDK":[[55,4,19.9899,0.264,0.0124069,-0.0706432,5.80585],[85,5,19.8219,0.3748,0.0326174,-0.19793,4.46872],[146,6,19.7602,0.2301,0.0230947,-0.319288,3.47659],[177,7,19.6287,0.2599,0.0305166,-0.117486,2.75829],[239,8,19.4691,0.2267,0.0309119,-0.336162,1.98372],[293,9,19.4986,0.1983,0.0315031,-0.210646,2.97655],[330,10,19.2198,0.2148,0.0405442,-0.0792298,1.18728],[391,11,19.1467,0.2091,0.0454602,-0.0480293,1.9171],[423,12,18.6974,0.207,0.0436257,-0.180973,1.8067]],"CSC":[[55,4,1.58104,0.1862,0.00489701,0.198995,5.29128],[85,5,1.60808,0.2282,0.0115654,0.164668,4.64365],[146,6,1.62893,0.1913,0.0141157,0.0276315,3.73524],[177,7,1.66116,0.2026,0.0194368,0.0756926,2.68002],[238,8,1.6943,0.1842,0.021584,0.11293,3.16658],[293,9,1.69868,0.1693,0.0225453,0.075797,3.27882],[332,10,1.67911,0.1599,0.0227226,0.022733,2.41922],[392,11,1.6604,0.1533,0.0245555,0.00458802,2.3333]],"CB":[[55,4,133.775,0.2021,0.00587862,0.215563,8.24081],[86,5,141.07,0.345,0.0125028,0.0716222,5.19384],[146,6,148.687,0.2266,0.0203641,-0.0118495,0.972192],[177,7,154.898,0.2416,0.0280315,-0.031736,0.905576],[238,8,159.0,0.2017,0.026261,-0.010382,0.875874],[293,9,161.0,0.1919,0.0292165,0.0234114,0.531266],[330,10,162.987,0.1887,0.0318342,-0.00681448,0.636412],[391,11,164.0,0.1823,0.0350724,-0.0097333,0.608536]],"GNF":[[55,4,195.497,0.1881,0.00578708,-0.00446644,3.61967],[85,5,189.982,0.2325,0.0147434,-0.0410022,3.20392],[146,6,186.746,0.2419,0.0232435,-0.0350992,0.622912],[177,7,182.579,0.2577,0.0321398,-0.999,0.011426],[238,8,178.974,0.2246,0.0323264,-0.147236,0.471159],[293,9,177.725,0.2098,0.035005,-0.000724231,0.476909],[330,10,175.338,0.2023,0.0364249,-0.0247006,0.706907],[391,11,174.157,0.1875,0.0371371,-0.0260696,0.516336]]}],"counts":{"rows":33460,"chains":46990,"rej":{"few_strikes":122,"stale_copy":7156,"parity_units":4860,"no_parity_forward":276,"fit_gates":444,"after_expiry":157}}};
+(()=>{
+const $=s=>document.querySelector(s),root=document.documentElement;
+const MK=D.markets,BY=Object.fromEntries(MK.map(m=>[m.c,m]));
+const CLS=['Treasuries','FX','Equity indexes','Metals','Energy','Grains','Livestock and dairy'];
+const SHORT={'6A':'Aussie dollar','6N':'NZ dollar',SME:'S&P month-end',GNF:'Nonfat milk'};
+MK.forEach(m=>m.ki=CLS.indexOf(m.k));
+const NW=D.weeks.length,LAST=NW-1,SN=new Array(NW);SN[LAST-1]=D.snap[0];SN[LAST]=D.snap[1];
+const DAY=864e5,ms=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+const fd=(t,y)=>new Date(typeof t==='string'?ms(t):t).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',...(y?{year:'numeric'}:{})});
+const ASOF=ms(D.asof);
+const L=r=>RND.listed(r[0],r[2],r[3],r.slice(4));
+const decs=F=>F>=10000?0:F>=1000?1:F>=10?2:F>=1?3:F>=.1?4:6;
+const fp=(v,F)=>v.toLocaleString('en-US',{minimumFractionDigits:decs(F),maximumFractionDigits:decs(F)});
+const pc=(x,sign)=>{const a=Math.abs(x*100),s=a<.995?a.toFixed(2):a<99.5?a.toFixed(1):a.toFixed(0);return(x<0?'−':sign?'+':'')+s+'%'};
+const pr=p=>p<.0005?'<0.1%':p>.9995?'>99.9%':(p*100).toFixed(p<.1||p>.9?1:0)+'%';
+const oneIn=p=>p<=0?'':p>=.5?`${(p*100).toFixed(0)} in 100`:`about 1 in ${1/p<10?(1/p).toFixed(1):Math.round(1/p).toLocaleString('en-US')}`;
+const leanTxt=l=>l>1.08?`tails lean down ${l.toFixed(1)}×`:l<.93?`tails lean up ${(1/l).toFixed(1)}×`:'tails about even';
+const elab=e=>(e[2]?'≈':'')+e[0].slice(0,3)+' ’'+e[0].slice(-2);
+function ticks(a,b,n){const st=(b-a)/n,p=10**Math.floor(Math.log10(st)),f=st/p,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*p,o=[];
+  for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9*s;v+=s)o.push(Math.abs(v)<s*1e-9?0:v);o.step=s;return o}
+const tfmt=(v,step)=>v.toLocaleString('en-US',{maximumFractionDigits:Math.max(0,Math.min(7,-Math.floor(Math.log10(step)+1e-9)))});
+function tticks(a,b){const o=[],span=(b-a)/DAY;
+  if(span>75){const d=new Date(a);let y=d.getUTCFullYear(),m=d.getUTCMonth()+1;const every=span>500?3:span>250?2:1;
+    for(;;m++){const t=Date.UTC(y,m,1);if(t>b)break;const mm=new Date(t).getUTCMonth();if(mm%every===0)o.push([t,new Date(t).toLocaleDateString('en-US',{timeZone:'UTC',month:'short'})+(mm===0?' ’'+String(new Date(t).getUTCFullYear()).slice(2):'')])}}
+  else{const st=(span>30?14:span>12?7:span>5?2:1)*DAY;for(let t=Math.ceil(a/st)*st;t<=b;t+=st)o.push([t,fd(t)])}
+  return o}
+function frame(svg,h){const w=svg.getBoundingClientRect().width||600;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';return w}
+const phone=()=>innerWidth<=620;
+
+/* drag-box zoom, ctrl-wheel and pinch on the x axis; double-click resets. o: {x0,x1,get,set,full,click,skip} */
+function zoomable(svg,o){
+  const pts=new Map();let st=null,pinch=null,box=null;
+  const px=e=>e.clientX-svg.getBoundingClientRect().left,cl=p=>Math.max(o.x0(),Math.min(o.x1(),p));
+  const inv=p=>{const d=o.get();return d[0]+(p-o.x0())/(o.x1()-o.x0())*(d[1]-d[0])};
+  const fit=d=>{const f=o.full(),min=(f[1]-f[0])/400;let a=Math.max(f[0],d[0]),b=Math.min(f[1],d[1]);
+    if(b-a<min){const c=(a+b)/2;a=c-min/2;b=c+min/2}return a<=f[0]&&b>=f[1]?null:[a,b]};
+  const about=(c,s)=>{const d=o.get();o.set(fit([c-(c-d[0])*s,c+(d[1]-c)*s]))};
+  svg.addEventListener('pointerdown',e=>{if(o.skip&&o.skip(e))return;pts.set(e.pointerId,px(e));
+    if(pts.size===2){st=null;if(box){box.remove();box=null}const v=[...pts.values()];pinch={d:Math.max(20,Math.abs(v[0]-v[1])),dom:o.get(),c:inv((v[0]+v[1])/2)};return}
+    if(e.pointerType==='mouse'&&e.button!==0)return;st={p:cl(px(e)),moved:false,e}});
+  svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,px(e));
+    if(pinch&&pts.size===2){const v=[...pts.values()],s=pinch.d/Math.max(20,Math.abs(v[0]-v[1])),d=pinch.dom,c=pinch.c;o.set(fit([c-(c-d[0])*s,c+(d[1]-c)*s]));return}
+    if(!st)return;const p=cl(px(e));
+    if(!st.moved&&Math.abs(p-st.p)>6){st.moved=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}
+      box=document.createElementNS('http://www.w3.org/2000/svg','rect');box.setAttribute('class','zb');box.setAttribute('y',0);box.setAttribute('height',svg.viewBox.baseVal.height);svg.appendChild(box)}
+    if(st.moved){box.setAttribute('x',Math.min(p,st.p));box.setAttribute('width',Math.abs(p-st.p))}});
+  const end=e=>{if(!pts.has(e.pointerId))return;const p=cl(px(e));pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+    if(!st)return;const s=st;st=null;if(box){box.remove();box=null}
+    if(s.moved){if(Math.abs(p-s.p)>10&&e.type==='pointerup')o.set(fit([inv(Math.min(p,s.p)),inv(Math.max(p,s.p))]))}
+    else if(e.type==='pointerup'&&o.click)o.click(e)};
+  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();about(inv(cl(px(e))),Math.exp(e.deltaY*.0025))},{passive:false});
+  svg.addEventListener('dblclick',()=>o.set(null))}
+
+/* ---------- the ridgeline ---------- */
+const R={H:91,mode:'pct',sort:'move',wi:LAST,hover:null,pin:null,dom:null,geo:null,el:{},ord:[]};
+const HL={30:'1 month',91:'3 months',182:'6 months'};
+const cache=new Map();
+function hd(code,wi,H){
+  const key=wi+'|'+H+'|'+code;let v=cache.get(key);if(v!==undefined)return v;
+  const rows=SN[wi]&&SN[wi][code];v=null;
+  if(rows&&rows.length){let lo=null,hi=null;for(const r of rows){if(r[0]<=H)lo=r;else if(!hi)hi=r}
+    const d=RND.blend(L(lo||hi),lo&&hi?L(hi):null,H),st=RND.stats(d),c=RND.curve(d,-3.7*d.s,3.7*d.s,111);
+    let mx=0;for(const f of c.f)if(f>mx)mx=f;v={d,st,c,mx,sd:(st.q[5]-st.q[1])/2}}
+  cache.set(key,v);return v}
+function order(){
+  const key={move:x=>x.h?x.h.st.move:9,cls:x=>x.m.ki*100+(x.h?x.h.st.move:9),lean:x=>x.h?-x.h.st.lean:9}[R.sort];
+  R.ord=MK.map(m=>({m,h:hd(m.c,LAST,R.H)})).sort((a,b)=>key(a)-key(b)).map(x=>x.m.c)}
+function ridgeFull(){let lo=0,hi=0;for(const m of MK){const h=hd(m.c,LAST,R.H);if(h){lo=Math.min(lo,h.st.lo);hi=Math.max(hi,h.st.hi)}}return[Math.max(-90,lo*130),hi*122]}
+const rsvg=$('#ridge');
+function ridgeBuild(){
+  const W=rsvg.getBoundingClientRect().width,ph=W<620,g=R.geo={W,ph,LW:ph?100:164,RW:ph?50:132,P:ph?21:22,A:ph?40:48};
+  g.top=28+g.A;g.Ht=g.top+(MK.length-1)*g.P+28;g.x0=g.LW;g.x1=W-g.RW;
+  rsvg.setAttribute('viewBox',`0 0 ${W} ${g.Ht}`);rsvg.style.height=g.Ht+'px';
+  rsvg.innerHTML=`<defs><clipPath id="rc"><rect x="${g.x0}" y="-300" width="${g.x1-g.x0}" height="600"/></clipPath></defs><g id="rax"></g><g id="rrows">`+
+    MK.map(m=>`<g class="row" data-c="${m.c}" style="--c:var(--k${m.ki})"><g clip-path="url(#rc)"><path class="rf"/><path class="rg"/><path class="rs"/></g>`+
+      `<text class="rn" x="${g.x0-10}" y="-4" text-anchor="end">${(ph&&SHORT[m.c]||m.n).replace('&','&amp;')}</text><text class="rv" x="${ph?W:g.x1+58}" y="-4" text-anchor="end"></text><text class="rd" x="${W}" y="-4" text-anchor="end"></text></g>`).join('')+'</g>';
+  R.el={};rsvg.querySelectorAll('.row').forEach(n=>{R.el[n.dataset.c]={g:n,f:n.querySelector('.rf'),gh:n.querySelector('.rg'),s:n.querySelector('.rs'),v:n.querySelector('.rv'),d:n.querySelector('.rd')}});
+  place(true);ridgeDraw()}
+function place(now){
+  const g=R.geo,rows=$('#rrows');
+  R.ord.forEach((c,i)=>{const n=R.el[c].g;if(now)n.style.transition='none';n.style.transform=`translate(0,${g.top+i*g.P}px)`;if(now){n.getBoundingClientRect();n.style.transition=''}});
+  clearTimeout(place.t);place.t=setTimeout(()=>R.ord.forEach(c=>rows.appendChild(R.el[c].g)),now?0:560)}
+const rdom=()=>R.mode==='pct'?(R.dom||ridgeFull()):[-3.7,3.7];
+function ridgeDraw(){
+  const g=R.geo,dom=rdom(),X=v=>g.x0+(v-dom[0])/(dom[1]-dom[0])*(g.x1-g.x0),pct=R.mode==='pct';
+  const tk=ticks(dom[0],dom[1],g.ph?3:8);let ax='';
+  for(const v of tk){const x=X(v).toFixed(1),lab=v===0?(pct?'forward':'0'):(v>0?'+':'−')+tfmt(Math.abs(v),tk.step)+(pct?'%':'');
+    ax+=`<line class="${v===0?'gz':'gl'}" x1="${x}" x2="${x}" y1="20" y2="${g.Ht-22}"/><text class="${v===0?'tm':'t'}" x="${x}" y="12" text-anchor="middle">${lab}</text><text class="${v===0?'tm':'t'}" x="${x}" y="${g.Ht-6}" text-anchor="middle">${lab}</text>`}
+  ax+=g.ph?`<text class="t" x="${g.W}" y="12" text-anchor="end">move</text>`:`<text class="t" x="${g.x1+58}" y="12" text-anchor="end">move</text><text class="t" x="${g.W}" y="12" text-anchor="end">on the week</text>`;
+  $('#rax').innerHTML=ax;
+  for(const m of MK){const el=R.el[m.c],h=hd(m.c,R.wi,R.H),p=R.wi>0?hd(m.c,R.wi-1,R.H):null;
+    if(!h){el.f.setAttribute('d','');el.s.setAttribute('d',`M${g.x0},0H${g.x1}`);el.s.style.strokeOpacity=.25;el.gh.setAttribute('d','');el.v.textContent='no data';el.v.style.fill='var(--faint)';el.d.textContent='';continue}
+    el.s.style.strokeOpacity='';el.v.style.fill='';
+    const xk=pct?k=>X((Math.exp(k)-1)*100):k=>X(k/h.sd);
+    const path=(c,close)=>{let s='';const n=c.k.length;for(let i=0;i<n;i++)s+=(i?'L':'M')+xk(c.k[i]).toFixed(1)+','+(-Math.min(1.25,c.f[i]/h.mx)*g.A).toFixed(1);
+      return close?s+`L${xk(c.k[n-1]).toFixed(1)},0L${xk(c.k[0]).toFixed(1)},0Z`:s};
+    el.f.setAttribute('d',path(h.c,true));el.s.setAttribute('d',path(h.c));el.gh.setAttribute('d',p?path(p.c):'');
+    el.v.textContent='±'+pc(h.st.move);
+    if(!g.ph){const ch=p?h.st.move/p.st.move-1:null;el.d.textContent=ch==null?'':Math.abs(ch)<.03?'–':(ch>0?'wider ':'narrower ')+Math.abs(ch*100).toFixed(0)+'%'}}
+  $('#when').textContent=fd(D.weeks[R.wi],true);
+  $('#ridgeCap').textContent=(pct?'Each curve is the implied distribution of the price change from today’s forward to the horizon, drawn to the same horizontal scale and its own height.':
+    'Each curve is drawn in units of its own expected move, so only shape differs: which way it leans and how fat the tails are.')+' Dotted line: one week earlier. Drag to zoom, double-click to reset.';
+  say()}
+function say(){
+  const c=R.hover||R.pin,p=$('#say'),b=$('#sayGo'),when=R.wi===LAST?'':` on ${fd(D.weeks[R.wi])}`;
+  if(c){const m=BY[c],h=hd(c,R.wi,R.H);
+    p.innerHTML=h?`<b>${m.n}</b>, ${HL[R.H]} out${when}: expected move <b class="num">±${pc(h.st.move)}</b>, nine-in-ten range <span class="num">${pc(h.st.lo,1)} to ${pc(h.st.hi,1)}</span>, ${leanTxt(h.st.lean)}${h.d.far?' (rescaled from the nearest listed expiry)':''}.`:
+      `<b>${m.n}</b>: no fitted options${when}; its history starts ${fd(m.first,true)}.`;
+    b.hidden=false;b.textContent='Open '+(SHORT[c]||m.n);b.onclick=()=>openMarket(c)}
+  else{const v=MK.map(m=>({m,h:hd(m.c,R.wi,R.H)})).filter(x=>x.h).sort((a,b)=>a.h.st.move-b.h.st.move),a=v[0],z=v[v.length-1];
+    p.innerHTML=v.length?`Over ${HL[R.H]}${when}, options price <b>${z.m.n}</b> to move <b class="num">±${pc(z.h.st.move)}</b> and the <b>${a.m.n}</b> <b class="num">±${pc(a.h.st.move)}</b>: ${Math.round(z.h.st.move/a.h.st.move)} times less. ${phone()?'Tap':'Click'} a market to pin it.`:'';
+    b.hidden=true}
+  rsvg.classList.toggle('dim',!!c);for(const k in R.el)R.el[k].g.classList.toggle('on',k===c)}
+function ridgeHit(e){
+  const g=R.geo,b=rsvg.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,dom=rdom(),n=R.ord.length;
+  const base=Math.max(0,Math.min(n-1,Math.ceil((y-g.top)/g.P)));
+  if(x>g.x0&&x<g.x1){const v=dom[0]+(x-g.x0)/(g.x1-g.x0)*(dom[1]-dom[0]);
+    for(let i=Math.min(n-1,base+2);i>base;i--){const h=hd(R.ord[i],R.wi,R.H);if(!h)continue;
+      const k=R.mode==='pct'?Math.log(Math.max(.01,1+v/100)):v*h.sd,j=Math.round((k-h.c.k[0])/h.c.h);
+      if(j>=0&&j<h.c.f.length&&g.top+i*g.P-h.c.f[j]/h.mx*g.A<y)return R.ord[i]}}
+  return R.ord[base]}
+rsvg.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=ridgeHit(e);if(c!==R.hover){R.hover=c;say()}});
+rsvg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&R.hover){R.hover=null;say()}});
+zoomable(rsvg,{x0:()=>R.geo.x0,x1:()=>R.geo.x1,get:rdom,full:()=>R.mode==='pct'?ridgeFull():[-3.7,3.7],
+  set:d=>{if(R.mode!=='pct')return;R.dom=d;ridgeDraw()},
+  click:e=>{const c=ridgeHit(e);R.pin=R.pin===c?null:c;say()}});
+function seg(id,cur,fn){const el=$(id);const set=v=>{el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(v)))};
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);fn(b.dataset.v)});set(cur);return set}
+seg('#segH',R.H,v=>{R.H=+v;R.dom=null;order();place();ridgeDraw()});
+seg('#segM',R.mode,v=>{R.mode=v;ridgeDraw()});
+seg('#segS',R.sort,v=>{R.sort=v;order();place()});
+$('#key').innerHTML=CLS.map((k,i)=>`<span style="--c:var(--k${i})"><i></i>${k}</span>`).join('');
+/* replay: weekly snapshots load after first paint */
+let weekly=null,timer=null;
+function loadWeekly(){return weekly||(weekly=fetch('weekly.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(w=>{
+  for(let i=0;i<LAST-1;i++){SN[i]={};for(const c in w.m)SN[i][c]=w.m[c][i]}cache.clear();order()}))}
+const wk=$('#wk');
+function setWeek(i){R.wi=i;wk.value=i;ridgeDraw()}
+wk.addEventListener('input',()=>{stop();const i=+wk.value;loadWeekly().then(()=>setWeek(i),()=>setWeek(Math.max(i,LAST-1)))});
+function stop(){clearInterval(timer);timer=null;$('#playI').setAttribute('d','M0 0l10 6-10 6z');$('#play').setAttribute('aria-label','Replay since April')}
+$('#play').addEventListener('click',()=>{if(timer)return stop();
+  loadWeekly().then(()=>{$('#playI').setAttribute('d','M0 0h3.5v12H0zM6.5 0H10v12H6.5z');$('#play').setAttribute('aria-label','Pause');
+    setWeek(R.wi>=LAST?0:R.wi+1);timer=setInterval(()=>{if(R.wi>=LAST)return stop();setWeek(R.wi+1)},420)},()=>{})});
+
+/* ---------- the week's biggest shifts ---------- */
+function shifts(){
+  const out=[];
+  for(const m of MK){const now=SN[LAST][m.c]||[],was=SN[LAST-1][m.c]||[];let best=null;
+    for(const r of now){if(r[0]<14)continue;const w=was.find(x=>x[1]===r[1]);if(w&&(!best||Math.abs(r[0]-91)<Math.abs(best.r[0]-91)))best={r,w}}
+    if(!best)continue;const a=L(best.r),b=L(best.w),la=Math.log(a.F),lb=Math.log(b.F);
+    const lo=Math.min(la-5*a.s,lb-5*b.s),hi=Math.max(la+5*a.s,lb+5*b.s),n=500,h=(hi-lo)/n;let ov=0,pa=a.cdf(lo-la),pb=b.cdf(lo-lb);
+    for(let i=1;i<=n;i++){const x=lo+i*h,ca=a.cdf(x-la),cb=b.cdf(x-lb);ov+=Math.min(ca-pa,cb-pb);pa=ca;pb=cb}
+    out.push({m,e:best.r[1],a,b,ov,sa:RND.stats(a),sb:RND.stats(b)})}
+  out.sort((x,y)=>x.ov-y.ov);return out}
+function tiles(){
+  const all=shifts(),W=240,Ht=84;
+  $('#tiles').innerHTML=all.slice(0,8).map(s=>{const{a,b}=s,la=Math.log(a.F),lb=Math.log(b.F);
+    const lo=Math.min(la+RND.quant(a,.004),lb+RND.quant(b,.004)),hi=Math.max(la+RND.quant(a,.996),lb+RND.quant(b,.996));
+    const ca=RND.curve({cdf:x=>a.cdf(x-la)},lo,hi,90),cb=RND.curve({cdf:x=>b.cdf(x-lb)},lo,hi,90);let mx=0;for(let i=0;i<90;i++)mx=Math.max(mx,ca.f[i],cb.f[i]);
+    const P=c=>{let d='';for(let i=0;i<90;i++)d+=(i?'L':'M')+(i/89*W).toFixed(1)+','+(Ht-2-c.f[i]/mx*(Ht-6)).toFixed(1);return d};
+    return `<button class="tile" type="button" data-c="${s.m.c}" data-e="${s.e}" style="--c:var(--k${s.m.ki})"><h3>${s.m.n}<span>${elab(s.m.e[s.e])}</span></h3>`+
+      `<svg viewBox="0 0 ${W} ${Ht}" preserveAspectRatio="none" aria-hidden="true"><path class="tnow" d="${P(ca)}L${W},${Ht-2}L0,${Ht-2}Z"/><path class="tprev" d="${P(cb)}"/><line class="tbase" x1="0" x2="${W}" y1="${Ht-2}" y2="${Ht-2}"/></svg>`+
+      `<div class="ov"><b>${(s.ov*100).toFixed(0)}%</b><span>overlap</span></div><p class="num">Forward ${pc(a.F/b.F-1,1)}. Expected move ±${pc(s.sb.move)} → ±${pc(s.sa.move)}.</p></button>`}).join('');
+  const med=all.map(s=>s.ov).sort((x,y)=>x-y)[all.length>>1],z=all[all.length-1];
+  $('#tilesCap').textContent=`Dotted: ${fd(D.weeks[LAST-1])}. Filled: ${fd(D.weeks[LAST])}. Across all ${all.length} markets the median overlap is ${(med*100).toFixed(0)}%; ${z.m.n} changed least (${(z.ov*100).toFixed(0)}%).`}
+$('#tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openMarket(t.dataset.c,+t.dataset.e)});
+
+/* ---------- one market ---------- */
+const DD={code:null,e:null,a:0,b:0,cmp:7,domA:null,domB:null,domC:null,fullA:[0,1],hB:null,hC:null,gA:{},gB:{},gC:{}};
+const shard=new Map();
+function loadMarket(c){if(!shard.has(c))shard.set(c,fetch(`m/${c}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}));return shard.get(c)}
+const sel=$('#mk');
+sel.innerHTML=CLS.map(k=>`<optgroup label="${k}">${MK.filter(m=>m.k===k).map(m=>`<option value="${m.c}">${m.n.replace('&','&amp;')}</option>`).join('')}</optgroup>`).join('');
+sel.addEventListener('change',()=>pick(sel.value));
+function openMarket(c,e){pick(c,e);$('#dd').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+const rowsNow=()=>SN[LAST][DD.code]||[];
+const curRow=()=>rowsNow().find(r=>r[1]===DD.e);
+function pick(c,e){
+  const m=BY[c];DD.code=c;sel.value=c;$('#dd').style.setProperty('--c',`var(--k${m.ki})`);
+  try{history.replaceState(null,'','#'+c)}catch(_){}
+  const rows=rowsNow();if(e==null||!rows.some(r=>r[1]===e))e=rows.reduce((b,r)=>Math.abs(r[0]-91)<Math.abs(b[0]-91)?r:b,rows[0])[1];
+  $('#exps').innerHTML=rows.map(r=>`<button type="button" data-e="${r[1]}">${elab(m.e[r[1]])}<small>${r[0]} days</small></button>`).join('');
+  DD.domB=null;DD.hB=null;pickExp(e);loadMarket(c).then(()=>{if(DD.code===c){drawA();drawC()}},()=>{})}
+$('#exps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickExp(+b.dataset.e)});
+function pickExp(e){
+  DD.e=e;DD.domA=null;DD.domC=null;DD.hC=null;
+  $('#exps').querySelectorAll('button').forEach(b=>{const on=+b.dataset.e===e;b.setAttribute('aria-pressed',on);if(on&&b.scrollIntoView)b.parentNode.scrollLeft=Math.max(0,b.offsetLeft-b.parentNode.offsetLeft-40)});
+  const r=curRow(),d=L(r),st=RND.stats(d),m=BY[DD.code],ex=m.e[e];DD.st=st;
+  DD.a=d.F*(1-st.move);DD.b=d.F*(1+st.move);
+  $('#facts').innerHTML=`${ex[0]} options expire <b>${ex[2]?'around ':''}${fd(ex[1],true)}</b>, ${r[0]} days out. Forward <b class="num">${fp(d.F,d.F)}</b> ${m.u}. Expected move <b class="num">±${pc(st.move)}</b>; nine-in-ten range <b class="num">${fp(d.F*(1+st.lo),d.F)} to ${fp(d.F*(1+st.hi),d.F)}</b>; ${leanTxt(st.lean)}. At-the-money volatility <span class="num">${(r[3]*100).toFixed(1)}%</span>.`;
+  $('#hC').textContent=`${ex[0]} contract, day by day`;
+  drawA();drawB();drawC()}
+function ghostRow(){
+  if(!DD.cmp)return null;const s=shard.get(DD.code)&&shard.get(DD.code).v;if(!s)return null;
+  const exp=ms(BY[DD.code].e[DD.e][1]),cut=ASOF-DD.cmp*DAY;let best=null;
+  for(const r of s.rows){if(r[1]!==DD.e)continue;const t=ms(s.dates[r[0]]);if(t<=cut&&t>=cut-10*DAY)best={t,r:[Math.round((exp-t)/DAY),r[1],...r.slice(2)]}}
+  return best}
+function drawA(){
+  const r=curRow();if(!r)return;const svg=$('#cA'),ph=phone(),Ht=ph?260:340,W=frame(svg,Ht),d=L(r),F=d.F,top=40,base=Ht-52;
+  const g=ghostRow(),gd=g&&L(g.r);
+  let lo=F*Math.exp(RND.quant(d,.006)),hi=F*Math.exp(RND.quant(d,.994));
+  if(gd){lo=Math.min(lo,gd.F*Math.exp(RND.quant(gd,.006)));hi=Math.max(hi,gd.F*Math.exp(RND.quant(gd,.994)))}
+  DD.fullA=[lo,hi];const dom=DD.domA||DD.fullA,X=v=>(v-dom[0])/(dom[1]-dom[0])*W;DD.gA={W,dom};
+  const N=240,cv=dd=>{const c=RND.curve(dd,Math.log(dom[0]/dd.F),Math.log(dom[1]/dd.F),N),o=[];for(let i=0;i<N;i++){const S=dd.F*Math.exp(c.k[i]);o.push([S,c.f[i]/S])}return o};
+  const A=cv(d),G=gd&&cv(gd);let mx=0;for(const p of A)mx=Math.max(mx,p[1]);if(G)for(const p of G)mx=Math.max(mx,p[1]);
+  const Y=f=>base-f/mx*(base-top-28),P=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+  const area=P(A)+`L${W},${base}L0,${base}Z`,xa=Math.max(0,Math.min(W,X(DD.a))),xb=Math.max(0,Math.min(W,X(DD.b)));
+  const tk=ticks(dom[0],dom[1],ph?4:8);
+  let s=`<defs><clipPath id="ca1"><rect x="0" y="0" width="${xa}" height="${Ht}"/></clipPath><clipPath id="ca2"><rect x="${xa}" y="0" width="${Math.max(0,xb-xa)}" height="${Ht}"/></clipPath><clipPath id="ca3"><rect x="${xb}" y="0" width="${Math.max(0,W-xb)}" height="${Ht}"/></clipPath></defs>`;
+  for(const v of tk){const x=X(v);if(x<24||x>W-24)continue;s+=`<line class="gl" x1="${x}" x2="${x}" y1="${top}" y2="${base}"/><text class="t" x="${x}" y="${Ht-6}" text-anchor="middle">${tfmt(v,tk.step)}</text>`}
+  s+=`<path class="at" clip-path="url(#ca1)" d="${area}"/><path class="am" clip-path="url(#ca2)" d="${area}"/><path class="at" clip-path="url(#ca3)" d="${area}"/><path class="al" d="${P(A)}"/>`;
+  if(G)s+=`<path class="ag" d="${P(G)}"/>`;
+  s+=`<line class="gz" x1="0" x2="${W}" y1="${base}" y2="${base}"/>`;
+  const xf=X(F);if(xf>0&&xf<W)s+=`<line class="fw" x1="${xf}" x2="${xf}" y1="${top+16}" y2="${base}"/>`+(ph?'':`<text class="tm" x="${Math.max(40,Math.min(W-40,xf))}" y="${top+12}" text-anchor="middle">forward ${fp(F,F)}</text>`);
+  const q=DD.st.q.map(k=>X(F*Math.exp(k))),yq=base+14;
+  s+=`<line class="q9" x1="${q[0]}" x2="${q[6]}" y1="${yq}" y2="${yq}"/><line class="q5" x1="${q[2]}" x2="${q[4]}" y1="${yq}" y2="${yq}"/><circle class="qm" cx="${q[3]}" cy="${yq}" r="3.5"/>`;
+  for(const[k,x,v]of[['a',xa,DD.a],['b',xb,DD.b]]){const tx=Math.max(34,Math.min(W-34,x));
+    s+=`<g data-h="${k}"><line class="hl" x1="${x}" x2="${x}" y1="${top-12}" y2="${base}"/><circle class="hg" cx="${x}" cy="${top-12}" r="5"/><text class="hv" x="${tx}" y="${top-23}" text-anchor="middle">${fp(v,F)}</text><rect class="hh" x="${x-16}" y="0" width="32" height="${base}"/></g>`}
+  svg.innerHTML=s;
+  $('#capA').textContent=`Price at expiry, ${BY[DD.code].u}. Drag the two markers to set your own levels. The bar under the curve spans the middle 50% and 90% of outcomes; the dot is the median.`+(g?` Dotted: the same contract on ${fd(g.t)}.`:DD.cmp&&shard.get(DD.code)&&shard.get(DD.code).v?' No fit for this contract that far back.':'');
+  odds()}
+function odds(){
+  const r=curRow(),d=L(r),F=d.F,pa=d.cdf(Math.log(DD.a/F)),pb=1-d.cdf(Math.log(DD.b/F)),pm=Math.max(0,1-pa-pb);
+  $('#pa').textContent=pr(pa);$('#pm').textContent=pr(pm);$('#pb').textContent=pr(pb);
+  $('#na').textContent=oneIn(pa);$('#nm').textContent=oneIn(pm);$('#nb').textContent=oneIn(pb);
+  const ia=$('#ia'),ib=$('#ib');if(document.activeElement!==ia)ia.value=DD.a.toFixed(decs(F));if(document.activeElement!==ib)ib.value=DD.b.toFixed(decs(F))}
+for(const k of['a','b'])$('#i'+k).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!(v>0))return;DD[k]=v;if(DD.a>DD.b)[DD.a,DD.b]=[DD.b,DD.a];drawA()});
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const F=curRow()[2],st=DD.st,p=b.dataset.p;
+  [DD.a,DD.b]=p==='move'?[F*(1-st.move),F*(1+st.move)]:p==='90'?[F*(1+st.lo),F*(1+st.hi)]:[F*(1-p/100),F*(1+p/100)];DD.domA=null;drawA()});
+{const svg=$('#cA');let drag=null;
+  const val=e=>{const g=DD.gA,x=e.clientX-svg.getBoundingClientRect().left;return g.dom[0]+Math.max(0,Math.min(g.W,x))/g.W*(g.dom[1]-g.dom[0])};
+  svg.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('[data-h]');if(!h)return;drag=h.dataset.h;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const v=val(e);if(drag==='a')DD.a=Math.min(v,DD.b);else DD.b=Math.max(v,DD.a);drawA()});
+  const up=()=>{drag=null};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  zoomable(svg,{x0:()=>0,x1:()=>DD.gA.W,get:()=>DD.gA.dom,full:()=>DD.fullA,set:d=>{DD.domA=d;drawA()},skip:e=>!!(e.target.closest&&e.target.closest('[data-h]'))})}
+seg('#segC',DD.cmp,v=>{DD.cmp=+v;DD.domA=null;loadMarket(DD.code).then(drawA,drawA)});
+
+/* band chart shared by "every expiry" and "day by day": pts = [{t, F, P:[7 prices]}] */
+function bands(svg,pts,dom,o){
+  const ph=phone(),Ht=ph?230:270,W=frame(svg,Ht),top=10,base=Ht-22,X=t=>(t-dom[0])/(dom[1]-dom[0])*W;
+  const vis=pts.filter(p=>p.t>=dom[0]&&p.t<=dom[1]),use=vis.length?vis:pts;let lo=Infinity,hi=-Infinity;
+  for(const p of use){lo=Math.min(lo,p.P[0]);hi=Math.max(hi,p.P[6])}const pad=(hi-lo)*.07||hi*.01;lo-=pad;hi+=pad;
+  const Y=v=>base-(v-lo)/(hi-lo)*(base-top),yt=ticks(lo,hi,4);
+  let s=`<defs><clipPath id="${svg.id}c"><rect x="0" y="0" width="${W}" height="${base}"/></clipPath></defs>`;
+  let lab='';for(const v of yt){const y=Y(v);if(y<top+8)continue;s+=`<line class="gl" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`;lab+=`<text class="t ty" x="0" y="${y-4}">${tfmt(v,yt.step)}</text>`}
+  for(const[t,l]of tticks(dom[0],dom[1])){const x=X(t);if(x<18||x>W-18)continue;s+=`<line class="gl" x1="${x}" x2="${x}" y1="${base}" y2="${base+4}"/><text class="t" x="${x}" y="${Ht-5}" text-anchor="middle">${l}</text>`}
+  const band=(i,j)=>pts.map((p,n)=>(n?'L':'M')+X(p.t).toFixed(1)+','+Y(p.P[j]).toFixed(1)).join('')+pts.slice().reverse().map(p=>'L'+X(p.t).toFixed(1)+','+Y(p.P[i]).toFixed(1)).join('')+'Z';
+  const line=f=>pts.map((p,n)=>(n?'L':'M')+X(p.t).toFixed(1)+','+Y(f(p)).toFixed(1)).join('');
+  s+=`<g clip-path="url(#${svg.id}c)">`;
+  if(pts.length>1)s+=`<path class="b9" d="${band(0,6)}"/><path class="b5" d="${band(2,4)}"/><path class="${o.dots?'bm':'bf'}" d="${line(p=>o.dots?p.P[3]:p.F)}"/>`;
+  if(o.dots||pts.length===1)for(const p of pts){const x=X(p.t);if(pts.length===1||o.dots)s+=`<line class="q9" x1="${x}" x2="${x}" y1="${Y(p.P[0])}" y2="${Y(p.P[6])}" style="stroke-width:1;stroke-opacity:.5"/><circle class="${p.on?'bs':'bd'}" cx="${x}" cy="${Y(p.F)}" r="${p.on?4:3}"/>`}
+  if(o.hover){const x=X(o.hover.t);s+=`<line class="bh" x1="${x}" x2="${x}" y1="${top}" y2="${base}"/>`}
+  s+=`</g>${lab}<line class="gz" x1="0" x2="${W}" y1="${base}" y2="${base}"/>`;svg.innerHTML=s;return{W,dom}}
+const near=(pts,g,e,svg)=>{const x=e.clientX-svg.getBoundingClientRect().left,t=g.dom[0]+x/g.W*(g.dom[1]-g.dom[0]);let b=null;for(const p of pts)if(p.t>=g.dom[0]&&p.t<=g.dom[1]&&(!b||Math.abs(p.t-t)<Math.abs(b.t-t)))b=p;return b};
+function ptsB(){const m=BY[DD.code];return rowsNow().map(r=>{const d=L(r),st=RND.stats(d);return{t:ms(m.e[r[1]][1]),e:r[1],F:d.F,P:st.q.map(k=>d.F*Math.exp(k)),on:r[1]===DD.e,st}})}
+function drawB(){
+  const pts=ptsB();if(!pts.length)return;DD.pB=pts;const end=pts[pts.length-1].t,full=[ASOF-(end-ASOF)*.09,end+(end-ASOF)*.03];DD.fullB=full;
+  DD.gB=bands($('#cB'),pts,DD.domB||full,{dots:true,hover:DD.hB});
+  const p=DD.hB||pts.find(x=>x.on),F=p.F,m=BY[DD.code];
+  $('#rdB').innerHTML=`<b style="color:var(--fg)">${elab(m.e[p.e])}</b>: forward <span class="num">${fp(F,F)}</span>, half of outcomes within <span class="num">${fp(p.P[2],F)} to ${fp(p.P[4],F)}</span>, nine in ten within <span class="num">${fp(p.P[0],F)} to ${fp(p.P[6],F)}</span>. ${DD.hB?'':'Click a dot to switch expiry.'}`}
+function drawC(){
+  const s=shard.get(DD.code)&&shard.get(DD.code).v,svg=$('#cC');
+  if(!s){svg.innerHTML='';$('#rdC').textContent=shard.get(DD.code)&&shard.get(DD.code).err?'History did not load. Check your connection and pick the market again.':'Loading history…';return}
+  const exp=ms(BY[DD.code].e[DD.e][1]),pts=[];
+  for(const r of s.rows){if(r[1]!==DD.e)continue;const t=ms(s.dates[r[0]]),d=RND.listed(Math.round((exp-t)/DAY),r[2],r[3],r.slice(4)),q=RND.QS.map(p=>RND.quant(d,p));pts.push({t,F:d.F,P:q.map(k=>d.F*Math.exp(k))})}
+  if(!pts.length)return;DD.pC=pts;const full=[pts[0].t-(ASOF-pts[0].t)*.09-2*DAY,ASOF+2*DAY];DD.fullC=full;
+  DD.gC=bands(svg,pts,DD.domC||full,{hover:DD.hC});
+  const p=DD.hC||pts[pts.length-1],F=p.F;
+  $('#rdC').innerHTML=`<b style="color:var(--fg)">${fd(p.t,true)}</b>: forward <span class="num">${fp(F,F)}</span>, nine in ten within <span class="num">${fp(p.P[0],F)} to ${fp(p.P[6],F)}</span>. ${pts.length} daily fits since ${fd(pts[0].t)}.`}
+for(const[id,k,draw]of[['#cB','B',()=>drawB()],['#cC','C',()=>drawC()]]){const svg=$(id);
+  svg.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!DD['p'+k])return;const p=near(DD['p'+k],DD['g'+k],e,svg);if(p!==DD['h'+k]){DD['h'+k]=p;draw()}});
+  svg.addEventListener('pointerleave',()=>{if(DD['h'+k]){DD['h'+k]=null;draw()}});
+  zoomable(svg,{x0:()=>0,x1:()=>DD['g'+k].W,get:()=>DD['g'+k].dom,full:()=>DD['full'+k],set:d=>{DD['dom'+k]=d;DD['h'+k]=null;draw()},
+    click:e=>{if(k!=='B')return;const p=near(DD.pB,DD.gB,e,svg);if(p){DD.hB=null;pickExp(p.e)}}})}
+/* keep the resolved shard on the promise so draws can read it synchronously */
+const _lm=loadMarket;loadMarket=c=>{const p=_lm(c);if(!p.tag){p.tag=1;p.then(v=>{p.v=v},()=>{p.err=1;shard.delete(c)})}return p};
+
+/* ---------- page ---------- */
+$('#asof').textContent=fd(D.asof,true);
+$('#span').textContent=$('#m-span').textContent=`${fd(MK.reduce((a,m)=>m.first<a?m.first:a,'9'))} to ${fd(D.asof,true)}`;
+{const c=D.counts,n=x=>x.toLocaleString('en-US'),sh=x=>`${n(x)} (${(x/c.chains*100).toFixed(0)}%)`;
+  $('#m-rows').textContent=n(c.rows);$('#m-chains').textContent=n(c.chains);$('#m-stale').textContent=sh(c.rej.stale_copy);$('#m-par').textContent=sh(c.rej.parity_units);$('#m-gates').textContent=n(c.rej.fit_gates+c.rej.few_strikes+c.rej.no_parity_forward)}
+const dlg=$('#method');document.querySelectorAll('[data-method]').forEach(b=>b.addEventListener('click',()=>dlg.showModal()));
+$('#mx').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#theme').addEventListener('click',()=>{root.dataset.jd=root.dataset.jd==='dark'?'light':'dark';try{localStorage.setItem('jd-theme',root.dataset.jd)}catch(e){}});
+order();ridgeBuild();tiles();
+{const h=location.hash.slice(1).toUpperCase();pick(BY[h]?h:'CL')}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(rsvg.getBoundingClientRect().width-R.geo.W)>1)ridgeBuild();drawA();drawB();drawC()},120)});
+(window.requestIdleCallback||setTimeout)(()=>loadWeekly().catch(()=>{weekly=null}));
+})();
+</script>
+</body>
+</html>
