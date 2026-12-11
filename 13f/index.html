@@ -251,6 +251,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .sc{padding:clamp(10px,1.6vw,18px)}
 #sc{height:clamp(340px,44vw,500px)}
 .key i.tri{width:0;height:0;border-radius:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--muted);background:none}
+.key i.band{width:18px;height:10px;border-radius:2px;background:color-mix(in srgb,var(--fg) 10%,transparent)}
 .board{margin-top:14px}
 .tools .btn{height:40px}
 .c-sp{width:140px}.c-ex{width:132px}.c-ev{width:160px}.c-bt{width:140px}.c-k{width:80px}.c-au{width:104px}.c-cp{width:62px;padding-right:16px;overflow:visible;text-overflow:clip}
@@ -352,11 +353,11 @@ td.c-nm small .badge{margin-right:6px;font-size:.625rem;padding:1px 6px}
 <section class="block" id="map"><div class="wrap">
   <div class="head"><div>
     <h2 class="h2" id="sc-h">Gap against length of record</h2>
-    <p class="sub" id="sc-s">Each dot is one manager. Higher means the copied portfolio beat the benchmark by more per year. Further right means a longer record.</p>
+    <p class="sub" id="sc-s">Each dot is one manager. The shaded band is the range that luck alone would usually produce. It narrows as a record gets longer.</p>
   </div><div class="chips" role="group" aria-label="Chart" id="c-mode"></div></div>
   <div class="sc card">
-    <div class="sc-box"><canvas id="sc" role="img" aria-label="Funnel chart: yearly gap to the benchmark against years measured. The leaderboard below holds the same data as a table."></canvas><div class="tip" id="tip"></div><div class="zb"><button type="button" class="zr" id="z0" hidden>Reset zoom</button><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div></div>
-    <div class="key"><span><i style="background:var(--pos)"></i>Ahead beyond luck</span><span><i style="background:var(--neg)"></i>Behind beyond luck</span><span><i style="background:var(--faint)"></i>Within luck</span><span><i class="tri"></i>Beyond the axis</span><span>Select a dot to open the manager</span><span class="zh">Drag to zoom, pinch or ctrl-scroll to zoom, shift-drag to pan, double-click to reset</span></div>
+    <div class="sc-box"><canvas id="sc" role="img" aria-label="Funnel chart: yearly gap to the benchmark against years measured, with a band showing the range luck alone would produce. The leaderboard below holds the same data as a table."></canvas><div class="tip" id="tip"></div><div class="zb"><button type="button" class="zr" id="z0" hidden>Reset zoom</button><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div></div>
+    <div class="key"><span><i style="background:var(--pos)"></i>Ahead of the benchmark</span><span><i style="background:var(--neg)"></i>Behind the benchmark</span><span id="k-band"><i class="band"></i>Luck band</span><span><i class="tri"></i>Beyond the axis</span><span>Select a dot to open the manager</span><span class="zh">Drag to zoom, pinch or ctrl-scroll to zoom, shift-drag to pan, double-click to reset</span></div>
   </div>
 </div></section>
 
@@ -477,6 +478,7 @@ td.c-nm small .badge{margin-right:6px;font-size:.625rem;padding:1px 6px}
       <div><dt>Yearly gap</dt><dd>Copied portfolio per year minus benchmark per year, in percentage points. The board is ranked on this figure.</dd></div>
       <div><dt>Skill or luck</dt><dd>A t-statistic on per-period excess returns that accounts for period length. For each window, x is the log return of the portfolio minus the log return of the benchmark, and T is the window length in years. The mean excess per year is sum(x) / sum(T); its variance per year is the average of (x &minus; mean &times; T)&sup2; / T over the windows, with one degree of freedom removed; the standard error is the square root of that variance divided by sum(T). A manager is "ahead beyond luck" if t is above 2, "behind beyond luck" if t is below &minus;2, and "within luck" otherwise.</dd></div>
       <div><dt>What luck alone gives</dt><dd>If no manager had any skill, the share with t above 2 would be the upper tail of Student's t distribution at each manager's number of windows minus one, averaged over the managers in view. It is about 2.5% for long records and higher for short ones. Managers hold overlapping stocks, so their results are not independent; the comparison is a guide, not a formal test.</dd></div>
+      <div><dt>Luck band</dt><dd>On the funnel chart, plus or minus two standard errors around zero for a manager with the median tracking error in view: 2 &times; median yearly standard deviation of excess return / square root of years measured.</dd></div>
       <div><dt>Periods ahead</dt><dd>Share of measured windows in which the portfolio's period return exceeded the benchmark's.</dd></div>
       <div><dt>Years</dt><dd>Total calendar days held divided by 365.25.</dd></div>
       <div><dt>Gap over time</dt><dd>Cumulative portfolio value divided by cumulative benchmark value, at the end of each window. The leaderboard line and the per-period blocks are drawn from it.</dd></div>
@@ -497,7 +499,7 @@ td.c-nm small .badge{margin-right:6px;font-size:.625rem;padding:1px 6px}
       <li><b>Survivorship.</b> Managers that stop filing are kept. <span id="m-surv"></span> At the level of individual stocks, delisted companies without a CUSIP link are missing, which can overstate returns, more so in earlier years.</li>
       <li><b>Data gaps.</b> See the coverage chart in section 1. Some managers have a shorter record here than their actual filing history, and the population before 2023 is a different, smaller cohort from the one after.</li>
       <li><b>Funds held within portfolios.</b> Exchange-traded funds are mostly not priced in this data. Managers whose filings consist largely of ETFs, which includes many wealth advisers, fall below the coverage rule and are not ranked.</li>
-      <li><b>Short records.</b> A record of one to three years is weak evidence. Rankings among short records mostly reflect a small number of concentrated positions. The "skill or luck" label exists for this reason.</li>
+      <li><b>Short records.</b> A record of one to three years is weak evidence. Rankings among short records mostly reflect a small number of concentrated positions. The luck band and the "skill or luck" label exist for this reason.</li>
       <li><b>Benchmark choice.</b> The S&amp;P 500 is a large-company index. Over this period it outperformed most broader and smaller-company indices, which lowers the measured gap for diversified managers. The benchmark switch shows how much the picture depends on that choice.</li>
     </ul></section>
 
@@ -598,14 +600,20 @@ const paint=()=>{const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv
   cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
   const con=S.mode==='con';
   $('#sc-h').textContent=con?'Return against consistency':'Gap against length of record';
-  $('#sc-s').textContent=con?'Each dot is one manager. Higher means the copied portfolio earned more than '+BN[S.bench]+' per year. Further right means it won in more filing periods.':'Each dot is one manager. Higher means the copied portfolio beat the benchmark by more per year. Further right means a longer record.';
-  $('#z0').hidden=!Z;cv.style.touchAction=Z?'none':'pan-y';
+  $('#sc-s').textContent=con?'Each dot is one manager. Higher means the copied portfolio earned more than '+BN[S.bench]+' per year. Further right means it won in more filing periods.':'Each dot is one manager. The shaded band is the range that luck alone would usually produce. It narrows as a record gets longer.';
+  $('#k-band').hidden=con;$('#z0').hidden=!Z;cv.style.touchAction=Z?'none':'pan-y';
   const small=W<560,L=small?40:54,R=14,T=14,B_=small?38:44,a=V;
   const fg=css('--fg'),mu=css('--muted'),fa=css('--faint'),ln=css('--line'),ln2=css('--line2'),pos=css('--pos'),neg=css('--neg');
   if(!a.length){c.fillStyle=mu;c.font='500 13px "Geist",system-ui,sans-serif';c.textAlign='center';c.fillText('No manager matches these filters.',W/2,H/2);pts=[];G={W,H};return}
   const D=auto(a),d=Z||D,{x0:xlo,x1:xhi,y0:ylo,y1:yhi}=d,xv=f=>con?f.b:f.y;
   const X=v=>L+(v-xlo)/(xhi-xlo)*(W-L-R),Y=v=>T+(yhi-(Z?v:Math.min(yhi,Math.max(ylo,v))))/(yhi-ylo)*(H-T-B_);
   c.save();c.beginPath();c.rect(L,T-2,W-L-R,H-T-B_+4);c.clip();
+  if(!con){// luck band: +/- 2 standard errors for a manager with the median tracking error in view
+    const sig=median(a.map(f=>f.sg));
+    c.beginPath();const N=120,s0=Math.max(.25,xlo),xs=[];for(let i=0;i<=N;i++)xs.push(s0+(Math.max(s0+.01,xhi)-s0)*i/N);
+    xs.forEach((x,i)=>{const y=Y(2*sig/Math.sqrt(x));i?c.lineTo(X(x),y):c.moveTo(X(x),y)});
+    for(let i=N;i>=0;i--)c.lineTo(X(xs[i]),Y(-2*sig/Math.sqrt(xs[i])));c.closePath();
+    c.globalAlpha=.08;c.fillStyle=fg;c.fill();c.globalAlpha=1}
   c.restore();
   c.font='500 11px "Geist Mono",ui-monospace,monospace';c.textBaseline='middle';
   const ys=nice(yhi-ylo,small?5:7);
@@ -621,9 +629,9 @@ const paint=()=>{const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv
   pts=a.map(f=>({f,x:X(con&&!Z?Math.min(xhi,Math.max(xlo,xv(f))):xv(f)),y:Y(f.ex),r:Math.max(2,Math.min(11*k,Math.sqrt(f.aum)/34*k)),out:Z?0:f.ex>yhi?1:f.ex<ylo?-1:0}))
     .filter(p=>!Z||(p.x>=L-p.r&&p.x<=W-R+p.r&&p.y>=T-p.r&&p.y<=H-B_+p.r)).sort((p,q)=>q.r-p.r);
   c.save();c.beginPath();c.rect(L,T-12,W-L-R+6,H-T-B_+24);c.clip();
-  for(const p of pts){const col=p.f.ev>0?pos:p.f.ev<0?neg:fa;c.beginPath();
+  for(const p of pts){const col=p.f.ex>0?pos:p.f.ex<0?neg:fa;c.beginPath();
     if(p.out){const s=Math.max(4,p.r),d=p.out;c.moveTo(p.x,p.y-d*s*.2-d*s);c.lineTo(p.x-s,p.y+d*s*.8-d*s);c.lineTo(p.x+s,p.y+d*s*.8-d*s);c.closePath()}else c.arc(p.x,p.y,p.r,0,6.3);
-    if(p.f.a){c.globalAlpha=p.f.ev?.6:.3;c.fillStyle=col;c.fill();c.globalAlpha=.9;c.lineWidth=.75;c.strokeStyle=col;c.stroke()}else{c.globalAlpha=.7;c.lineWidth=1.1;c.strokeStyle=col;c.stroke()}}
+    if(p.f.a){c.globalAlpha=.55;c.fillStyle=col;c.fill();c.globalAlpha=.9;c.lineWidth=.75;c.strokeStyle=col;c.stroke()}else{c.globalAlpha=.7;c.lineWidth=1.1;c.strokeStyle=col;c.stroke()}}
   c.globalAlpha=1;c.font='500 11px "Geist",system-ui,sans-serif';c.textBaseline='middle';const used=[];
   for(const p of pts){const t=REF.get(p.f.c)||(Z&&pts.length<=40?p.f.n:null);if(!t&&p!==hot)continue;c.beginPath();c.arc(p.x,p.y,p.r+2.5,0,6.3);c.strokeStyle=fg;c.lineWidth=1.5;c.stroke();
     if(p===hot||!t)continue;const lab=t.length>28?t.slice(0,27)+'…':t,right=p.x<W-170;c.textAlign=right?'left':'right';const tx=p.x+(right?1:-1)*(p.r+8);
