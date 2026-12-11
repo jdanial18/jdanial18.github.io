@@ -624,6 +624,8 @@ order();ridgeBuild();tiles();
 {const h=location.hash.slice(1).toUpperCase();pick(BY[h]?h:'CL')}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(rsvg.getBoundingClientRect().width-R.geo.W)>1)ridgeBuild();drawA();drawB();drawC()},120)});
 (window.requestIdleCallback||setTimeout)(()=>loadWeekly().catch(()=>{weekly=null}));
+// home-page card summary (read by site-builders/card.py)
+window.jdCard=()=>{const pick=['NG','CL','SI','GC','ZC','ES','6E','ZN'];return {kind:'hbars',asof:D.asof,rows:pick.map(c=>{const h=hd(c,LAST,91);return h?[BY[c].n,Math.round(h.st.move*1000)/10]:null}).filter(Boolean)}};
 })();
 </script>
 </body>
