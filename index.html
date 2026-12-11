@@ -219,6 +219,8 @@ a:hover .go{transform:translate(3px,-3px)}
 /* systems */
 .sys-wrap{display:flex;flex-direction:column;gap:22px}
 .sys-side{display:flex;flex-direction:column;gap:20px;min-width:0}
+.sys-top{display:flex;justify-content:space-between;align-items:end;gap:16px 24px;flex-wrap:wrap}
+.rm-open{flex:none}.rm-open svg{transition:transform .25s}.rm-open[aria-expanded="true"] svg{transform:rotate(180deg)}
 .sys-tabs{display:flex;gap:6px;overflow-x:auto;margin-inline:-16px;padding-inline:16px}
 .sys-tabs button{flex:none;display:flex;gap:10px;align-items:baseline;text-align:left;border:1px solid var(--edge);background:transparent;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--muted);transition:color .25s,border-color .25s,background .25s}
 .sys-tabs .n{font-size:.75rem;color:var(--faint)}
@@ -351,7 +353,7 @@ footer a:hover{border-color:var(--accent)}
 
 <section id="systems" aria-labelledby="h-sys"><div class="scene" id="sys-scene"><div class="stage"><div class="wrap sys-wrap">
   <div class="sys-side">
-    <div><p class="eye"><b>01</b>Recent work</p><h2 class="h2" id="h-sys">What I'm building now</h2><p class="sub">Three systems at Bloomberg Economics. Each animation sketches how one works. They are illustrations, not live data.</p></div>
+    <div class="sys-top"><div><p class="eye"><b>01</b>Recent work</p><h2 class="h2" id="h-sys">What I'm building now</h2><p class="sub">Three systems at Bloomberg Economics. Each animation sketches how one works. They are illustrations, not live data.</p></div><button type="button" class="btn glass rm-open" id="rm-open" aria-expanded="false" aria-controls="roadmap"><span>All projects</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
     <div class="sys-tabs noscroll" role="tablist" aria-label="Systems">
       <button type="button" role="tab" aria-selected="true" aria-controls="sy-0" data-i="0"><span class="n mono">01</span><span><b>Bloomberg Price Project</b><small>Daily US inflation</small></span></button>
       <button type="button" role="tab" aria-selected="false" aria-controls="sy-1" data-i="1"><span class="n mono">02</span><span><b>Orange Book</b><small>AI reads earnings calls</small></span></button>
@@ -411,6 +413,20 @@ footer a:hover{border-color:var(--accent)}
 
   </div>
 </div></div></div></section>
+<section id="roadmap" aria-labelledby="h-rm" hidden><div class="scene" id="rm-scene"><div class="stage"><div class="wrap">
+  <div class="rm-head">
+    <div><p class="eye"><b>01</b>Roadmap</p><h2 class="h2" id="h-rm">All projects</h2><p class="sub" id="rm-hint"></p></div>
+    <div class="lanes noscroll" id="rm-lanes" role="group" aria-label="Filter by area"></div>
+    <span class="mono rm-range" id="rm-range"></span>
+  </div>
+  <div class="rm-body">
+    <div class="rm-panel glass">
+      <svg id="rm-ax" aria-hidden="true"></svg>
+      <div class="rm-scroll" id="rm-scroll"><svg id="rm" role="group" aria-label="Roadmap of projects from 2017 to today"></svg></div>
+    </div>
+    <aside class="rm-detail glass" id="rm-d"></aside>
+  </div>
+</div></div></div></section>
 
 <section id="analytics" aria-labelledby="h-an"><div class="stage"><div class="wrap">
   <p class="eye"><b>02</b>Analytics</p><h2 class="h2" id="h-an">Side projects</h2>
@@ -424,20 +440,6 @@ footer a:hover{border-color:var(--accent)}
   </div>
 </div></div></section>
 
-<section id="roadmap" aria-labelledby="h-rm"><div class="scene" id="rm-scene"><div class="stage"><div class="wrap">
-  <div class="rm-head">
-    <div><p class="eye"><b>03</b>Roadmap</p><h2 class="h2" id="h-rm">All projects</h2><p class="sub" id="rm-hint"></p></div>
-    <div class="lanes noscroll" id="rm-lanes" role="group" aria-label="Filter by area"></div>
-    <span class="mono rm-range" id="rm-range"></span>
-  </div>
-  <div class="rm-body">
-    <div class="rm-panel glass">
-      <svg id="rm-ax" aria-hidden="true"></svg>
-      <div class="rm-scroll" id="rm-scroll"><svg id="rm" role="group" aria-label="Roadmap of projects from 2017 to today"></svg></div>
-    </div>
-    <aside class="rm-detail glass" id="rm-d"></aside>
-  </div>
-</div></div></div></section>
 
 
 </main>
@@ -470,7 +472,7 @@ tokens();
 /* ---------- mode: pin scenes only when this page scrolls itself, the screen is big and motion is on ---------- */
 const navH=()=>parseFloat(getComputedStyle(root).getPropertyValue('--nav-h'))||72;
 function setMode(){const se=document.scrollingElement||root;
-  const pin=!reduce&&innerWidth>=900&&innerHeight>=600&&se.scrollHeight>innerHeight*1.5;
+  const pin=false&&!reduce&&innerWidth>=900&&innerHeight>=600&&se.scrollHeight>innerHeight*1.5;
   if(pin!==root.classList.contains('pin')){root.classList.toggle('pin',pin);dispatchEvent(new Event('jdmode'))}}
 setMode();
 let mz;addEventListener('resize',()=>{clearTimeout(mz);mz=setTimeout(setMode,150)});
@@ -831,9 +833,14 @@ addEventListener('jdmode',mode);
 if(!pinned()&&!reduce)grow=0;
 if(!matchMedia('(min-width:1100px)').matches)det.classList.add('shut');
 mode();detail(sel);sheet();
+const rmSec=document.getElementById('roadmap'),rmBtn=document.getElementById('rm-open');
+function rmShow(open,go){rmSec.hidden=!open;rmBtn.setAttribute('aria-expanded',open);rmBtn.querySelector('span').textContent=open?'Hide projects':'All projects';
+  if(open){mode();if(go)rmSec.scrollIntoView({behavior:reduce?'auto':'smooth'})}}
+rmBtn.addEventListener('click',()=>rmShow(rmSec.hidden,true));
+document.querySelectorAll('a[href="#roadmap"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rmShow(true,true)}));
 // deep links: #p-orange-book selects that project and brings the roadmap into view
 function fromHash(){const h=location.hash.slice(1),i=P.findIndex(p=>'p-'+slug(p[0])===h);if(i<0)return;
-  sel=i;det.classList.remove('shut');detail(sel);draw();sheet();
+  rmShow(true,false);sel=i;det.classList.remove('shut');detail(sel);draw();sheet();
   if(pinned())jdScrollTo(scn,.96);else document.getElementById('roadmap').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 addEventListener('hashchange',fromHash);addEventListener('load',()=>setTimeout(fromHash,250));
 // without the pinned scene, play the trip once when the roadmap comes into view
