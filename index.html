@@ -295,6 +295,10 @@ footer a:hover{border-color:var(--accent)}
 .an h3{font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.1}
 .an p{color:var(--muted);font-size:.975rem;max-width:52ch}
 .an .go{margin-top:auto;padding-top:8px;font-size:.875rem;color:var(--fg)}
+.mini{margin-top:6px}.mini svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-x pan-y}
+.mini text{font:500 8.5px var(--f-mono);fill:var(--muted)}.mini text.v{fill:var(--fg)}
+.mini .b{fill:var(--fg);opacity:.5;transition:opacity .15s}.mini .b.on{opacity:1}.mini .h.on{stroke:var(--fg);stroke-width:1.2}
+.mini-r{font-size:.8125rem;line-height:1.35;color:var(--muted);min-height:2.7em;margin-top:8px}
 </style>
 </head>
 <body>
@@ -433,10 +437,10 @@ footer a:hover{border-color:var(--accent)}
   <p class="sub">Independent analyses built from public SEC filings, CME options prices and GDELT news data.</p>
   <div class="pager an-pager"><button type="button" id="a-prev" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" id="a-next" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
   <div class="an-grid noscroll fade" role="region" aria-label="Side projects" tabindex="0">
-    <a class="an glass" href="13f/"><span class="k">SEC 13F filings</span><h3>13F Leaderboard</h3><p>A copycat track record for every large US fund manager: copy the disclosed holdings once they are public, hold until the next filing, and compare with an index fund, with a test for luck.</p><span class="go">Open the leaderboard &rarr;</span></a>
-    <a class="an glass" href="insider/"><span class="k">SEC Form 4 filings</span><h3>Insider Buying</h3><p>Clusters of executives and directors buying or selling their own company's stock, and how those stocks did afterwards, with routine trades separated from real decisions.</p><span class="go">Open the analysis &rarr;</span></a>
-    <a class="an glass" href="commodity-probabilities/"><span class="k">CME options</span><h3>Commodity Probabilities</h3><p>What options markets imply for 39 futures, from oil and gold to grains and stock indexes: the range of likely prices, the odds of big moves, and how those odds shifted this week.</p><span class="go">Open the page &rarr;</span></a>
-    <a class="an glass" href="news-heat/"><span class="k">GDELT news data</span><h3>News Heat</h3><p>Where news coverage of US companies is running above its own normal level, by sector and by company: a weekly heat map, the hottest names today, and the biggest coverage spikes since mid-2025.</p><span class="go">Open the page &rarr;</span></a>
+    <a class="an glass" href="13f/"><span class="k">SEC 13F filings</span><h3>13F Leaderboard</h3><p>A copycat track record for every large US fund manager: copy the disclosed holdings once they are public, hold until the next filing, and compare with an index fund, with a test for luck.</p><div class="mini" data-card="13f/"><div class="mini-c"></div><p class="mini-r"></p></div><span class="go">Open the leaderboard &rarr;</span></a>
+    <a class="an glass" href="insider/"><span class="k">SEC Form 4 filings</span><h3>Insider Buying</h3><p>Clusters of executives and directors buying or selling their own company's stock, and how those stocks did afterwards, with routine trades separated from real decisions.</p><div class="mini" data-card="insider/"><div class="mini-c"></div><p class="mini-r"></p></div><span class="go">Open the analysis &rarr;</span></a>
+    <a class="an glass" href="commodity-probabilities/"><span class="k">CME options</span><h3>Commodity Probabilities</h3><p>What options markets imply for 39 futures, from oil and gold to grains and stock indexes: the range of likely prices, the odds of big moves, and how those odds shifted this week.</p><div class="mini" data-card="commodity-probabilities/"><div class="mini-c"></div><p class="mini-r"></p></div><span class="go">Open the page &rarr;</span></a>
+    <a class="an glass" href="news-heat/"><span class="k">GDELT news data</span><h3>News Heat</h3><p>Where news coverage of US companies is running above its own normal level, by sector and by company: a weekly heat map, the hottest names today, and the biggest coverage spikes since mid-2025.</p><div class="mini" data-card="news-heat/"><div class="mini-c"></div><p class="mini-r"></p></div><span class="go">Open the page &rarr;</span></a>
   </div>
 </div></div></section>
 
@@ -833,6 +837,39 @@ addEventListener('jdmode',mode);
 if(!pinned()&&!reduce)grow=0;
 if(!matchMedia('(min-width:1100px)').matches)det.classList.add('shut');
 mode();detail(sel);sheet();
+/* ---------- side-project cards: a small chart from each page's card.json, refreshed daily with the page ---------- */
+(()=>{const dd=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const sg=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d),es=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let touch=false;addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse'},{passive:true,capture:true});
+document.querySelectorAll('.mini[data-card]').forEach(async el=>{
+  let c;try{const r=await fetch(el.dataset.card+'card.json',{cache:'no-cache'});if(!r.ok)throw 0;c=await r.json()}catch(e){el.remove();return}
+  const W=250,it=[];let H,g='',def;
+  if(c.kind==='heat'){const R=c.rows.length,C=c.cols.length,lw=74,cw=(W-lw)/C,rh=9;H=R*rh;
+    c.rows.forEach(([s,v],r)=>{g+=`<text x="${lw-6}" y="${r*rh+7}" text-anchor="end">${es(s.replace('Communication Services','Comm. Services').replace('Consumer ','Cons. ').replace('Financial Services','Financials').replace('Basic Materials','Materials'))}</text>`;
+      v.forEach((x,i)=>{const a=x==null?0:Math.min(1,Math.abs(x)/1.5),col=x>0?'217,84,59':'59,111,216';
+        it.push(`<rect class="h" x="${(lw+i*cw).toFixed(1)}" y="${r*rh}" width="${(cw-1.5).toFixed(1)}" height="${rh-1.5}" rx="1.5" fill="${x==null?'var(--edge)':`rgba(${col},${(.12+.88*a).toFixed(2)})`}"/>`);
+        it[it.length-1]=[it[it.length-1],`<b>${es(s)}</b>, week of ${dd(c.cols[i])}: ${x==null?'no score':sg(x)+' sd vs normal'}`]})});
+    def=`News coverage by sector against its own normal, last ${C} weeks. Red is above normal.`}
+  else if(c.kind==='weeks'){const n=c.rows.length,mx=Math.max(...c.rows.map(r=>r[1]),1),bw=W/n;H=64;
+    c.rows.forEach(([w,k,t],i)=>{const h=Math.max(1.5,k/mx*(H-12));
+      it.push([`<rect class="b" x="${(i*bw+1).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(bw-3).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"/>`,
+        `Week of ${dd(w)}: <b>${k}</b> cluster${k===1?'':'s'} of officer and director buying${t.length?` (${t.map(es).join(', ')})`:''}`])});
+    g+=`<text x="0" y="${H+10}">${dd(c.rows[0][0])}</text><text x="${W}" y="${H+10}" text-anchor="end">${dd(c.rows[n-1][0])}</text>`;H+=12;
+    def=`Insider buying clusters per week, last ${n} weeks. ${c.rows.reduce((a,r)=>a+r[1],0)} in all.`}
+  else{if(c.kind==='hbars')c.rows.sort((a,b)=>b[1]-a[1]);const n=c.rows.length,lw=96,rh=11,mx=Math.max(...c.rows.map(r=>Math.abs(r[1])));H=n*rh;const pct=c.kind==='hbars';
+    c.rows.forEach(([nm,v],i)=>{const w=Math.max(1.5,Math.abs(v)/mx*(W-lw-44)),lab=nm.length>19?nm.slice(0,18)+'…':nm;
+      g+=`<text x="${lw-6}" y="${i*rh+7.5}" text-anchor="end">${es(lab)}</text><text class="v" x="${lw+w+4}" y="${i*rh+7.5}">${pct?'±'+v.toFixed(1)+'%':sg(v)}</text>`;
+      it.push([`<rect class="b" x="${lw}" y="${i*rh+1}" width="${w.toFixed(1)}" height="${rh-3}" rx="1.5"/>`,
+        pct?`<b>${es(nm)}</b>: options price a <b>±${v.toFixed(1)}%</b> move over the next 3 months`:`<b>${es(nm)}</b>: copying it beat the S&amp;P 500 by <b>${sg(v)} points</b> a year`])});
+    def=pct?'Expected 3-month move priced by CME options, latest settlement.':'Top of the leaderboard: yearly gap of the copied portfolio over the S&P 500.'}
+  def+=` Data through ${dd(c.asof)}.`;
+  el.querySelector('.mini-c').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${es(def.replace(/<[^>]+>/g,''))}">${g}${it.map((x,i)=>x[0].replace('<rect ',`<rect data-i="${i}" `)).join('')}</svg>`;
+  const out=el.querySelector('.mini-r'),svg=el.querySelector('svg');let on=null;out.innerHTML=def;
+  const show=t=>{const i=t&&t.dataset?t.dataset.i:undefined;if(on)on.classList.remove('on');on=null;
+    if(i===undefined){out.innerHTML=def;return}on=t;t.classList.add('on');out.innerHTML=it[+i][1]};
+  svg.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')show(e.target)});
+  svg.addEventListener('pointerleave',()=>show(null));
+  el.addEventListener('click',e=>{if(!touch)return;e.preventDefault();show(e.target)})})})();
 const rmSec=document.getElementById('roadmap'),rmBtn=document.getElementById('rm-open');
 function rmShow(open,go){rmSec.hidden=!open;rmBtn.setAttribute('aria-expanded',open);rmBtn.querySelector('span').textContent=open?'Hide projects':'All projects';
   if(open){mode();if(go)rmSec.scrollIntoView({behavior:reduce?'auto':'smooth'})}}
