@@ -820,6 +820,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paint);
 const h=location.hash.match(/^#f(\d+)$/);if(h){const f=F.find(f=>f.c===h[1]);if(f)open(f)}
 if(location.hash==='#methodology')mth.showModal();
 window.__13f={F,M,S,view:()=>V};
+// home-page card summary (read by site-builders/card.py)
+window.jdCard=()=>({kind:'bars',asof:M.asof,rows:rows().slice(0,6).map(f=>[f.n,Math.round(f.ex*10)/10,f.ev])});
 })();
 </script>
 </body>
