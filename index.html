@@ -325,7 +325,7 @@ footer a:hover{border-color:var(--accent)}
 <header class="nav"><div class="wrap"><div class="nav-bar glass">
   <a class="brand" href="#top" aria-label="Joshua Danial, back to top">JD</a>
   <nav aria-label="Sections" class="noscroll"><ul>
-    <li><a href="#systems"><span class="long">Recent work</span><span class="short">Work</span></a></li><li><a href="#analytics"><span class="long">Analytics</span><span class="short">Analytics</span></a></li><li><a href="#roadmap"><span class="long">All projects</span><span class="short">Projects</span></a></li>
+    <li><a href="#analytics"><span class="long">Analytics</span><span class="short">Analytics</span></a></li><li><a href="#systems"><span class="long">Recent work</span><span class="short">Work</span></a></li><li><a href="#roadmap"><span class="long">All projects</span><span class="short">Projects</span></a></li>
   </ul></nav>
   <button id="theme" type="button" aria-label="Switch between light and dark theme">
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
@@ -372,9 +372,20 @@ footer a:hover{border-color:var(--accent)}
   </div>
 </section>
 
+<section id="analytics" aria-labelledby="h-an"><div class="stage"><div class="wrap">
+  <p class="eye"><b>01</b>Analytics</p><h2 class="h2" id="h-an">Independent research</h2>
+  <p class="sub">Analyses built from public SEC filings, CME options prices and GDELT news data.</p>
+  <div class="pager an-pager"><button type="button" id="a-prev" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" id="a-next" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+  <div class="an-grid noscroll fade" role="region" aria-label="Independent research" tabindex="0">
+    <a class="an glass" href="news-heat/"><span class="k">GDELT news data</span><h3>News Heat</h3><p>Where news coverage of US companies is running above its own normal level, by sector and by company: a weekly heat map, the hottest names today, and the biggest coverage spikes since mid-2025.</p><div class="mini" data-viz="heat"></div><span class="go">Open the page &rarr;</span></a>
+    <a class="an glass" href="13f/"><span class="k">SEC 13F filings</span><h3>13F Leaderboard</h3><p>A copycat track record for every large US fund manager: copy the disclosed holdings once they are public, hold until the next filing, and compare with an index fund.</p><div class="mini" data-viz="fund"></div><span class="go">Open the leaderboard &rarr;</span></a>
+    <a class="an glass" href="insider/"><span class="k">SEC Form 4 filings</span><h3>Insider Buying</h3><p>Clusters of executives and directors buying or selling their own company's stock, and how those stocks did afterwards, with routine trades separated from real decisions.</p><div class="mini" data-viz="insider"></div><span class="go">Open the analysis &rarr;</span></a>
+    <a class="an glass" href="commodity-probabilities/"><span class="k">CME options</span><h3>Commodity Probabilities</h3><p>What options markets imply for 39 futures, from oil and gold to grains and stock indexes: the range of likely prices, the odds of big moves, and how those odds shifted this week.</p><div class="mini" data-viz="odds"></div><span class="go">Open the page &rarr;</span></a>
+  </div>
+</div></div></section>
 <section id="systems" aria-labelledby="h-sys"><div class="scene" id="sys-scene"><div class="stage"><div class="wrap sys-wrap">
   <div class="sys-side">
-    <div class="sys-top"><div><p class="eye"><b>01</b>Recent work</p><h2 class="h2" id="h-sys">What I'm building now</h2><p class="sub">Three systems at Bloomberg Economics. Each animation sketches how one works. They are illustrations, not live data.</p></div><button type="button" class="btn glass rm-open" id="rm-open" aria-expanded="false" aria-controls="roadmap"><span>All projects</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+    <div class="sys-top"><div><p class="eye"><b>02</b>Recent work</p><h2 class="h2" id="h-sys">At Bloomberg Economics</h2><p class="sub">Three systems I'm building now. Each animation sketches how one works. They are illustrations, not live data.</p></div><button type="button" class="btn glass rm-open" id="rm-open" aria-expanded="false" aria-controls="roadmap"><span>All projects</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
     <div class="sys-tabs noscroll" role="tablist" aria-label="Systems">
       <button type="button" role="tab" aria-selected="true" aria-controls="sy-0" data-i="0"><span class="n mono">01</span><span><b>Bloomberg Price Project</b><small>Daily US inflation</small></span></button>
       <button type="button" role="tab" aria-selected="false" aria-controls="sy-1" data-i="1"><span class="n mono">02</span><span><b>Orange Book</b><small>AI reads earnings calls</small></span></button>
@@ -436,7 +447,7 @@ footer a:hover{border-color:var(--accent)}
 </div></div></div></section>
 <section id="roadmap" aria-labelledby="h-rm" hidden><div class="scene" id="rm-scene"><div class="stage"><div class="wrap">
   <div class="rm-head">
-    <div><p class="eye"><b>01</b>Roadmap</p><h2 class="h2" id="h-rm">All projects</h2><p class="sub" id="rm-hint"></p></div>
+    <div><p class="eye"><b>02</b>Roadmap</p><h2 class="h2" id="h-rm">All projects</h2><p class="sub" id="rm-hint"></p></div>
     <div class="lanes noscroll" id="rm-lanes" role="group" aria-label="Filter by area"></div>
     <span class="mono rm-range" id="rm-range"></span>
   </div>
@@ -449,17 +460,7 @@ footer a:hover{border-color:var(--accent)}
   </div>
 </div></div></div></section>
 
-<section id="analytics" aria-labelledby="h-an"><div class="stage"><div class="wrap">
-  <p class="eye"><b>02</b>Analytics</p><h2 class="h2" id="h-an">Side projects</h2>
-  <p class="sub">Independent analyses built from public SEC filings, CME options prices and GDELT news data.</p>
-  <div class="pager an-pager"><button type="button" id="a-prev" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" id="a-next" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
-  <div class="an-grid noscroll fade" role="region" aria-label="Side projects" tabindex="0">
-    <a class="an glass" href="news-heat/"><span class="k">GDELT news data</span><h3>News Heat</h3><p>Where news coverage of US companies is running above its own normal level, by sector and by company: a weekly heat map, the hottest names today, and the biggest coverage spikes since mid-2025.</p><div class="mini" data-viz="heat"></div><span class="go">Open the page &rarr;</span></a>
-    <a class="an glass" href="13f/"><span class="k">SEC 13F filings</span><h3>13F Leaderboard</h3><p>A copycat track record for every large US fund manager: copy the disclosed holdings once they are public, hold until the next filing, and compare with an index fund.</p><div class="mini" data-viz="fund"></div><span class="go">Open the leaderboard &rarr;</span></a>
-    <a class="an glass" href="insider/"><span class="k">SEC Form 4 filings</span><h3>Insider Buying</h3><p>Clusters of executives and directors buying or selling their own company's stock, and how those stocks did afterwards, with routine trades separated from real decisions.</p><div class="mini" data-viz="insider"></div><span class="go">Open the analysis &rarr;</span></a>
-    <a class="an glass" href="commodity-probabilities/"><span class="k">CME options</span><h3>Commodity Probabilities</h3><p>What options markets imply for 39 futures, from oil and gold to grains and stock indexes: the range of likely prices, the odds of big moves, and how those odds shifted this week.</p><div class="mini" data-viz="odds"></div><span class="go">Open the page &rarr;</span></a>
-  </div>
-</div></div></section>
+
 
 
 
