@@ -374,9 +374,11 @@ footer a:hover{border-color:var(--accent)}
 
 <section id="analytics" aria-labelledby="h-an"><div class="stage"><div class="wrap">
   <p class="eye"><b>01</b>Analytics</p><h2 class="h2" id="h-an">Independent research</h2>
-  <p class="sub">Analyses built from public SEC filings, CME options prices and GDELT news data.</p>
+  <p class="sub">Analyses built from public SEC filings, FINRA short-interest and bond-trade data, CME options, credit-default-swap prices and GDELT news data.</p>
   <div class="pager an-pager"><button type="button" id="a-prev" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" id="a-next" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
   <div class="an-grid noscroll fade" role="region" aria-label="Independent research" tabindex="0">
+    <a class="an glass" href="short-squeeze/"><span class="k">FINRA short interest &middot; borrow fees</span><h3>Short Squeeze Radar</h3><p>Every US stock worth $50 million or more, scored each day for squeeze pressure from short interest, borrowing costs, failed trades, options and short-sale volume, with every squeeze since 2018 and the funds crowded into the same names.</p><div class="mini" data-viz="squeeze"></div><span class="go">Open the radar &rarr;</span></a>
+    <a class="an glass" href="credit-stress/"><span class="k">Bond trades &middot; CDS &middot; SEC filings</span><h3>Credit Stress Map</h3><p>A default-risk model solved for every US company with debt, set against its bond spreads and credit-default swaps: where the stock and bond markets disagree, who has debt coming due, and how stress spreads between companies.</p><div class="mini" data-viz="credit"></div><span class="go">Open the map &rarr;</span></a>
     <a class="an glass" href="news-heat/"><span class="k">GDELT news data</span><h3>News Heat</h3><p>Where news coverage of US companies is running above its own normal level, by sector and by company: a weekly heat map, the hottest names today, and the biggest coverage spikes since mid-2025.</p><div class="mini" data-viz="heat"></div><span class="go">Open the page &rarr;</span></a>
     <a class="an glass" href="13f/"><span class="k">SEC 13F filings</span><h3>13F Leaderboard</h3><p>A copycat track record for every large US fund manager: copy the disclosed holdings once they are public, hold until the next filing, and compare with an index fund.</p><div class="mini" data-viz="fund"></div><span class="go">Open the leaderboard &rarr;</span></a>
     <a class="an glass" href="insider/"><span class="k">SEC Form 4 filings</span><h3>Insider Buying</h3><p>Clusters of executives and directors buying or selling their own company's stock, and how those stocks did afterwards, with routine trades separated from real decisions.</p><div class="mini" data-viz="insider"></div><span class="go">Open the analysis &rarr;</span></a>
@@ -865,6 +867,21 @@ const tag=g=>{const t=mk(g,'text',{class:'tg'});return(x,y,s)=>{if(s==null){t.se
   const r=x>W*.62;t.setAttribute('opacity',1);t.setAttribute('x',x+(r?-9:9));t.setAttribute('y',Math.max(11,y));t.setAttribute('text-anchor',r?'end':'start');t.textContent=s}};
 const sg=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);
 const V={
+squeeze(s,r){const n=70,P=[];for(let i=0;i<n;i++){const a=r(),b=Math.min(1,Math.max(0,a*.8+(r()-.5)*.45));P.push([a,b,r()*6.3])}
+  const X=u=>8+u*(W-16),Y=v=>H-8-v*(H-18),g=mk(s,'g');mk(g,'line',{class:'base',x1:4,x2:W-4,y1:H-3.5,y2:H-3.5});
+  const D=P.map(([a,b],i)=>{const sc=(a+b)/2,hot=sc>.87;return[mk(g,'circle',{class:'dt',cx:X(a),cy:Y(b),r:hot?3.6:2.4,style:`transition-delay:${i*12}ms;opacity:${(.35+.65*sc).toFixed(2)}`}),hot?mk(g,'circle',{class:'ring',cx:X(a),cy:Y(b),r:3.6,style:`animation-delay:${-r()*2.4}s`}):null]});
+  const tg=tag(g);
+  return(t,px,py)=>{let best=null,bd=1e9;P.forEach(([a,b,ph],i)=>{const x=X(a)+1.2*Math.sin(t/900+ph),y=Y(b)+1.2*Math.cos(t/1100+ph);
+      for(const c of D[i])if(c){c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1))}
+      if(px!=null){const d=(x-px)**2+(y-py)**2;if(d<bd){bd=d;best=[x,y,(a+b)/2]}}});
+    best&&bd<900?tg(best[0],best[1]-10,'pressure '+(best[2]*100).toFixed(0)):tg()}},
+credit(s,r){const m=24,bw=(W-8)/m,base=Array.from({length:m},(_,i)=>Math.exp(-(((i-9)/4.2)**2))*(.85+.3*r())+.04),tot=base.reduce((a,b)=>a+b),g=mk(s,'g');
+  mk(g,'line',{class:'base',x1:4,x2:W-4,y1:H-3.5,y2:H-3.5});
+  const B=base.map((v,i)=>mk(g,'rect',{class:'hc',x:(4+i*bw+1).toFixed(1),width:(bw-2).toFixed(1),rx:2,style:`transition-delay:${i*30}ms`})),cut=mk(g,'line',{class:'cx',y1:6,y2:H-4}),tg=tag(g);
+  return(t,px)=>{const sh=Math.sin(t/2600),k=px==null?3:Math.max(1,Math.min(m-1,Math.round((px-4)/bw)));let below=0;
+    B.forEach((e,i)=>{const v=base[i]*(1+.12*Math.sin(t/1300+i*.5))*(i<6?1+.4*Math.max(0,sh):1),h=Math.max(2,v/1.45*(H-16)),bad=i<k;if(bad)below+=base[i];
+      e.setAttribute('y',(H-5-h).toFixed(1));e.setAttribute('height',h.toFixed(1));e.setAttribute('fill',`rgba(${bad?'217,84,59':'59,111,216'},${bad?.85:.35})`)});
+    const x=4+k*bw;cut.setAttribute('x1',x);cut.setAttribute('x2',x);px==null?tg():tg(x,12,(below/tot*100).toFixed(0)+'% below distance-to-default '+(k/2).toFixed(1))}},
 fund(s,r,id){const n=64,K=5,raw=[];// raw[0] leader, raw[K] index
   for(let j=0;j<=K;j++){let v=0;const a=[],d=j?j===K?.22:.04+r()*.3:.62;for(let i=0;i<n;i++){v+=d+(r()-.5)*(j===K?.9:2.1);a.push(v)}raw.push(a)}
   const all=raw.flat(),lo=Math.min(...all),hi=Math.max(...all),X=i=>4+i*(W-8)/(n-1),Y=v=>H-10-(v-lo)/(hi-lo)*(H-26),P=raw.map(a=>a.map((v,i)=>[X(i),Y(v)]));
