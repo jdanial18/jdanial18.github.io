@@ -797,7 +797,7 @@ function pca(){const p=M.pca;$('#pca-d').textContent=`Component 1 explains ${p.v
 /* ---------- network (lazy) ---------- */
 let NET=null,NV={k:1,x:0,y:0},NH=null,NRAF=0,NT=0,NH0=0,NHP=null;
 let NVIS=false,NC=null,NU=null,NUK='',NCK='',NCV={},NVW='',NVT=0,NCTO=0,NPT=[],NR0=0,NF=0,NFK=null,NHC=null,NLT=0,NSP={};
-const CC=['--c1','--c2','--c3','--pos','--neg'];const ccol=c=>c<CC.length?css(CC[c]):css('--line2');
+const CC=['--c1','--c2','--c3','--pos','--neg','--fg'];const ccol=c=>c<CC.length?css(CC[c]):css('--line2');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fshort=s=>s.replace(/\s*\(.*?\)|\s*\/.*?\//g,'').replace(/[,.]?\s+(L\.?L\.?C|L\.?P|LLP|Inc|INC|Ltd|LTD|Corp|CORP|Co|CO|GP|Group|GROUP|Companies|COMPANIES|Associates|ASSOCIATES|Management|MANAGEMENT|Investments?|INVESTMENTS?|Holdings|HOLDINGS)\b\.?/g,'').replace(/[\s,.&]+$/,'').replace(/\b[A-Z]{3,}\b/g,w=>/[AEIOU]/.test(w)?w[0]+w.slice(1).toLowerCase():w);
 const secs=c=>c.sec.slice(0,2).map(s=>s[0]).join(', ');const gname=c=>c.f.slice(0,2).map(f=>fshort(f[0])).join(' & ')+' names';
