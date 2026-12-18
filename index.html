@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Joshua Danial, Senior Quantitative Analyst at Bloomberg Economics: macroeconomic models and alternative-data research, including the Bloomberg Price Project and the Orange Book.">
+<meta name="description" content="Joshua Danial, Senior Quantitative Analyst at Bloomberg Economics: macroeconomic models and alternative data research, including the Bloomberg Price Project and the Orange Book.">
 <meta name="theme-color" content="#F2F3F5">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Joshua Danial">
-<meta property="og:description" content="Joshua Danial, Senior Quantitative Analyst at Bloomberg Economics: macroeconomic models and alternative-data research, including the Bloomberg Price Project and the Orange Book.">
+<meta property="og:description" content="Joshua Danial, Senior Quantitative Analyst at Bloomberg Economics: macroeconomic models and alternative data research, including the Bloomberg Price Project and the Orange Book.">
 <meta property="og:url" content="https://jdanial18.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://jdanial18.github.io/">
@@ -120,6 +120,11 @@ button{font:inherit;color:inherit}
 .hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--fg)));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{margin-top:clamp(12px,1.8vh,18px);max-width:58ch;color:var(--muted);font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.55}
 .lead strong{color:var(--fg);font-weight:400}
+.bio{overflow:hidden;max-height:3.1em;transition:max-height .45s var(--ez);-webkit-mask-image:linear-gradient(#000 35%,rgba(0,0,0,.12));mask-image:linear-gradient(#000 35%,rgba(0,0,0,.12))}
+.bio.open{-webkit-mask-image:none;mask-image:none}
+.bio-more{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 0;background:none;border:0;color:var(--fg);font:500 .875rem var(--f-body,inherit);cursor:pointer}
+.bio-more svg{transition:transform .25s}.bio-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.bio-more:hover span{text-decoration:underline;text-underline-offset:3px}
 .hero-row{display:flex;flex-direction:column;gap:clamp(18px,3vh,28px);margin-top:clamp(22px,3.5vh,34px)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;font-size:.875rem;font-weight:500;border:1px solid var(--edge);transition:transform .2s var(--ez),border-color .2s,background .2s}
@@ -339,7 +344,8 @@ footer a:hover{border-color:var(--accent)}
   <div class="wrap">
     <h1 id="h-hero">Joshua Danial</h1>
     <p class="role"><span>Senior Quantitative Analyst, Bloomberg Economics</span></p>
-    <p class="lead">I work on macroeconomic models and alternative-data research at Bloomberg Economics, including the Bloomberg Price Project, a daily measure of US inflation, and the Orange Book, a quarterly analysis of S&amp;P 500 earnings calls. The work spans inflation, labor markets, supply shortages, central-bank communication and energy, using sources from online prices and earnings-call transcripts to satellite imagery. Before that I covered power, gas and commodity markets at BloombergNEF and taught energy markets at NYU.</p>
+    <p class="lead bio" id="bio">I work on macroeconomic models and alternative data research at Bloomberg Economics, including the Bloomberg Price Project, a daily measure of US inflation, and the Orange Book, a quarterly analysis of S&amp;P 500 earnings calls. The work spans inflation, labor markets, supply shortages, central-bank communication and energy, using sources from online prices and earnings call transcripts to satellite imagery. Before that I covered power, gas and commodity markets at BloombergNEF and taught energy markets at NYU.</p>
+    <button type="button" class="bio-more" id="bio-more" aria-expanded="false" aria-controls="bio"><span>Read full bio</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <div class="hero-row">
       <div class="links">
         <a class="btn solid opt" href="#systems">See recent work</a>
@@ -350,7 +356,7 @@ footer a:hover{border-color:var(--accent)}
     <div class="strip">
       <div class="strip-h"><h2>Where the work shows up</h2><div class="pager"><button type="button" id="p-prev" aria-label="Previous"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><span class="mono" id="p-count"></span><button type="button" id="p-next" aria-label="Next"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
       <div class="rail noscroll fade" id="rail" role="region" aria-label="Press mentions" tabindex="0">
-        <a class="pc glass hot" data-glare data-g="cited" href="https://www.federalreserve.gov/newsevents/speech/miran20251215a.htm" target="_blank" rel="noopener"><div class="src"><b>Federal Reserve Board</b><time>Dec 15, 2025</time></div><h3>The Inflation Outlook: speech by Governor Stephen Miran</h3><p>Cites research by Wong, Danial and Tanzi (2025) and uses the AI earnings-call read to argue that goods price pressures will ease within two quarters.</p><span class="kind">Cited in a Fed speech <span class="go" aria-hidden="true">&#8599;</span></span></a>
+        <a class="pc glass hot" data-glare data-g="cited" href="https://www.federalreserve.gov/newsevents/speech/miran20251215a.htm" target="_blank" rel="noopener"><div class="src"><b>Federal Reserve Board</b><time>Dec 15, 2025</time></div><h3>The Inflation Outlook: speech by Governor Stephen Miran</h3><p>Cites research by Wong, Danial and Tanzi (2025) and uses the AI earnings call read to argue that goods price pressures will ease within two quarters.</p><span class="kind">Cited in a Fed speech <span class="go" aria-hidden="true">&#8599;</span></span></a>
         <a class="pc glass hot" data-glare data-g="byline" href="https://www.bloomberg.com/graphics/2026-inflation-price-index/" target="_blank" rel="noopener"><div class="src"><b>Bloomberg Big Take</b><time>Nov 3, 2026</time></div><h3>What Millions of Data Points Reveal About US Inflation</h3><p>The launch of the Bloomberg Price Project, a daily alternative measure of consumer prices built from millions of observed prices.</p><span class="kind">Co-author <span class="go" aria-hidden="true">&#8599;</span></span></a>
         <a class="pc glass" data-glare data-g="cited" href="https://thedailyeconomy.org/article/business-conditions-monthly-september-2026" target="_blank" rel="noopener"><div class="src"><b>AIER, The Daily Economy</b><time>Nov 30, 2026</time></div><h3>Business Conditions Monthly, September 2026</h3><p>Uses Bloomberg Price Project data to fill the missing October CPI: about 3.9% headline and 2.5% core.</p><span class="kind">Model cited <span class="go" aria-hidden="true">&#8599;</span></span></a>
         <a class="pc glass" data-glare data-g="byline" href="https://www.bloomberg.com/news/articles/2026-11-24/prices-of-bunker-essentials-spike-as-outages-spook-us-consumers" target="_blank" rel="noopener"><div class="src"><b>Bloomberg</b><time>Nov 24, 2026</time></div><h3>US Outages Drive Surge in Generator, Food, Toilet Paper Prices</h3><p>By Joshua Danial and Jeffrey Sparshott.</p><span class="kind">Byline <span class="go" aria-hidden="true">&#8599;</span></span></a>
@@ -374,7 +380,7 @@ footer a:hover{border-color:var(--accent)}
 
 <section id="analytics" aria-labelledby="h-an"><div class="stage"><div class="wrap">
   <p class="eye"><b>01</b>Analytics</p><h2 class="h2" id="h-an">Independent research</h2>
-  <p class="sub">Analyses built from public SEC filings, FINRA short-interest and bond-trade data, CME options, credit-default-swap prices and GDELT news data.</p>
+  <p class="sub">Projects I&rsquo;ve worked on.</p>
   <div class="pager an-pager"><button type="button" id="a-prev" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" id="a-next" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
   <div class="an-grid noscroll fade" role="region" aria-label="Independent research" tabindex="0">
     <a class="an glass" href="short-squeeze/"><span class="k">FINRA short interest &middot; borrow fees</span><h3>Short Squeeze Radar</h3><p>Every US stock worth $50 million or more, scored each day for squeeze pressure from short interest, borrowing costs, failed trades, options and short-sale volume, with every squeeze since 2018 and the funds crowded into the same names.</p><div class="mini" data-viz="squeeze"></div><span class="go">Open the radar &rarr;</span></a>
@@ -387,7 +393,7 @@ footer a:hover{border-color:var(--accent)}
 </div></div></section>
 <section id="systems" aria-labelledby="h-sys"><div class="scene" id="sys-scene"><div class="stage"><div class="wrap sys-wrap">
   <div class="sys-side">
-    <div class="sys-top"><div><p class="eye"><b>02</b>Recent work</p><h2 class="h2" id="h-sys">At Bloomberg Economics</h2><p class="sub">Three systems I'm building now. Each animation sketches how one works. They are illustrations, not live data.</p></div><button type="button" class="btn glass rm-open" id="rm-open" aria-expanded="false" aria-controls="roadmap"><span>All projects</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+    <div class="sys-top"><div><p class="eye"><b>02</b>Recent work</p><h2 class="h2" id="h-sys">At Bloomberg Economics</h2><p class="sub">Three systems I'm building now. Each animation sketches how one works. They are illustrations, not live data.</p></div><button type="button" class="btn glass rm-open" id="rm-open" aria-expanded="true" aria-controls="roadmap"><span>Hide projects</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
     <div class="sys-tabs noscroll" role="tablist" aria-label="Systems">
       <button type="button" role="tab" aria-selected="true" aria-controls="sy-0" data-i="0"><span class="n mono">01</span><span><b>Bloomberg Price Project</b><small>Daily US inflation</small></span></button>
       <button type="button" role="tab" aria-selected="false" aria-controls="sy-1" data-i="1"><span class="n mono">02</span><span><b>Orange Book</b><small>AI reads earnings calls</small></span></button>
@@ -447,9 +453,9 @@ footer a:hover{border-color:var(--accent)}
 
   </div>
 </div></div></div></section>
-<section id="roadmap" aria-labelledby="h-rm" hidden><div class="scene" id="rm-scene"><div class="stage"><div class="wrap">
+<section id="roadmap" aria-labelledby="h-rm"><div class="scene" id="rm-scene"><div class="stage"><div class="wrap">
   <div class="rm-head">
-    <div><p class="eye"><b>02</b>Roadmap</p><h2 class="h2" id="h-rm">All projects</h2><p class="sub" id="rm-hint"></p></div>
+    <div><p class="eye"><b>03</b>Roadmap</p><h2 class="h2" id="h-rm">All projects</h2><p class="sub" id="rm-hint"></p></div>
     <div class="lanes noscroll" id="rm-lanes" role="group" aria-label="Filter by area"></div>
     <span class="mono rm-range" id="rm-range"></span>
   </div>
@@ -928,6 +934,7 @@ document.querySelectorAll('.mini[data-viz]').forEach((box,k)=>{
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){box.classList.add('in');if(!raf)raf=requestAnimationFrame(loop)}}).observe(box);
   s.addEventListener('pointermove',e=>{const b=s.getBoundingClientRect();p.x=(e.clientX-b.left)/b.width*W;p.y=(e.clientY-b.top)/b.height*H;if(still)f(0,p.x,p.y)});
   s.addEventListener('pointerleave',()=>{p.x=p.y=null;if(still)f(0,null,null)})})})();
+{const b=document.getElementById('bio'),m=document.getElementById('bio-more');m.addEventListener('click',()=>{const o=!b.classList.contains('open');b.classList.toggle('open',o);b.style.maxHeight=o?b.scrollHeight+'px':'';m.setAttribute('aria-expanded',o);m.firstChild.textContent=o?'Show less':'Read full bio'})}
 const rmSec=document.getElementById('roadmap'),rmBtn=document.getElementById('rm-open');
 function rmShow(open,go){rmSec.hidden=!open;rmBtn.setAttribute('aria-expanded',open);rmBtn.querySelector('span').textContent=open?'Hide projects':'All projects';
   if(open){mode();if(go)rmSec.scrollIntoView({behavior:reduce?'auto':'smooth'})}}
