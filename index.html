@@ -321,6 +321,17 @@ footer a:hover{border-color:var(--accent)}
 .mini .tail{fill:currentColor;opacity:.32}
 .mini .hc{opacity:0;transition:opacity .5s}.mini.in .hc{opacity:1}
 @media (prefers-reduced-motion:reduce){.mini .ring{animation:none;opacity:0}}
+/* desktop spacing: tighter gaps between sections (owner 12-18) */
+@media (min-width:900px){
+.stage{padding-block:28px}
+#analytics .stage{padding-top:20px}
+.hero{min-height:0}
+.strip{margin-top:0;padding-top:56px}
+.an-pager{margin:-40px 0 0}
+.an-grid{margin-top:14px}
+.rm-panel{height:auto}
+footer{margin-top:24px}
+}
 </style>
 </head>
 <body>
@@ -886,7 +897,7 @@ credit(s,r){const m=24,bw=(W-8)/m,base=Array.from({length:m},(_,i)=>Math.exp(-((
   const B=base.map((v,i)=>mk(g,'rect',{class:'hc',x:(4+i*bw+1).toFixed(1),width:(bw-2).toFixed(1),rx:2,style:`transition-delay:${i*30}ms`})),cut=mk(g,'line',{class:'cx',y1:6,y2:H-4}),tg=tag(g);
   return(t,px)=>{const sh=Math.sin(t/2600),k=px==null?3:Math.max(1,Math.min(m-1,Math.round((px-4)/bw)));let below=0;
     B.forEach((e,i)=>{const v=base[i]*(1+.12*Math.sin(t/1300+i*.5))*(i<6?1+.4*Math.max(0,sh):1),h=Math.max(2,v/1.45*(H-16)),bad=i<k;if(bad)below+=base[i];
-      e.setAttribute('y',(H-5-h).toFixed(1));e.setAttribute('height',h.toFixed(1));e.setAttribute('fill',`rgba(${bad?'217,84,59':'59,111,216'},${bad?.85:.35})`)});
+      e.setAttribute('y',(H-5-h).toFixed(1));e.setAttribute('height',h.toFixed(1));e.setAttribute('fill','currentColor');e.setAttribute('fill-opacity',bad?.9:.2)});
     const x=4+k*bw;cut.setAttribute('x1',x);cut.setAttribute('x2',x);px==null?tg():tg(x,12,(below/tot*100).toFixed(0)+'% below distance-to-default '+(k/2).toFixed(1))}},
 fund(s,r,id){const n=64,K=5,raw=[];// raw[0] leader, raw[K] index
   for(let j=0;j<=K;j++){let v=0;const a=[],d=j?j===K?.22:.04+r()*.3:.62;for(let i=0;i<n;i++){v+=d+(r()-.5)*(j===K?.9:2.1);a.push(v)}raw.push(a)}
@@ -925,7 +936,7 @@ heat(s,r){const C=24,R=7,cw=W/C,ch=H/R,ph=Array.from({length:R},()=>r()*6.3),g=m
   const tg=tag(g);
   return(t,px,py)=>{const hx=px??W*(.5+.42*Math.sin(t/3100)),hy=py??H*(.5+.38*Math.sin(t/1900)),k=px==null?1.1:1.7;let hv=null;
     for(const[i,j,e]of cells){const cx=(i+.5)*cw,cy=(j+.5)*ch,v=.85*Math.sin(i*.42+t/1500+ph[j])*Math.cos(j*.8-t/2100)+.45*Math.sin((i-j)*.33-t/1200)+k*Math.exp(-((cx-hx)**2+(cy-hy)**2)/1600);
-      const a=.07+.9*Math.min(1,Math.abs(v)/1.4);e.setAttribute('fill',`rgba(${v>0?'217,84,59':'59,111,216'},${a.toFixed(3)})`);
+      const m=Math.min(1,Math.abs(v)/1.4);e.setAttribute('fill','currentColor');e.setAttribute('fill-opacity',(v>0?.08+.86*m:.05+.1*m).toFixed(3));
       if(px!=null&&Math.abs(cx-px)<=cw/2&&Math.abs(cy-py)<=ch/2)hv=[cx,cy,v]}
     hv?tg(hv[0],hv[1]-ch*.7,sg(hv[2])+' sd vs normal'):tg()}}};
 document.querySelectorAll('.mini[data-viz]').forEach((box,k)=>{
