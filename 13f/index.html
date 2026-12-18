@@ -313,6 +313,63 @@ td.c-nm small .badge{margin-right:6px;font-size:.625rem;padding:1px 6px}
 .cov svg{display:block;width:100%;height:auto;margin-top:10px}
 .cov text{font:500 10.5px var(--f-mono);fill:var(--muted)}
 .foot-l{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* ---- style map: funds linked by the overweights they share ---- */
+.sn{display:grid;grid-template-columns:minmax(0,1fr) 316px;overflow:hidden}
+.snbox{position:relative;height:clamp(480px,54vw,660px);min-width:0}
+.snbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.sn-msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.875rem;pointer-events:none}
+.sn-msg[hidden]{display:none}
+.sn-side{border-left:1px solid var(--line);padding:18px 18px 20px;overflow:auto;max-height:clamp(480px,54vw,660px);font-size:.8125rem;color:var(--muted);line-height:1.5}
+.sn-side .h3{color:var(--fg);margin:2px 0 2px;line-height:1.2}
+.sn-side .kind{margin:16px 0 6px}
+.sn-side .note{margin:10px 0 0;font-size:.75rem;color:var(--faint)}
+.sn-side .tiles{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin-top:12px;border-radius:var(--r-s)}
+.sn-side .tiles div{padding:9px 10px}.sn-side .tiles dt{font-size:.6875rem}.sn-side .tiles dd{font-size:.95rem}
+.sn-side .btn{margin-top:16px}
+.sn-key{grid-column:1/-1;border-top:1px solid var(--line);padding:10px 16px 12px}
+.sn-key .ln{width:18px;height:0;border-radius:0;border-top:1.5px solid var(--muted);vertical-align:middle}
+.sn-key .gr{width:120px;height:8px;border-radius:4px;border:1px solid var(--line);margin:0 8px;vertical-align:0}
+.sn-d{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.sn-m{font:500 .6875rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sn-r{all:unset;box-sizing:border-box;display:grid;grid-template-columns:9px minmax(0,1fr) 40px 34px;gap:8px;align-items:center;width:100%;padding:7px 6px;margin-inline:-6px;border-radius:8px;cursor:pointer;color:var(--fg)}
+.sn-r+.sn-r{box-shadow:0 -1px 0 var(--edge)}
+.sn-r:hover,.sn-r:focus-visible,.sn-fl button:hover,.sn-pe li:hover{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.sn-r:focus-visible,.sn-fl button:focus-visible,.sn-bk:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sn-r .sn-d{margin:0}
+.sn-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sn-r em{font:500 .8125rem var(--f-mono);font-style:normal;text-align:right}
+.sn-b{position:relative;height:5px;border-radius:3px;background:var(--line)}
+.sn-b::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line2)}
+.sn-b i{position:absolute;top:0;bottom:0;border-radius:3px}
+.sn-bk{all:unset;cursor:pointer;font-size:.75rem;color:var(--muted);margin-bottom:12px;display:inline-block;border-radius:6px}
+.sn-bk:hover{color:var(--fg)}
+.sn-cr li{display:grid;grid-template-columns:48px minmax(0,1fr) 62px 40px;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--edge)}
+.sn-cr li:first-child{border-top:0}
+.sn-cr b,.sn-cr em,.sn-cr span{font:500 .75rem var(--f-mono);font-style:normal}
+.sn-cr b{color:var(--fg)}.sn-cr span,.sn-cr em{text-align:right;white-space:nowrap}.sn-cr em{color:var(--fg)}
+.sn-cr i{display:block;height:5px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.sn-cr i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:3px;background:var(--c,var(--fg));opacity:.85}
+.sn-fl{display:grid}
+.sn-fl button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:6px;margin-inline:-6px;border-radius:8px;color:var(--fg)}
+.sn-fl button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sn-fl em{font:500 .75rem var(--f-mono);font-style:normal;color:var(--muted)}
+.sn-pe li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:6px;margin-inline:-6px;border-radius:8px;cursor:pointer}
+.sn-pe li+li{box-shadow:0 -1px 0 var(--edge)}
+.sn-pe b{font-weight:500;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sn-pe em{font:500 .75rem var(--f-mono);font-style:normal}
+.sn-pe span{grid-column:1/-1;font-size:.75rem}
+.tks{display:flex;flex-wrap:wrap;gap:4px}
+.tk{font:500 .6875rem var(--f-mono);padding:2px 7px;border:1px solid var(--line);border-radius:6px;color:var(--fg);white-space:nowrap}
+.tk em{font-style:normal;color:var(--muted);margin-left:5px}
+.sncl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:16px}
+.sncl .c{padding:clamp(16px,2vw,20px);font-size:.8125rem;color:var(--muted);line-height:1.5;cursor:pointer}
+.sncl .c:hover,.sncl .c[aria-pressed="true"]{border-color:var(--line2)}
+.sncl .c h4{font:600 1rem var(--f-display);letter-spacing:-.015em;color:var(--fg);display:flex;align-items:center}
+.sncl .c p{margin-top:7px}.sncl .c b{font-weight:500;color:var(--fg)}
+.sncl .c .sn-m{margin-top:3px}
+.sncl .c .tks{margin-top:11px}
+@media (max-width:640px){.snbox{height:540px}}
+@media (max-width:980px){.sn{grid-template-columns:1fr}.sn-side{border-left:0;border-top:1px solid var(--line);max-height:none;min-height:380px}}
 </style>
 </head>
 <body>
@@ -320,7 +377,7 @@ td.c-nm small .badge{margin-right:6px;font-size:.625rem;padding:1px 6px}
 <header class="nav"><div class="wrap"><div class="nav-bar glass">
   <a class="brand" href="/" aria-label="Joshua Danial, home">JD</a>
   <nav aria-label="Sections"><ul>
-    <li><a href="#map">Funnel</a></li><li><a href="#board">Leaderboard</a></li><li class="opt"><a href="#patterns">Patterns</a></li><li><a href="#methodology" data-mth>Methodology</a></li>
+    <li><a href="#map">Funnel</a></li><li><a href="#board">Leaderboard</a></li><li class="opt"><a href="#styles">Styles</a></li><li class="opt"><a href="#patterns">Patterns</a></li><li><a href="#methodology" data-mth>Methodology</a></li>
   </ul></nav>
   <button id="theme" type="button" aria-label="Switch between light and dark theme">
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
@@ -389,6 +446,19 @@ td.c-nm small .badge{margin-right:6px;font-size:.625rem;padding:1px 6px}
     </table>
     <div class="more" id="more"></div>
   </div>
+</div></section>
+
+<section class="block" id="styles"><div class="wrap">
+  <div class="head"><div>
+    <h2 class="h2">How funds bet</h2>
+    <p class="sub" id="sn-sub">Each dot is a fund. Two funds are linked when they lean the same way: both hold more of the same stocks than the market as a whole does. Funds that lean alike pull together into islands, and each island is a style of investing.</p>
+  </div><div class="chips" role="group" aria-label="Colour" id="c-sn"><button type="button" data-v="style" aria-pressed="true">Colour by style</button><button type="button" data-v="rec" aria-pressed="false">Colour by record</button></div></div>
+  <div class="card sn">
+    <div class="snbox" id="snbox"><canvas id="sn" role="img" aria-label="Network of large funds. Two funds are linked when they hold more of the same stocks than the market does. Groups of linked funds form islands, one per investing style. The cards below the chart list every island with its funds, its record and its most crowded stocks."></canvas><div class="sn-msg" id="sn-msg">Loading the style map</div><div class="zb"><button type="button" class="zr" id="snz0" hidden>Reset view</button><button type="button" id="snzi" aria-label="Zoom in">+</button><button type="button" id="snzo" aria-label="Zoom out">−</button></div></div>
+    <aside class="sn-side" id="sn-side" aria-label="Details for the selected fund or island"></aside>
+    <div class="key sn-key" id="sn-key"></div>
+  </div>
+  <div class="sncl" id="sn-cl"></div>
 </div></section>
 
 <section class="block" id="patterns"><div class="wrap">
@@ -492,7 +562,21 @@ td.c-nm small .badge{margin-right:6px;font-size:.625rem;padding:1px 6px}
       <div><dt>Data quality note</dt><dd>Average share of reported value that was priced across measured windows, the number of filing windows measured out of all windows, and how many times the record paused.</dd></div>
     </dl></section>
 
-    <section><h3>8. Limitations</h3>
+    <section><h3>8. Style map</h3>
+    <p>The map under "How funds bet" groups funds by what they hold now. It uses one quarter of filings, <span id="m-snq">the latest on the board</span>, and no returns at all. The colours by record are added afterwards.</p>
+    <ul>
+      <li><b>Which funds.</b> The <span id="m-snn">450</span> largest managers with at least $1 billion reported, between 10 and 1,500 stock positions, and a portfolio that is at least 60% different from the market (active share, defined below). Vehicles built around a single stock are left out. Holdings of ETFs and other funds are ignored, so only individual stocks count.</li>
+      <li><b>The market.</b> The combined stock holdings of every fund on the board that filed for the quarter<span id="m-snp"></span>, added up by value. It shows what the average institutional dollar owns.</li>
+      <li><b>Overweight.</b> A fund's weight in a stock minus the market's weight, in percentage points. A fund with 8% in a stock that is 3% of the market is 5 points overweight. Active share is half the sum of all these differences, ignoring their sign: 0% is a copy of the market, 100% has nothing in common with it.</li>
+      <li><b>Similarity.</b> Two funds are compared by the cosine similarity of their overweights, a score that is close to 1 when both lean toward and away from the same stocks in similar proportions, and close to 0 when their leanings are unrelated. Fund size does not affect it.</li>
+      <li><b>Links.</b> Each fund is linked to its 6 most similar funds, as long as the score is at least 0.12.</li>
+      <li><b>Islands.</b> Groups are found with the Louvain method, a standard way to split a network into communities that have many links inside and few between. The island names are assigned by fixed rules from each group's industry tilt, its most crowded stocks and its largest funds. They are labels of convenience, not the funds' own descriptions.</li>
+      <li><b>Layout.</b> Linked funds pull toward each other and all funds push apart until the picture settles (a force-directed layout). Each island is then moved clear of its neighbours so that it can be read, and the funds inside keep their arrangement. Funds that sit close together inside an island lean alike. The two axes mean nothing.</li>
+      <li><b>Crowded stocks.</b> For each island, the stocks that the most member funds hold at least 0.25 points overweight, with the average overweight among those funds.</li>
+      <li><b>Record.</b> The yearly gap is the same copied-portfolio figure as on the leaderboard, against the benchmark selected at the top of the page. An island's figure is the median of its funds.</li>
+    </ul></section>
+
+    <section><h3>9. Limitations</h3>
     <ul>
       <li><b>Filing delay.</b> Holdings are disclosed up to 45 days after the quarter ends. The copied portfolio always lags the manager's actual one, and a manager that trades frequently may bear little resemblance to its filings.</li>
       <li><b>Partial view.</b> Form 13F covers long positions in US-listed equities. Short positions, cash, bonds, derivatives other than listed options, and non-US holdings are not reported. Options are reported but excluded here. The result describes the disclosed stock list, not the fund's actual return, and says nothing about fees, leverage or hedges.</li>
@@ -503,7 +587,7 @@ td.c-nm small .badge{margin-right:6px;font-size:.625rem;padding:1px 6px}
       <li><b>Benchmark choice.</b> The S&amp;P 500 is a large-company index. Over this period it outperformed most broader and smaller-company indices, which lowers the measured gap for diversified managers. The benchmark switch shows how much the picture depends on that choice.</li>
     </ul></section>
 
-    <section><h3>9. Not investment advice</h3>
+    <section><h3>10. Not investment advice</h3>
     <p>This page is for information only. It is not investment advice and not a recommendation regarding any security or manager. Past results do not predict future results.</p></section>
   </div>
 </dialog>
@@ -807,10 +891,253 @@ $('#m-stitch').textContent=M.stitch.map(s=>`${s[0]} (CIK ${s[1]}, continued by C
 {const cov=M.cov.filter(r=>r[0]>=2015),mx=Math.max(...cov.map(r=>r[1])),W=640,H=150,bw=W/cov.length;
   $('#m-cov').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Registrants with a usable filing by year">`+cov.map((r,i)=>{const h=r[1]/mx*(H-40);return `<rect x="${(i*bw+bw*.15).toFixed(1)}" y="${(H-20-h).toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--fg)" opacity=".7"/><text x="${(i*bw+bw/2).toFixed(1)}" y="${(H-25-h).toFixed(1)}" text-anchor="middle">${num(r[1])}</text><text x="${(i*bw+bw/2).toFixed(1)}" y="${H-5}" text-anchor="middle">${r[0]}</text>`}).join('')+'</svg>'}
 
+/* ---------- style map (lazy): funds linked by the overweights they share. Static by owner rule: RM is fixed true, so nothing animates and it paints only on interaction, resize or theme ---------- */
+let snSync=()=>{};
+{const sec=$('#styles'),box=$('#snbox'),cvs=$('#sn'),side=$('#sn-side'),cards=$('#sn-cl'),msg=$('#sn-msg'),keyEl=$('#sn-key');
+const RM=true,FB=new Map(F.map(f=>[f.c,f]));
+let N=null,mode='style',NV={k:1,x:0,y:0},hov=null,isl=null,soft=null,lock=null,raf=0,vis=false,T0=0,tw=null,NF=0,NFK=null,LT=0,NC=null,NCK='',SPR={},ver=0,shown=null,TK='',PA=null;
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgba=(c,a=1)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const isDark=()=>getComputedStyle(root).colorScheme.includes('dark'),sm=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)};
+const fshort=s=>s.replace(/\s*\(.*?\)|\s*\/.*?\//g,'').replace(/[,.]?\s+((Asset|Capital|Investment|Fund|Wealth)\s+Management|L\.?L\.?C|L\.?\s?P|LLP|Inc|Ltd|Corp|Co|GP|Group|Companies|Associates|Management|Investments?|Holdings|Advisors)\b\.?/gi,'').replace(/[\s,.&]+$/,'');
+const cut=(s,m)=>s.length>m?s.slice(0,m-1).trimEnd()+'…':s;
+const nR=j=>Math.max(2.6,Math.min(12,2.1+Math.sqrt(N.f[j][5]/1e3)*.52));
+const LV=[1.15,2.9,5.2],PHI=.44;/* island contour levels, in "funds per neighbourhood" */
+/* colours: the five house hues, three blends of them and the ink colour. ponytail: 11 colours, a 12th island reuses one */
+const pal=dk=>{const g=v=>rgb(css(v)),c1=g('--c1'),c2=g('--c2'),c3=g('--c3'),p=g('--pos'),ng=g('--neg'),sf=g('--surface');
+  return{dk,cl:[c1,c2,c3,p,ng,mix(c1,p,.5),mix(c3,ng,.5),mix(c2,p,.55),g('--fg'),mix(c1,c3,.5),mix(c2,ng,.5)],pos:p,neg:ng,mid:mix(sf,g('--faint'),.62),fa:g('--faint'),
+    sf:css('--surface'),fg:css('--fg'),mut:css('--muted'),fd:css('--f-display'),fb:css('--f-body'),fm:css('--f-mono')}};
+/* record colour: diverging around zero, clamped at 10 points a year, eased so that small gaps still read */
+const recC=v=>{if(v==null)return PA.mid;const t=Math.round(Math.sign(v)*Math.pow(Math.min(1,Math.abs(v)/10),.6)*20)/20;return t?mix(PA.mid,t<0?PA.neg:PA.pos,.15+.85*Math.abs(t)):PA.mid};
+const cc=k=>rgba((PA||(PA=pal(isDark()))).cl[N.ci[k]%PA.cl.length]);
+
+/* island names: fixed rules on the industry tilt, the crowded stocks and the largest funds; anything unmatched is named by its top two industries.
+   ponytail: ticker and fund lists are hand-kept; a group they stop describing falls through to the industry name */
+const IND={'Semiconductors':'chips','Software - Infrastructure':'software','Software - Application':'software','Internet Content & Information':'internet platforms','Credit Services':'payments','Drug Manufacturers - General':'big pharma','Oil & Gas Integrated':'oil majors','Oil & Gas Midstream':'pipelines','Oil & Gas E&P':'oil producers','Biotechnology':'biotech','Banks - Regional':'regional banks','Banks - Diversified':'big banks','Utilities - Regulated Electric':'power utilities','Aerospace & Defense':'aerospace and defence','Entertainment':'media','Gold':'gold miners','Diagnostics & Research':'lab tools','Specialty Industrial Machinery':'industrial machinery'};
+const ind=s=>IND[s]||(/^REIT/.test(s)?'real estate':s.replace(/^(.*?) - (.*)$/,'$2 $1').toLowerCase());
+const tilt=c=>{const m=new Map();c.ind.forEach(([s,v])=>m.set(ind(s),(m.get(ind(s))||0)+v));return[...m].sort((a,b)=>b[1]-a[1])};
+const MEGA='NVDA META AMZN GOOGL GOOG MSFT AAPL AVGO TSLA TSM'.split(' '),CAN='RY TD BMO BNS CM CNI CP ENB SU MFC BN CNQ TRP BCE'.split(' '),
+  BLUE='JPM JNJ CVX XOM PG MRK ABBV KO PEP CSCO HD VZ PFE WMT BAC WFC PM IBM'.split(' '),GROW='TSLA SHOP SNOW SPCX PLTR COIN NET DDOG MELI SE NU RBLX UBER ABNB CRWD AMD ROKU'.split(' ');
+const sh=(c,re)=>c.ind.reduce((a,i)=>a+(re.test(i[0])?i[1]:0),0),cnt=(c,l)=>c.crowd.filter(t=>l.includes(t[0])).length,fnd=(c,re)=>c.f.some(x=>re.test(x));
+const RULES=[['Biotech specialists',c=>sh(c,/^Biotech/)>=20],
+  ['Pipelines and power',c=>sh(c,/Midstream/)>=20&&sh(c,/^Utilities/)>0],['Pipelines',c=>sh(c,/Midstream/)>=20],
+  ['Canadian banks and rails',c=>cnt(c,CAN)>=4&&cnt(c,['CNI','CP'])>0&&sh(c,/^Banks/)>0],['Canadian stocks',c=>cnt(c,CAN)>=4],
+  ['Real estate and utilities',c=>sh(c,/^REIT/)>=10&&sh(c,/^Utilities/)>0],['Real estate',c=>sh(c,/^REIT/)>=15],
+  ['Mega-cap tech',c=>cnt(c,MEGA)>=6&&sh(c,/Semiconductors|Internet|Software/)>=20],
+  ['Disruptive growth',c=>cnt(c,GROW)>=3&&sh(c,/Semiconductors|Software/)>=10],
+  ['Blue-chip value',c=>cnt(c,BLUE)>=5],
+  ['Event-driven hedge funds',c=>fnd(c,/Pentwater|Alyeska|Millennium|Balyasny|Magnetar|Gabelli|Water Island|Glazer/i)&&c.ind[0][1]<10],
+  ['Contrarian value',c=>fnd(c,/Dodge & Cox|Harris Associates|Sanders Capital|First Eagle|Pzena|Hotchkis/i)],
+  ['Quality compounders',c=>cnt(c,['V','MA'])===2&&cnt(c,MEGA)>=2&&sh(c,/Semiconductors/)<10],
+  ['Small and mid caps',c=>sh(c,/Banks - Regional/)>0&&!cnt(c,MEGA)&&!cnt(c,BLUE)]];
+const nameAll=cs=>{const used=new Set();return cs.map(c=>{const r=RULES.find(r=>!used.has(r[0])&&r[1](c)),t=tilt(c).slice(0,2).map(x=>x[0]).join(' and ');const nm=r?r[0]:t[0].toUpperCase()+t.slice(1);used.add(nm);return nm})};
+
+const stats=()=>{const n=N;n.g=n.f.map((f,j)=>n.F[j]?n.F[j].ex:f[6]);
+  n.st=n.c.map((c,k)=>{const a=n.mem[k].map(j=>n.g[j]).filter(v=>v!=null);return{med:a.length?median(a):null,ahead:a.filter(v=>v>0).length,cnt:a.length}});ver++};
+
+/* layout: positions come precomputed (force layout in the builder); here they are fitted to the box, nudged apart so
+   no two dots overlap, and each group's density is cut into contour lines like a relief map */
+const lay=()=>{const n=N,bw=box.clientWidth||820,bh=box.clientHeight||560,sc=Math.max(1,820/bw),W=bw*sc,H=bh*sc,u=Math.min(1,Math.sqrt(bw/900))*sc,K=n.c.length;
+  n.W0=W;n.H0=H;n.u=u;n.bw=bw;n.bh=bh;const pl=46*u,pt=66*u,pb=46*u;
+  /* the builder's layout leaves the big styles on top of each other, so every island gets room of its own: a circle sized for
+     its funds, started where the group sits in the builder's layout and pushed clear of its neighbours. Inside the circle the
+     funds keep their bearings from the group's centre, so who sits next to whom is still the builder's answer */
+  const aw=W-2*pl,ah=H-pt-pb,wk=n.mem.map(m=>m.reduce((a,j)=>a+(nR(j)*u+2.4*u)**2,0)),ws=wk.reduce((a,b)=>a+b,0),gap=40*u;
+  const C=n.c.map((c,k)=>({x:W/2+(n.ctr[k][0]-.5)*aw,y:pt+ah/2+(n.ctr[k][1]-.5)*ah,R:Math.sqrt(wk[k]/ws*PHI*aw*ah/Math.PI)}));
+  const apart=()=>{for(let i=0;i<K;i++)for(let j=i+1;j<K;j++){const a=C[i],b=C[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy*.8)||(dx=.1,.1);const m=a.R+b.R+gap;if(d<m){const o=(m-d)/d*.5,fa=b.R/(a.R+b.R),fb=1-fa;a.x-=dx*o*fa;a.y-=dy*o*fa;b.x+=dx*o*fb;b.y+=dy*o*fb}}},
+    wall=()=>{for(const c of C){c.x=Math.max(pl+c.R,Math.min(W-pl-c.R,c.x));c.y=Math.max(pt+c.R,Math.min(H-pb-c.R,c.y))}};
+  for(let it=0;it<500;it++){apart();for(const c of C){c.x+=(W/2-c.x)*.012*H/W;c.y+=(pt+ah/2-c.y)*.012*W/H}wall()}
+  /* then the settled pack is stretched to the box, so a wide box gets a wide map and a phone a tall one */
+  {const x0=Math.min(...C.map(c=>c.x-c.R)),x1=Math.max(...C.map(c=>c.x+c.R)),y0=Math.min(...C.map(c=>c.y-c.R)),y1=Math.max(...C.map(c=>c.y+c.R)),sx=Math.min(1.7,aw/(x1-x0)),sy=Math.min(1.7,ah/(y1-y0));
+    for(const c of C){c.x=W/2+(c.x-(x0+x1)/2)*sx;c.y=pt+ah/2+(c.y-(y0+y1)/2)*sy}for(let it=0;it<200;it++){apart();wall()}}
+  const r85=n.mem.map((m,k)=>{const d=m.map(j=>Math.hypot(n.f[j][2]-n.ctr[k][0],n.f[j][3]-n.ctr[k][1])).sort((x,y)=>x-y);return d[Math.floor(d.length*.85)]||.05});
+  const P=n.f.map((f,j)=>{const k=n.fc[j],dx=f[2]-n.ctr[k][0],dy=f[3]-n.ctr[k][1],d=Math.hypot(dx,dy)||1e-6,q=C[k].R*(1-Math.exp(-1.25*d/r85[k]))/d;return{x:C[k].x+dx*q,y:C[k].y+dy*q,r:nR(j)*u+1.4*u,c:k}});
+  for(let it=0;it<40;it++)for(let i=0;i<P.length;i++){const p=P[i];for(let j=i+1;j<P.length;j++){const q=P[j],R=p.r+q.r;let dx=q.x-p.x,dy=q.y-p.y;if(dx>R||dx<-R||dy>R||dy<-R)continue;let d=Math.hypot(dx,dy);if(d<.01){dx=.1;dy=.1*(i%3-1);d=Math.hypot(dx,dy)}
+    if(d<R){const o=(R-d)/d*.5;p.x-=dx*o;p.y-=dy*o;q.x+=dx*o;q.y+=dy*o}}}
+  const cw=n.c.map(()=>[0,0,0]);P.forEach(p=>{const c=cw[p.c];c[0]+=p.x;c[1]+=p.y;c[2]++});cw.forEach(c=>{c[0]/=c[2]||1;c[1]/=c[2]||1});
+  n.rw=n.c.map((c,k)=>{const d=n.mem[k].map(j=>Math.hypot(P[j].x-cw[k][0],P[j].y-cw[k][1])).sort((x,y)=>x-y);return d[Math.floor(d.length*.85)]||40});
+  n.ext=n.c.map((c,k)=>{let y0=1e9,y1=-1e9;n.mem[k].forEach(j=>{if(Math.hypot(P[j].x-cw[k][0],P[j].y-cw[k][1])<=n.rw[k]*1.1){y0=Math.min(y0,P[j].y-P[j].r);y1=Math.max(y1,P[j].y+P[j].r)}});return[y0,y1]});
+  const far=Math.hypot(W,H)/2;P.forEach(p=>{p.ox=cw[p.c][0];p.oy=cw[p.c][1];p.dl=.5*Math.hypot(p.x-W/2,p.y-H/2)/far});
+  n.P=P;n.cw=cw;
+  const gs=6*u,gw=Math.ceil(W/gs)+1,gh=Math.ceil(H/gs)+1,sg=21*u,R=Math.ceil(3*sg/gs);n.tg=[gs,gw,gh];
+  n.den=n.c.map((c,k)=>{const D=new Float32Array(gw*gh);n.mem[k].forEach(j=>{const p=P[j],gx=Math.round(p.x/gs),gy=Math.round(p.y/gs);
+    for(let y=Math.max(0,gy-R);y<=Math.min(gh-1,gy+R);y++)for(let x=Math.max(0,gx-R);x<=Math.min(gw-1,gx+R);x++)D[y*gw+x]+=Math.exp(-((x*gs-p.x)**2+(y*gs-p.y)**2)/(2*sg*sg))});return D});
+  const SEG=[[],[3,0],[0,1],[3,1],[1,2],[3,0,1,2],[0,2],[3,2],[3,2],[0,2],[0,1,3,2],[1,2],[3,1],[0,1],[3,0],[]];
+  n.iso=n.den.map(D=>LV.map(l=>{const o=[];for(let y=0;y<gh-1;y++)for(let x=0;x<gw-1;x++){const A=D[y*gw+x],B=D[y*gw+x+1],C=D[(y+1)*gw+x+1],E=D[(y+1)*gw+x],id=(A>l)|(B>l)<<1|(C>l)<<2|(E>l)<<3;if(!id||id===15)continue;
+      const pt=e=>e===0?[x+(l-A)/(B-A),y]:e===1?[x+1,y+(l-B)/(C-B)]:e===2?[x+(l-E)/(C-E),y+1]:[x,y+(l-A)/(E-A)],s2=SEG[id];
+      for(let s=0;s<s2.length;s+=2){const a=pt(s2[s]),b=pt(s2[s+1]);o.push(a[0]*gs,a[1]*gs,b[0]*gs,b[1]*gs)}}return o}));
+  NCK='';TK=''};
+const tint=(col,dk)=>{const n=N,[,gw,gh]=n.tg,kk=dk+'|'+col.join('|');if(TK===kk)return n.tint;TK=kk;
+  return n.tint=n.den.map((D,k)=>{const c=document.createElement('canvas');c.width=gw;c.height=gh;const g=c.getContext('2d'),im=g.createImageData(gw,gh),d=im.data,[r,gg,b]=col[k];
+    let x0=gw,y0=gh,x1=0,y1=0;for(let i=0;i<D.length;i++){const v=D[i];if(v>LV[0]*.5){const x=i%gw,y=i/gw|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+      const a=sm(LV[0]*.55,LV[0]*1.25,v)*.06+sm(LV[1]*.8,LV[1]*1.2,v)*.045+sm(LV[2]*.8,LV[2]*1.2,v)*.045;d[i*4]=r;d[i*4+1]=gg;d[i*4+2]=b;d[i*4+3]=a*255*(dk?1.3:1)}
+    g.putImageData(im,0,0);x0=Math.max(0,x0-1);y0=Math.max(0,y0-1);return{c,x:x0,y:y0,w:Math.max(1,Math.min(gw,x1+2)-x0),h:Math.max(1,Math.min(gh,y1+2)-y0)}})};
+const spr=c=>{const k=c.join();if(SPR[k])return SPR[k];const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(.22,`rgba(${c},.5)`);gr.addColorStop(.6,`rgba(${c},.1)`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(0,0,64,64);return SPR[k]=s};
+
+const kick=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;const more=paint();if(more||(!RM&&vis&&!document.hidden))kick()})};
+const paint=()=>{const n=N;if(!n||!n.P)return 0;const W=box.clientWidth,H=box.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(!W||!H)return 0;
+  const pw=Math.round(W*dpr),ph=Math.round(H*dpr);if(cvs.width!==pw||cvs.height!==ph){cvs.width=pw;cvs.height=ph}
+  const now=performance.now();if(!T0&&n.seen)T0=now;
+  if(tw){const t=RM?1:Math.min(1,(now-tw.t0)/650),e=1-(1-t)**3,L=(a,b)=>a+(b-a)*e;NV={k:L(tw.a.k,tw.b.k),x:L(tw.a.x,tw.b.x),y:L(tw.a.y,tw.b.y)};if(t>=1){tw=null;view()}}
+  const dk=isDark();if(!PA||PA.dk!==dk)PA=pal(dk);
+  const rec=mode==='rec',wide=W>=640,sk=Math.sqrt(NV.k)*Math.min(1,Math.sqrt(W/900)),K=n.c.length;
+  const rev=RM?1:T0?Math.min(1,(now-T0)/1500):0,hot=rev<1;
+  const X=v=>(v/n.W0*W-W/2)*NV.k+W/2+NV.x,Y=v=>(v/n.H0*H-H/2)*NV.k+H/2+NV.y;
+  const col=n.c.map((c,k)=>rec?recC(n.st[k].med):PA.cl[n.ci[k]%PA.cl.length]),ncol=j=>rec?recC(n.g[j]):col[n.fc[j]];
+  const Q=n.P.map(p=>{const e=hot?1-(1-Math.max(0,Math.min(1,(rev*1.5-p.dl)/.9)))**3:1;return[X(p.ox+(p.x-p.ox)*e),Y(p.oy+(p.y-p.oy)*e),e]});n.pos=Q;
+  const QF=hot?n.P.map(p=>[X(p.x),Y(p.y)]):Q,cen=n.cw.map(c=>[X(c[0]),Y(c[1])]),rN=j=>nR(j)*sk;
+  /* links bend toward the middle of the islands they join, so each island reads as one bundle */
+  const curve=(g,a,b,q)=>{const A=q[a],B=q[b],ca=cen[n.fc[a]],cb=cen[n.fc[b]],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;g.moveTo(A[0],A[1]);g.quadraticCurveTo(mx+((ca[0]+cb[0])/2-mx)*.38,my+((ca[1]+cb[1])/2-my)*.38,B[0],B[1])};
+  const fD=`600 ${wide?13.5:12}px ${PA.fd}`,fB='500 11px '+PA.fb,fBb='600 11.5px '+PA.fb,fM=`500 ${wide?10.5:9.5}px ${PA.fm}`;
+  const halo=(g,t,x,y,c,f,al)=>{g.font=f;g.textAlign=al||'left';g.lineJoin='round';g.textBaseline='middle';g.lineWidth=3.5;g.strokeStyle=PA.sf;g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};
+  /* label placer: tries right, left, below, above of a dot and keeps the first spot that is free */
+  const placer=g=>{const PL=[];const free=(l,y,w,h)=>{const R=[l-3,y-h/2-1,l+w+3,y+h/2+1];return R[0]<2||R[2]>W-2||R[1]<2||R[3]>H-2||PL.some(q=>R[0]<q[2]&&R[2]>q[0]&&R[1]<q[3]&&R[3]>q[1])?null:R},fit=(l,y,w,h)=>{const R=free(l,y,w,h);if(R)PL.push(R);return R?1:0};
+    return{free,fit,block:(x,y,r)=>PL.push([x-r,y-r,x+r,y+r]),
+      node:(t,x,y,r,c,f,force)=>{g.font=f;const w=g.measureText(t).width;for(const [l,yy] of [[x+r+4,y],[x-r-4-w,y],[x-w/2,y+r+9],[x-w/2,y-r-9]])if(fit(l,yy,w,13)){halo(g,t,l,yy,c,f);return 1}if(force){halo(g,t,Math.max(4,Math.min(W-w-4,x+r+4)),y,c,f);return 1}return 0}}};
+  /* island title: above or below the island, whichever side covers fewer dots; on a phone the count line only shows for the island in focus */
+  const title=(g,P,k,force,two=wide)=>{const c=n.c[k],st=n.st[k],x0=cen[k][0],up=Y(n.ext[k][0])-(two?30:14),dn=Y(n.ext[k][1])+16;if(x0<-30||x0>W+30||(up>H&&dn>H)||(up<0&&dn<0))return;
+    const t1=n.nm[k],t2=rec?(st.med==null?'NO RECORD':`${sg(st.med)} PTS A YEAR · ${st.ahead} OF ${st.cnt} AHEAD`):`${c.n} FUNDS · ${money(c.aum).toUpperCase()}`;
+    g.font=fD;let w=g.measureText(t1).width;if(two){g.font=fM;w=Math.max(w,g.measureText(t2).width)}const hh=two?32:15,off=two?8:0,cx=v=>Math.min(W-w/2-6,Math.max(w/2+6,v)),ys=(cen[k][1]<H/2+NV.y+8?[up,dn]:[dn,up]).map(v=>Math.min(H-(two?26:10),Math.max(12,v)));
+    const cand=[0,-.3,.3].flatMap((s,a)=>ys.map((v,i)=>{const x=cx(x0+s*w);let cost=i*.5+a*.2+(P.free(x-w/2,v+off,w,hh)?0:1e3);for(const q of Q)if(q[0]>x-w/2-5&&q[0]<x+w/2+5&&q[1]>v+off-hh/2-4&&q[1]<v+off+hh/2+4)cost++;return[cost,x,v]})).sort((a,b)=>a[0]-b[0])[0];
+    if(cand[0]>=1e3&&!force)return;const x=cand[1],y=cand[2];P.fit(x-w/2,y+off,w,hh);
+    halo(g,t1,x,y,rec?PA.fg:rgba(col[k]),fD,'center');if(two)halo(g,t2,x,y+16,rec&&st.med!=null?rgba(st.med<0?PA.neg:PA.pos):PA.mut,fM,'center')};
+  const iso=(g,only,al)=>{g.lineCap='round';n.iso.forEach((lv,k)=>{if(only!=null&&k!==only)return;lv.forEach((s,l)=>{g.beginPath();for(let i=0;i<s.length;i+=4){g.moveTo(X(s[i]),Y(s[i+1]));g.lineTo(X(s[i+2]),Y(s[i+3]))}g.lineWidth=l?.6:.9;g.strokeStyle=rgba(col[k],Math.min(1,[.42,.22,.16][l]*al));g.stroke()})})};
+  const dot=(g,j,al)=>{const [x,y,e]=Q[j],r=rN(j)*e;if(r<.3||x<-30||y<-30||x>W+30||y>H+30)return;const c=ncol(j);
+    if(dk){const q=r*3.4;g.globalCompositeOperation='lighter';g.globalAlpha=.34*al;g.drawImage(spr(c),x-q,y-q,2*q,2*q);g.globalCompositeOperation='source-over'}
+    g.globalAlpha=al;g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=rgba(c);g.fill();g.lineWidth=dk?.8:1;g.strokeStyle=dk?'rgba(255,255,255,.5)':PA.sf;g.stroke();g.globalAlpha=1};
+  /* static layer: islands, links, dots and labels. Cached, and redrawn only when the view, the theme or the colours change */
+  const key=[W,H,dpr,dk,mode,ver,NV.k,NV.x,NV.y].join('|');
+  if(hot||key!==NCK||!NC){NC=NC||document.createElement('canvas');if(NC.width!==pw||NC.height!==ph){NC.width=pw;NC.height=ph}const g=NC.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+    const aU=sm(.25,1,rev),aL=sm(.7,1,rev),gs=n.tg[0],T=tint(col,dk);
+    g.imageSmoothingEnabled=true;g.globalCompositeOperation=dk?'lighter':'multiply';g.globalAlpha=aU;
+    T.forEach(t=>{const x0=X((t.x-.5)*gs),y0=Y((t.y-.5)*gs);g.drawImage(t.c,t.x,t.y,t.w,t.h,x0,y0,X((t.x+t.w-.5)*gs)-x0,Y((t.y+t.h-.5)*gs)-y0)});g.globalAlpha=1;g.globalCompositeOperation='source-over';
+    iso(g,null,aU);
+    g.globalCompositeOperation=dk?'lighter':'multiply';g.lineWidth=.6;
+    g.beginPath();for(const [a,b] of n.ex)curve(g,a,b,QF);g.strokeStyle=rgba(PA.fa,(dk?.12:.15)*aU);g.stroke();
+    for(let k=0;k<K;k++){g.beginPath();for(const [a,b] of n.ek[k])curve(g,a,b,QF);g.strokeStyle=rgba(col[k],(dk?.22:.3)*aU);g.stroke()}
+    g.globalCompositeOperation='source-over';
+    n.big.forEach(j=>dot(g,j,1));
+    if(aL>0){g.globalAlpha=aL;const P=placer(g),nl=wide?Math.round(9*NV.k):NV.k>1.4?Math.round(3*NV.k):0,lb=n.big.slice(0,nl);
+      n.c.forEach((c,k)=>title(g,P,k,wide));lb.forEach(j=>P.block(Q[j][0],Q[j][1],rN(j)));
+      lb.forEach(j=>P.node(cut(fshort(n.f[j][1]),22),Q[j][0],Q[j][1],rN(j),PA.mut,fB));g.globalAlpha=1}
+    NCK=hot?'':key}
+  const g=cvs.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,pw,ph);g.drawImage(NC,0,0);g.setTransform(dpr,0,0,dpr,0,0);
+  /* focus: one fund (its peers light up) or one island. Everything else sinks under a veil */
+  const fk=hov!=null?'f'+hov:soft||(isl!=null?'c'+isl:lock),tg=fk?1:0;if(fk)NFK=fk;
+  NF=RM?tg:NF+Math.sign(tg-NF)*Math.min(Math.abs(tg-NF),(now-LT)/(tg?170:260));LT=now;
+  let HE=null;
+  if(NF>0&&NFK&&!hot){const isC=NFK[0]==='c',fj=+NFK.slice(1),fa=NF,P=placer(g);
+    g.fillStyle=PA.sf;g.globalAlpha=(dk?.76:.86)*fa;g.fillRect(0,0,W,H);g.globalAlpha=1;g.lineCap='round';
+    if(isC){HE=n.ek[fj];
+      {const t=tint(col,dk)[fj],gs=n.tg[0],x0=X((t.x-.5)*gs),y0=Y((t.y-.5)*gs);g.globalCompositeOperation=dk?'lighter':'multiply';g.globalAlpha=fa;g.drawImage(t.c,t.x,t.y,t.w,t.h,x0,y0,X((t.x+t.w-.5)*gs)-x0,Y((t.y+t.h-.5)*gs)-y0);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+      iso(g,fj,fa*1.5);
+      g.globalCompositeOperation=dk?'lighter':'multiply';g.lineWidth=.8;g.beginPath();for(const [a,b] of HE)curve(g,a,b,Q);g.strokeStyle=rgba(col[fj],.4*fa);g.stroke();g.globalCompositeOperation='source-over';
+      n.mem[fj].forEach(j=>dot(g,j,fa));
+      g.globalAlpha=fa;const lb=n.mem[fj].slice(0,Math.round((wide?6:3)*NV.k));title(g,P,fj,1,true);lb.forEach(j=>P.block(Q[j][0],Q[j][1],rN(j)));
+      lb.forEach(j=>P.node(cut(fshort(n.f[j][1]),24),Q[j][0],Q[j][1],rN(j),PA.fg,fB));g.globalAlpha=1}
+    else{if(n.hk!==fj){n.hk=fj;n.he=n.adj[fj].map(([b,w])=>[fj,b,w])}HE=n.he;
+      for(const [a,b,w] of HE){const A=Q[a],B=Q[b],gd=g.createLinearGradient(A[0],A[1],B[0],B[1]);gd.addColorStop(0,rgba(ncol(a),.95*fa));gd.addColorStop(1,rgba(ncol(b),.5*fa));g.beginPath();curve(g,a,b,Q);g.lineWidth=.7+w*3.4;g.strokeStyle=gd;g.stroke()}
+      HE.forEach(e=>dot(g,e[1],fa));dot(g,fj,fa);
+      const [x,y]=Q[fj],r=rN(fj);g.globalAlpha=fa;g.beginPath();g.arc(x,y,r+4.5,0,7);g.lineWidth=1.4;g.strokeStyle=PA.fg;g.stroke();
+      HE.forEach(e=>P.block(Q[e[1]][0],Q[e[1]][1],rN(e[1])));P.node(cut(fshort(n.f[fj][1]),30),x,y,r+5,PA.fg,fBb,1);
+      HE.slice(0,wide?8:4).forEach(e=>P.node(cut(fshort(n.f[e[1]][1]),22),Q[e[1]][0],Q[e[1]][1],rN(e[1]),PA.mut,fB));g.globalAlpha=1}}
+  return hot||tw||NF!==tg};
+
+/* side panel: ranking of the islands by default, one island when hovered or selected, one fund when hovered */
+const gapTxt=()=>'Median yearly gap to '+BN[S.bench],tk=(t,v)=>`<span class="tk">${esc(t)}${v==null?'':`<em>${v}</em>`}</span>`;
+const info=()=>{const n=N;if(!n)return;const key=(hov!=null?'f'+hov:isl!=null?'c'+isl:lock||'')+'|'+ver+'|'+lock;if(key===shown)return;shown=key;let h;
+  if(hov!=null){const f=n.f[hov],k=n.fc[hov],g=n.g[hov],mine=new Set(f[9].map(t=>t[0]));
+    h=`<p class="kind" style="display:flex;align-items:center"><i class="sn-d" style="background:${cc(k)}"></i>${esc(n.nm[k])}</p><h3 class="h3">${esc(f[1])}</h3>
+    <dl class="tiles"><div><dt>Reported</dt><dd>${money(Math.round(f[5]))}</dd></div><div><dt>Yearly gap</dt><dd class="${g==null?'':cl(g)}">${g==null?'n/a':sg(g)}</dd></div><div><dt>Unlike market</dt><dd>${Math.round(f[7])}%</dd></div></dl>
+    <p class="kind">Holds more of than the market</p><div class="tks">${f[9].map(t=>tk(t[0],sg(t[1]))).join('')}</div>
+    <p class="kind">Closest peers</p><ul class="sn-pe">${n.adj[hov].slice(0,5).map(([b,w])=>{const sh_=n.f[b][9].filter(t=>mine.has(t[0])).map(t=>t[0]);return `<li data-f="${b}"><b>${esc(n.f[b][1])}</b><em>${w.toFixed(2)}</em><span>${sh_.length?'Both lean into '+esc(sh_.slice(0,5).join(', ')):'Alike across smaller positions'}</span></li>`}).join('')}</ul>
+    <p class="note">Extra weight is in points of the portfolio above the market's weight. The peer score runs from 0 (nothing in common) to 1 (the same leanings).</p>
+    <button class="btn" type="button" data-f="${hov}">Open full record</button>`}
+  else if(isl!=null||lock){const k=isl!=null?isl:+lock.slice(1),c=n.c[k],st=n.st[k],col=cc(k);
+    h=(lock==='c'+k?'<button class="sn-bk" type="button" data-back>← All styles</button>':'')+`<p class="kind">Style island</p><h3 class="h3" style="display:flex;align-items:center"><i class="sn-d" style="background:${col}"></i>${esc(n.nm[k])}</h3><p class="sn-m">${c.n} funds · ${money(c.aum)}</p>
+    <dl class="tiles" style="--n:2"><div><dt>${gapTxt()}</dt><dd class="${st.med==null?'':cl(st.med)}">${st.med==null?'n/a':sg(st.med)+' pts'}</dd></div><div><dt>Funds ahead</dt><dd>${st.ahead} of ${st.cnt}</dd></div></dl>
+    <p class="kind">Leans toward</p><p>${tilt(c).map(t=>`${esc(t[0])} <span class="mono">${t[1].toFixed(0)}%</span>`).join(', ')} of its extra weight.</p>
+    <p class="kind">Most crowded stocks</p><ul class="sn-cr">${c.crowd.map(t=>`<li style="--c:${col}"><b>${esc(t[0])}</b><i style="--w:${(t[1]/c.n*100).toFixed(0)}%"></i><span>${t[1]} of ${c.n}</span><em>${sg(t[2])}</em></li>`).join('')}</ul>
+    <p class="note">How many of the island's funds hold the stock above its market weight, and by how many points on average. These are the names most exposed if the crowd sells together.</p>
+    <p class="kind">Largest funds</p><div class="sn-fl">${n.mem[k].slice(0,5).map(j=>`<button type="button" data-f="${j}"><span>${esc(n.f[j][1])}</span><em>${money(Math.round(n.f[j][5]))}</em></button>`).join('')}</div>`}
+  else{const o=[...n.c.keys()].sort((a,b)=>(n.st[b].med??-99)-(n.st[a].med??-99));
+    const ga=n.g.filter(v=>v!=null);
+    h=`<dl class="tiles" style="margin-top:0"><div><dt>Funds</dt><dd>${n.f.length}</dd></div><div><dt>Islands</dt><dd>${n.c.length}</dd></div><div><dt>Ahead of index</dt><dd>${ga.filter(v=>v>0).length}</dd></div></dl>
+    <p class="kind">Which crowd is winning</p><div>${o.map(k=>{const v=n.st[k].med,w=v==null?0:Math.min(50,Math.abs(v)/5*50);return `<button class="sn-r" type="button" data-c="${k}"><i class="sn-d" style="background:${cc(k)}"></i><span>${esc(n.nm[k])}</span><i class="sn-b"><i style="left:${v<0?50-w:50}%;width:${w}%;background:var(--${v<0?'neg':'pos'})"></i></i><em class="${v==null?'':cl(v)}">${v==null?'n/a':sg(v)}</em></button>`}).join('')}</div>
+    <p class="note">${gapTxt()} for the funds on each island, in points, from copying their filings. Select an island for its most crowded stocks, or hover a fund for its closest peers.</p>`}
+  side.innerHTML=h;side.scrollTop=0};
+const cardsDraw=()=>{const n=N;cards.innerHTML=n.c.map((c,k)=>{const st=n.st[k];return `<article class="card c" data-c="${k}" tabindex="0" role="button" aria-label="${esc(n.nm[k])}: show on the map"><h4><i class="sn-d" style="background:${cc(k)}"></i>${esc(n.nm[k])}</h4><p class="sn-m">${c.n} funds · ${money(c.aum)}</p>
+  <p>${gapTxt()}: <b class="mono ${st.med==null?'':cl(st.med)}">${st.med==null?'n/a':sg(st.med)+' pts'}</b>. ${st.ahead} of ${st.cnt} funds ahead.</p>
+  <p>Leans toward ${tilt(c).map(t=>`${esc(t[0])} (${t[1].toFixed(0)}%)`).join(', ')}.</p><p>Largest: ${n.mem[k].slice(0,3).map(j=>esc(fshort(n.f[j][1]))).join(' · ')}</p>
+  <div class="tks" aria-label="Most crowded stocks, with the number of funds overweight">${c.crowd.map(t=>tk(t[0],t[1])).join('')}</div></article>`}).join('')};
+const keyDraw=()=>{PA=pal(isDark());const hint='<span>Select a fund to open its record, an island to zoom in</span><span class="zh">Drag to pan, pinch or ctrl-scroll to zoom, double-click to reset</span>';
+  keyEl.innerHTML=(mode==='rec'?`<span><span class="mono">−10</span><i class="gr" style="background:linear-gradient(90deg,${[-10,-5,-2,0,2,5,10].map(v=>rgba(recC(v))).join(',')})"></i><span class="mono">+10</span></span><span>Yearly gap to ${BN[S.bench]} from copying the fund, in points. Island labels show the median fund</span>`
+    :'<span><i style="background:var(--muted)"></i>One fund, sized by reported assets</span><span><i class="ln"></i>Linked funds lean toward the same stocks</span>')+hint};
+
+/* view and selection */
+const view=()=>{const z=NV.k!==1||NV.x||NV.y;$('#snz0').hidden=!(z||lock);cvs.style.touchAction=NV.k>1?'none':'pan-y';kick()};
+const fly=b=>{tw={a:{...NV},b,t0:performance.now()};$('#snz0').hidden=false;kick()};
+const pin=k=>{if(lock==='c'+k)return;lock='c'+k;hov=null;isl=null;const n=N,W=box.clientWidth,H=box.clientHeight,hw=n.rw[k]*1.75*W/n.W0,z=Math.max(1,Math.min(4.5,Math.min(W,H)/(2*hw)*.92));
+  fly({k:z,x:-(n.cw[k][0]/n.W0*W-W/2)*z,y:-(n.cw[k][1]/n.H0*H-H/2)*z});info();marks()};
+const unpin=()=>{lock=null;fly({k:1,x:0,y:0});info();marks()};
+const marks=()=>cards.querySelectorAll('[data-c]').forEach(e=>e.setAttribute('aria-pressed',lock==='c'+e.dataset.c));
+const openF=j=>{const f=N.F[j];if(f)open(f)};
+const hitN=(mx,my,touch)=>{let b=null,bd=touch?300:150;N.pos.forEach((p,j)=>{const d=(p[0]-mx)**2+(p[1]-my)**2;if(d<bd){bd=d;b=j}});return b};
+const hitI=(mx,my)=>{const n=N,W=box.clientWidth,H=box.clientHeight,[gs,gw,gh]=n.tg,gx=Math.round(((mx-NV.x-W/2)/NV.k+W/2)*n.W0/W/gs),gy=Math.round(((my-NV.y-H/2)/NV.k+H/2)*n.H0/H/gs);
+  if(gx<0||gy<0||gx>=gw||gy>=gh)return null;let b=null,bv=LV[0];n.den.forEach((D,k)=>{const v=D[gy*gw+gx];if(v>bv){bv=v;b=k}});return b};
+const setHov=(h,i)=>{if(h!==hov||i!==isl){hov=h;isl=i;info();kick()}};
+{const pts=new Map();let drag=null,pinch=null;const zc=k=>Math.max(.7,Math.min(6,k));
+  cvs.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(e.pointerType==='mouse')cvs.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,NV.x,NV.y,false];if(pts.size===2){const [a,b]=[...pts.values()];pinch=[Math.hypot(a[0]-b[0],a[1]-b[1]),NV.k]}});
+  cvs.addEventListener('pointermove',e=>{if(!N||!N.pos)return;const r=cvs.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pinch&&pts.size===2){const [a,b]=[...pts.values()],k0=NV.k;tw=null;NV.k=zc(pinch[1]*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch[0]);NV.x*=NV.k/k0;NV.y*=NV.k/k0;if(drag)drag[4]=true;view();return}
+    if(drag&&pts.size===1&&(e.pointerType==='mouse'||NV.k>1)&&(drag[4]||Math.abs(e.clientX-drag[0])+Math.abs(e.clientY-drag[1])>4)){drag[4]=true;tw=null;NV.x=drag[2]+e.clientX-drag[0];NV.y=drag[3]+e.clientY-drag[1];cvs.style.cursor='grabbing';view();return}
+    if(e.pointerType!=='mouse')return;const h=hitN(mx,my),i=h==null?hitI(mx,my):null;setHov(h,i);cvs.style.cursor=h!=null||i!=null?'pointer':'default'});
+  const end=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+    if(drag&&!drag[4]&&e.type==='pointerup'&&N&&N.pos){const r=cvs.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,touch=e.pointerType!=='mouse',h=hitN(mx,my,touch);
+      if(h!=null){if(touch&&hov!==h)setHov(h,null);else openF(h)}
+      else{const k=hitI(mx,my);if(touch)setHov(null,null);if(k!=null)pin(k);else if(lock)unpin()}}
+    if(!pts.size)drag=null};
+  cvs.addEventListener('pointerup',end);cvs.addEventListener('pointercancel',end);
+  cvs.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')setHov(null,null)});
+  cvs.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=cvs.getBoundingClientRect(),mx=e.clientX-r.left-r.width/2,my=e.clientY-r.top-r.height/2,k0=NV.k;tw=null;NV.k=zc(NV.k*Math.exp(-e.deltaY*.01));NV.x=mx-(mx-NV.x)*NV.k/k0;NV.y=my-(my-NV.y)*NV.k/k0;view()},{passive:false});
+  cvs.addEventListener('dblclick',()=>{if(N)unpin()});
+  const zb=f=>()=>{if(!N)return;const b=tw?tw.b:NV,k=zc(b.k*f);fly({k,x:b.x*k/b.k,y:b.y*k/b.k})};$('#snzi').onclick=zb(1.5);$('#snzo').onclick=zb(1/1.5);$('#snz0').onclick=()=>{if(N)unpin()}}
+/* lists and cards drive the map: hover highlights, select zooms to an island or opens a fund */
+for(const el of [side,cards]){
+  el.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest('[data-c],[data-f]'),v=t?(t.dataset.c!=null?'c'+t.dataset.c:'f'+t.dataset.f):null;if(v!==soft){soft=v;kick()}});
+  el.addEventListener('pointerleave',()=>{if(soft){soft=null;kick()}});
+  el.addEventListener('click',e=>{if(!N)return;if(e.target.closest('[data-back]')){unpin();return}const t=e.target.closest('[data-c],[data-f]');if(!t)return;soft=null;
+    if(t.dataset.f!=null)openF(+t.dataset.f);else{pin(+t.dataset.c);if(el===cards)box.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}});
+  el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('article[data-c]')){e.preventDefault();e.target.click()}})}
+$('#c-sn').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===mode)return;mode=b.dataset.v;$('#c-sn').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(N){keyDraw();kick()}};
+
+const init=n=>{const ix=new Map(n.c.map((c,k)=>[c.id,k]));
+  n.fc=n.f.map(f=>ix.get(f[4]));n.F=n.f.map(f=>FB.get(String(+f[0])));
+  n.adj=n.f.map(()=>[]);n.e.forEach(([a,b,w])=>{n.adj[a].push([b,w]);n.adj[b].push([a,w])});n.adj.forEach(a=>a.sort((x,y)=>y[1]-x[1]));
+  n.big=[...n.f.keys()].sort((a,b)=>n.f[b][5]-n.f[a][5]);n.mem=n.c.map(()=>[]);n.big.forEach(j=>n.mem[n.fc[j]].push(j));
+  n.ei=n.e.filter(([a,b])=>n.fc[a]===n.fc[b]);n.ex=n.e.filter(([a,b])=>n.fc[a]!==n.fc[b]);n.ek=n.c.map((c,k)=>n.ei.filter(e=>n.fc[e[0]]===k));
+  n.nm=nameAll(n.c);
+  n.ctr=n.mem.map(m=>[m.reduce((a,j)=>a+n.f[j][2],0)/m.length,m.reduce((a,j)=>a+n.f[j][3],0)/m.length]);
+  /* colours: each island takes the free colour that differs most from the islands nearest to it */
+  {const cl_=pal(isDark()).cl,used=new Set(),ctr=n.ctr;n.ci=[];
+    n.c.forEach((c,k)=>{let best=0,bs=-1e9;cl_.forEach((co,i)=>{if(used.has(i)&&used.size<cl_.length)return;let s=1;for(let j=0;j<k;j++){const o=cl_[n.ci[j]];s=Math.min(s,Math.hypot(co[0]-o[0],co[1]-o[1],co[2]-o[2])/441*(.12+Math.hypot(ctr[k][0]-ctr[j][0],ctr[k][1]-ctr[j][1])))}
+      s=s*(i<5?1:.85)-i*1e-4;if(s>bs){bs=s;best=i}});n.ci[k]=best;used.add(best)})}
+  N=n;stats();lay();msg.hidden=true;
+  $('#sn-sub').textContent=`Each dot is one of the ${n.f.length} largest stock-picking funds in the ${qlab(n.q)} filings, sized by its reported assets. Two funds are linked when they lean the same way: both hold more of the same stocks than the market as a whole does. Funds that lean alike pull together into islands, and each island is a style of investing. Colour by record shows what copying each fund has earned against the index, green for ahead and red for behind, so you can see which crowd is winning. Hover a fund for its closest peers and an island for its most crowded stocks.`;
+  {const q=$('#m-snq'),a=$('#m-snn'),p=$('#m-snp');if(q)q.textContent=qlab(n.q);if(a&&n.rules)a.textContent=n.rules.n_funds+(n.rules.n_funds>n.f.length?`, of which ${n.f.length} have at least one close peer and are on the map`:'');if(p&&n.rules&&n.rules.pool)p.textContent=` (${num(n.rules.pool)} funds)`}
+  info();cardsDraw();keyDraw();
+  new IntersectionObserver(es=>{const e=es[es.length-1];vis=e.isIntersecting;if(e.intersectionRatio>=.2)n.seen=1;if(vis)kick()},{threshold:[0,.2]}).observe(box);
+  let rt=0;new ResizeObserver(()=>{if(box.clientWidth===n.bw&&box.clientHeight===n.bh)return;clearTimeout(rt);rt=setTimeout(()=>{lay();if(lock){const k=+lock.slice(1);lock=null;pin(k)}kick()},120)}).observe(box);
+  const re=()=>{PA=null;NCK='';TK='';shown=null;info();cardsDraw();keyDraw();kick()};
+  new MutationObserver(re).observe(root,{attributes:true,attributeFilter:['data-jd']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);
+  document.addEventListener('visibilitychange',kick);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{NCK='';kick()});
+  snSync=()=>{stats();shown=null;info();cardsDraw();keyDraw();kick()};window.__13f.net=n;kick()};
+new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();
+  fetch('net.json').then(r=>{if(!r.ok)throw new Error('net.json '+r.status);return r.json()}).then(init).catch(e=>{console.error(e);msg.hidden=false;msg.textContent='The style map could not be loaded.'})},{rootMargin:'700px'}).observe(sec)}
+
 /* theme */
 $('#theme').onclick=()=>{const dark=getComputedStyle(root).colorScheme.includes('dark');root.dataset.jd=dark?'light':'dark';try{localStorage.setItem('jd-theme',root.dataset.jd)}catch(e){}paint()};
 
-const refresh=bench=>{Z=null;if(bench)compute();V=F.filter(inView);facts();draw();paint();patterns()};
+const refresh=bench=>{Z=null;if(bench)compute();V=F.filter(inView);facts();draw();paint();patterns();snSync()};
 compute();
 {const a=F.filter(f=>!f.cc),m=k=>sg(median(a.filter(f=>!!f.a===k).map(f=>f.ex)),2);
   $('#m-surv').textContent=`Their results look much like everyone else's: against the S&P 500, the median yearly gap is ${m(false)} points for managers that stopped filing and ${m(true)} points for those still filing. A firm that moves to a new SEC registration appears as two separate records unless it is one of the two stitched in section 6.`}
