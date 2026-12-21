@@ -713,12 +713,12 @@ const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: 
 const pinned=()=>root.classList.contains('pin');
 const clamp=(v,lo=0,hi=1)=>Math.min(hi,Math.max(lo,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const m=(y,mo)=>y+(mo-1)/12, NOW=m(2026,12), LIVE=NOW-.05;
-const LANES=['BECO MODELS','Macro and markets','Inflation and alternative data','AI research','Energy markets','Tools and teaching'];
-const SHORT=['BECO MODELS','Macro','Inflation','AI research','Energy','Tools and teaching'];
+const LANES=['BECO MODELS','Inflation and alternative data','AI research','Energy markets','Tools and teaching'];
+const SHORT=['BECO MODELS','Inflation','AI research','Energy','Tools and teaching'];
 // [name, lane, start, end, story]
 const P=[
  ['Trade Hub',0,m(2024,11),m(2026,8),'Global trade flows, trade concentration and value-added supply chains in one Terminal app.'],
- ['Macro dashboards',1,m(2023,10),NOW,'Curated macro indicators as heatmaps, sparklines and state maps, with a market-stress gauge.'],
+ ['Macro dashboards',0,m(2023,10),NOW,'Curated macro indicators as heatmaps, sparklines and state maps, with a market-stress gauge.'],
  ['Central-bank sentiment',0,m(2023,8),NOW,'Reads Fed, ECB and Bank of England communication to measure how hawkish or dovish each bank sounds.'],
  ['Economic data surprises',0,m(2023,5),NOW,'How each economic release compares with expectations, next to Bloomberg Economics\' real-time nowcasts.'],
  ['SOFR futures RND',0,m(2023,3),m(2025,1),'Market-implied odds of each Federal Reserve decision, read from the risk-neutral density of SOFR futures options.'],
@@ -727,24 +727,24 @@ const P=[
  ['Asset price decompositions',0,m(2022,2),NOW,'Breaks moves in stocks, bond yields, oil and bitcoin into the economic forces behind them.'],
  ['Nowcasts',0,m(2022,7),m(2025,2),'Real-time estimates of the economy, built and averaged across models.'],
  ['Forecasts dashboard',0,m(2022,2),NOW,'Fed, consensus and private forecasts side by side, each scored against what actually happened for inflation, policy rates and GDP across major economies. My first Bloomberg Economics app.'],
- ['Bloomberg Price Project',2,m(2025,3),NOW,'A daily read of US inflation built from millions of online prices, card spending, car sales, fuel, utility tariffs and food markets. It grew out of research on food, services, housing, tuition, wireless and drug prices, and launched as a Bloomberg Big Take in November 2026.'],
- ['Market inflation expectations',2,m(2022,7),NOW,'A daily curve of expected inflation, built from trades in inflation swaps.'],
- ['Tesla car production',3,m(2020,9),m(2021,2),'Estimated Tesla\'s quarterly production from satellite images of its factory lots and car-carrier ships, combined with vehicle registrations.'],
- ['Orange Book',3,m(2025,10),NOW,'Bloomberg Economics\' quarterly AI read of S&P 500 earnings calls on prices, labor, tariffs, consumers and AI. Fed Governor Miran cited the research in a December 2025 speech.'],
- ['Shortages',3,m(2026,9),NOW,'Supply shortages across the US economy mapped from earnings calls: who is short of what, who sells it, and how long buyers wait.'],
- ['Refinery margins',4,m(2021,12),m(2022,11),'An interactive view of global refining margins and futures curves.'],
- ['European gas demand',4,m(2021,11),m(2021,12),'A monthly model of European household and business gas demand, built in about three weeks.'],
- ['Global power hub',4,m(2021,8),m(2022,1),'Hourly power mix, prices and demand for US, European and Asian grids, with machine-learning demand forecasts.'],
- ['Japan and India power',4,m(2020,9),m(2022,4),'Power and fuel prices and generation for Japan, and wind, solar and demand data for India.'],
- ['Cost of electricity outlook',4,m(2020,10),m(2021,3),'The engine behind BloombergNEF\'s levelized cost of electricity outlook.'],
- ['COVID-19 power demand',4,m(2020,3),m(2021,6),'Measured how much the pandemic cut electricity demand across the Americas, Europe and Asia, refreshed several times a day. Quoted by Bloomberg.'],
- ['Battery storage profits',4,m(2019,12),m(2020,7),'Hourly power prices worldwide and the best charge-and-discharge pattern for a battery.'],
- ['Power-grid model',4,m(2019,7),m(2022,6),'Moved BloombergNEF\'s model of how power grids build and dispatch plants from spreadsheets to Python.'],
- ['European power data',4,m(2019,8),m(2022,1),'Daily data on European generation, plant outages and power prices.'],
- ['US grid generation',4,m(2019,3),m(2022,8),'Hourly generation by fuel from US grid operators, the backbone of BloombergNEF\'s gas demand model.'],
- ['US power plant tracker',4,m(2017,7),m(2019,10),'Power price forecasts, plant valuations and a monthly update of the US power plant fleet from federal filings.'],
- ['BNEF analyst tools',5,m(2021,1),m(2024,1),'Shared scheduling, data access and setup guides used across BloombergNEF\'s analyst teams.'],
- ['NYU energy markets course',5,m(2018,9),m(2022,12),'Adjunct professor at NYU: created and taught a curriculum on energy markets and data analysis.'],
+ ['Bloomberg Price Project',1,m(2025,3),NOW,'A daily read of US inflation built from millions of online prices, card spending, car sales, fuel, utility tariffs and food markets. It grew out of research on food, services, housing, tuition, wireless and drug prices, and launched as a Bloomberg Big Take in November 2026.'],
+ ['Market inflation expectations',1,m(2022,7),NOW,'A daily curve of expected inflation, built from trades in inflation swaps.'],
+ ['Tesla car production',2,m(2020,9),m(2021,2),'Estimated Tesla\'s quarterly production from satellite images of its factory lots and car-carrier ships, combined with vehicle registrations.'],
+ ['Orange Book',2,m(2025,10),NOW,'Bloomberg Economics\' quarterly AI read of S&P 500 earnings calls on prices, labor, tariffs, consumers and AI. Fed Governor Miran cited the research in a December 2025 speech.'],
+ ['Shortages',2,m(2026,9),NOW,'Supply shortages across the US economy mapped from earnings calls: who is short of what, who sells it, and how long buyers wait.'],
+ ['Refinery margins',3,m(2021,12),m(2022,11),'An interactive view of global refining margins and futures curves.'],
+ ['European gas demand',3,m(2021,11),m(2021,12),'A monthly model of European household and business gas demand, built in about three weeks.'],
+ ['Global power hub',3,m(2021,8),m(2022,1),'Hourly power mix, prices and demand for US, European and Asian grids, with machine-learning demand forecasts.'],
+ ['Japan and India power',3,m(2020,9),m(2022,4),'Power and fuel prices and generation for Japan, and wind, solar and demand data for India.'],
+ ['Cost of electricity outlook',3,m(2020,10),m(2021,3),'The engine behind BloombergNEF\'s levelized cost of electricity outlook.'],
+ ['COVID-19 power demand',3,m(2020,3),m(2021,6),'Measured how much the pandemic cut electricity demand across the Americas, Europe and Asia, refreshed several times a day. Quoted by Bloomberg.'],
+ ['Battery storage profits',3,m(2019,12),m(2020,7),'Hourly power prices worldwide and the best charge-and-discharge pattern for a battery.'],
+ ['Power-grid model',3,m(2019,7),m(2022,6),'Moved BloombergNEF\'s model of how power grids build and dispatch plants from spreadsheets to Python.'],
+ ['European power data',3,m(2019,8),m(2022,1),'Daily data on European generation, plant outages and power prices.'],
+ ['US grid generation',3,m(2019,3),m(2022,8),'Hourly generation by fuel from US grid operators, the backbone of BloombergNEF\'s gas demand model.'],
+ ['US power plant tracker',3,m(2017,7),m(2019,10),'Power price forecasts, plant valuations and a monthly update of the US power plant fleet from federal filings.'],
+ ['BNEF analyst tools',4,m(2021,1),m(2024,1),'Shared scheduling, data access and setup guides used across BloombergNEF\'s analyst teams.'],
+ ['NYU energy markets course',4,m(2018,9),m(2022,12),'Adjunct professor at NYU: created and taught a curriculum on energy markets and data analysis.'],
 ];
 // where a line's story continues on the page
 const SYS={'Bloomberg Price Project':0,'Alternative inflation research':0,'Online price tracking':0,'Orange Book':1,'Shortages':2};
@@ -752,7 +752,7 @@ const URL={'COVID-19 power demand':['https://www.bloomberg.com/news/articles/202
   'US power plant tracker':['https://www.utilitydive.com/news/ercot-sets-winter-demand-record-pushing-prices-above-2kmwh/515035/','Quoted in Utility Dive']};
 const ALL=[m(2017,4),NOW+.2];
 let dom=ALL.slice(), grow=1, sel=P.findIndex(p=>p[0]==='Bloomberg Price Project'), hov=-1;
-const laneT=[1,1,1,1,1,1], laneF=[1,1,1,1,1,1];
+const laneT=[1,1,1,1,1], laneF=[1,1,1,1,1];
 let manual=false; // set once the visitor drags or zooms; scroll then stops steering the view
 let W,L,R,mob;
 const rows=[];LANES.forEach((ln,li)=>{rows.push({ln,li});P.map((p,i)=>[p,i]).filter(([p])=>p[1]===li).sort((a,b)=>b[0][2]-a[0][2]).forEach(([p,i])=>rows.push({p,i,li}))});
